@@ -181,12 +181,9 @@ def execute_program(program, table):
                         f"Table row not found: {arg1}"
                     )
 
-                if len(matching_rows) > 1:
-                    raise FinQAExecutionError(
-                        f"Ambiguous table row label: {arg1}"
-                    )
-
-                row = matching_rows[0]
+                # Match the official FinQA executor: duplicate row labels
+                # resolve to the last occurrence in the table.
+                row = matching_rows[-1]
 
                 if len(row) < 2:
                     raise FinQAExecutionError(

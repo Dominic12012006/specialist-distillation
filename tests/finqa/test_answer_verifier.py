@@ -140,3 +140,19 @@ class TestFinQAExecutor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_duplicate_table_row_label_uses_last_occurrence():
+    table = [
+        ["total tdrs", "1000", "2000"],
+        ["other row", "10", "20"],
+        ["total tdrs", "3000", "2598"],
+    ]
+
+    result = execute_program(
+        "table_average(total tdrs, none)",
+        table,
+    )
+
+    assert result["success"] is True
+    assert result["result"] == 2799.0
