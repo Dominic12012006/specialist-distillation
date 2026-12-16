@@ -33,3 +33,11 @@ outputs/*
 .DS_Store
 .vscode/
 .idea/
+
+# A1 pipeline outputs (never commit data, adapters, caches or bundles)
+a1_work/
+a1_project/
+*.zip
+*.jsonl
+!tests/fixtures/*.jsonl
+data/_private_gated/

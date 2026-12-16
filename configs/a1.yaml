@@ -1,0 +1,105 @@
+# A1 pilot configuration (single source of truth; embedded into the Kaggle notebook).
+# Values marked [unmeasured] are planning estimates, not results.
+
+experiment:
+  name: a1_pilot
+  arm: A1                     # A1 = data-level distillation (teacher / public-teacher supervision)
+  seed: 42
+  description: >
+    Pilot of arm A1 on FinQA with Qwen2.5-1.5B-Instruct. Language core + audited
+    domain reasoning + execution-verified tool trajectories. B1 data is built
+    separately from gold programs and is NOT mixed into A1.
+
+environment:
+  require_gpu: true
+  # Non-torch libraries pinned to the last mature 4.x transformers line.
+  # torch is deliberately NOT reinstalled: Kaggle's CUDA build is used as-is.
+  pip_pins:
+    transformers: "4.57.6"
+    tokenizers: "0.22.1"
+    huggingface_hub: "0.36.0"
+    peft: "0.18.1"
+    datasets: "4.4.1"
+    accelerate: "1.12.0"
+    openai: "1.109.1"
+    safetensors: ">=0.4.3"
+
+finqa:
+  repo_url: https://github.com/czyssrs/FinQA.git
+  commit: 0f16e2867befa6840783e58be38c9efb9229d742   # MIT licensed code; data CC-BY-4.0 per HF mirror
+  expected_counts: {train: 6251, dev: 883, test: 1147}
+
+student:
+  name: Qwen/Qwen2.5-1.5B-Instruct   # Apache-2.0
+  max_seq_len: 3072
+
+teacher:                      # used only for the tool-trajectory top-up
+  provider: groq
+  base_url: https://api.groq.com/openai/v1   # override with Kaggle secret TEACHER_BASE_URL
+  model: openai/gpt-oss-120b                 # override with Kaggle secret TEACHER_MODEL; verify id in provider console
+  request_params: {temperature: 0.6, max_tokens: 900}
+  extra_body: {}               # e.g. {"reasoning_effort": "low"} if the provider supports it (unverified)
+  max_questions: 500           # seed questions attempted (deterministic order)
+  max_requests: 2500           # hard API budget across the whole run (cache hits are free)
+  max_turns: 8
+  min_interval_s: 2.0          # client-side pacing for free-tier rate limits
+  stop_after_verified: 350
+
+data:
+  val_fraction: 0.05
+  language_core:
+    revision: 5feaf2fd3ffca7c237fc38d1861bc30365d48ffa   # HuggingFaceTB/smoltalk
+    ifeval_revision: 966cd89545d6b6acfd7638bc708b98261ca58e84   # google/IFEval (decontamination reference only)
+    subsets: {smol-constraints: 300, smol-rewrite: 250, smol-summarize: 250, smol-magpie-ultra: 400}
+    oversample_scan: 6         # scan up to n_target * this many rows per subset before giving up
+    decontaminate_against: [finqa_dev_questions, finqa_test_questions, ifeval_prompts]
+  domain_reasoning:
+    enabled: true
+    repo: TheFinAI/Fino1_Reasoning_Path_FinQA          # gated; needs HF_TOKEN with granted access
+    revision: 28a91882b67e0bdfce71501513c6c389932ebc96
+    max_examples: 400
+    target: response           # response | cot_then_response
+    min_operand_coverage: 0.75
+    max_cot_chars: 6000
+  tool_trajectory:
+    tool_repeat: 1             # duplicate verified trajectories in the train mix (1 = no upweighting)
+    top_k: 5
+  ultradata:
+    use_for_training: false    # rejected for the pilot; see docs/A1_DATASET_AUDIT.md
+    audit_bytes_per_shard: 8000000
+
+training:
+  method: LoRA
+  precision: auto              # bf16 on Ampere+, fp16 on T4/P100
+  epochs: 3
+  micro_batch: 2
+  grad_accum: 8                # effective batch 16 sequences
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  eval_every: 25
+  save_every: 25
+  keep_last: 2
+  time_budget_s: 32400         # pause cleanly after 9 h so the session can be resumed
+  lora:
+    r: 32
+    alpha: 64
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+evaluation:
+  dev_subset_size: 200         # seeded random subset of the 883 official dev questions; null = all
+  max_turns: 6
+  max_new_tokens: 320
+  batch_size: 8
+  decoding: greedy
+
+sealed_test:
+  run: false                   # leave false until config, data and adapter are frozen
+  freeze_note_required: true
+
+status:
+  verification: >
+    Code paths verified by unit tests on CPU. Dataset yields, teacher pass rate,
+    training behaviour and all model metrics are UNMEASURED until the Kaggle run.

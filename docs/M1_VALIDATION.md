@@ -65,5 +65,12 @@ end-to-end system performance.
 - [x] FinQA tool implementation
 - [x] Unit tests (45 passed)
 - [x] Official executor parity (6,251 / 6,251)
-- [ ] Dataset preparation pipeline
-- [ ] Evaluation harness
+- [x] Dataset preparation pipeline (`domain/finqa/data/prepare_dataset.py`; official counts enforced)
+- [x] Evaluation harness implemented (`a1/eval_harness.py`, unit-tested with scripted models; **not yet run on a real model**)
+- [ ] A0 / A1 measured results: pending the Kaggle run of `notebooks/A1_complete_kaggle.ipynb`
+
+## Addendum: label audit (A1 work, measured locally on train/dev)
+
+Executing every gold program and comparing with the human answer string: train 5,725 clean / 478 conflict / 48 empty answer;
+dev 810 / 61 / 12. See `docs/A1_DATASET_AUDIT.md`. Parity above says the executor is right; it does **not** say the human
+`answer` field is right, which is why conflicting rows are excluded from A1 training and from the label-clean evaluation subset.
