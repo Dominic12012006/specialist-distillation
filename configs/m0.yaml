@@ -1,0 +1,36 @@
+project: distilled-specialist-ai
+
+domain: finqa
+transfer_domain: ai_coding
+
+teacher:
+  provider: groq
+  model: openai/gpt-oss-120b
+  base_url: https://api.groq.com/openai/v1
+
+student:
+  dry_run: Qwen/Qwen2.5-0.5B-Instruct
+  pilot: Qwen/Qwen2.5-1.5B-Instruct
+  final: Qwen/Qwen2.5-3B-Instruct
+
+tools:
+  - search_report
+  - calculate
+
+dataset:
+  name: ibm-research/finqa
+  split_strategy: official_finqa_train_dev_test
+  test_set_sealed: true
+
+verification:
+  execute_tool_calls: true
+  verify_final_answer: true
+  numeric_tolerance: 0.0001
+
+training:
+  method: LoRA
+  staged_training: true
+
+status:
+  milestone: M0
+  connection_tests_passed: true
