@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from a1.teacher import BudgetExhausted, CachedChat, generate_verified, run_teacher_episode
+from a1.teacher import CachedChat, generate_verified, run_teacher_episode
 from tests.pipeline.helpers import make_record
 
 RECORD = make_record(question="what is the percentage change in revenue from 2019 to 2020?")

@@ -1,0 +1,105 @@
+# B2 (SmartAD-style baseline) configuration, embedded in notebooks/B2_SMARTAD_COMPLETE.ipynb.
+# The `finqa`, `student`, `training` and `evaluation` sections are copied verbatim from configs/a1_final.yaml: the notebook
+# asserts that they equal what A1's recorded runs used, so B2 and A1 differ ONLY in the `b2` section below.
+# Decided B2 design (docs/B2_DESIGN.md): K=10; A1's verified trajectory is candidate 0; final segment = whole last assistant
+# message; weights on tool trajectories only; A1's batch token-averaging; evaluation on all 883 dev questions.
+
+experiment:
+  name: b2_smartad
+  seed: 42                       # data seed (same as A1): fixes the dev question order
+  training_seeds: [42, 123, 456]
+  description: >
+    B2 = A1 plus SmartAD-style student-aware trajectory selection and segment-weighted loss; same questions, same number of
+    examples, same recipe and evaluation as A1.
+
+environment:
+  require_gpu: true
+  min_free_disk_gb: 25
+  min_gpu_memory_gb: 14
+  pip_pins:                     # torch is NOT reinstalled (Kaggle's CUDA build is used as-is)
+    transformers: "4.57.6"
+    tokenizers: "0.22.1"
+    huggingface_hub: "0.36.0"
+    peft: "0.18.1"
+    datasets: "4.4.1"
+    accelerate: "1.12.0"
+    openai: "1.109.1"
+    safetensors: ">=0.4.3"
+
+finqa:
+  repo_url: https://github.com/czyssrs/FinQA.git
+  commit: 0f16e2867befa6840783e58be38c9efb9229d742
+  expected_counts: {train: 6251, dev: 883, test: 1147}
+  expected_source_sha256:      # recorded from the pilot run's data preparation of this exact commit
+    train: 49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6
+    dev: a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51
+    test: 831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc
+
+student:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  max_seq_len: 3072
+
+teacher:
+  # The provider is recorded per request from the real client, never from this file.
+  base_url: https://openrouter.ai/api/v1     # override with Kaggle secret TEACHER_BASE_URL(_OR)
+  model: openai/gpt-oss-120b                 # must equal the model that produced A1's trajectories
+
+training:                       # IDENTICAL for A1, B1_size_matched and B1_full (audited from the recorded run configs)
+  method: LoRA
+  precision: auto
+  epochs: 3
+  micro_batch: 2
+  grad_accum: 8
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  eval_every: 25
+  save_every: 25
+  keep_last: 2
+  time_budget_s: 32400          # per SESSION: pause cleanly after 9 h; re-running the cell resumes
+  lora:
+    r: 32
+    alpha: 64
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+evaluation:
+  subset_seed: 42               # fixes the evaluation question ids for EVERY arm and seed
+  default_preset: dev883
+  presets:
+    pilot24: {size: 24}         # reproduces the pilot's 24 questions (nested prefix of the larger sets)
+    dev200: {size: 200}
+    dev883: {size: null}        # all official dev questions
+  max_turns: 6
+  max_new_tokens: 320
+  batch_size: 8
+  chunk_size: 50                # evaluation is saved/resumed in chunks of this many questions
+  decoding: greedy
+
+# Estimated GPU time on a Tesla T4 [est., extrapolated from the pilot: 612 s for 1,301 sequences / 3.5e5 tokens]:
+#   A1 x3 seeds ~ 1.8 h | B1_size_matched x3 ~ 0.3 h | B1_full x3 ~ 8-9 h | evaluations ~ 2 h  => 12-13 h total.
+# This does not fit one Kaggle session: the notebook runs ARMS_TO_RUN x SEEDS_TO_RUN per session and skips completed
+# runs. See docs/A1_NOTEBOOK_GUIDE.md ("Session plan").
+
+b2:
+  k: 10                                  # teacher attempts per question (SmartAD default); attempt 0 is A1's verified trajectory
+  reuse_a1_trajectory_as_candidate: true
+  a1_candidate_temperature_expected: 0.6 # what A1's teacher stage used; checked against the A1 output's config_used.yaml
+  candidate_request_params: {temperature: 1.0, max_tokens: 900}   # SmartAD samples at temperature 1.0
+  sample_seed_base: 20260                # attempt k uses request seed 20260 + k (distinct cache keys, replayable)
+  max_turns: 8
+  workers: 8                             # concurrent teacher requests
+  min_interval_s: 0.15                   # global pacing between live requests
+  max_requests: 16000                    # hard cap on LIVE requests (expected ~11,300)
+  max_wall_s: 28800                      # stop politely after 8 h of sampling in one session (progress is kept)
+  allow_incomplete_candidates: false     # refuse to select from a partially sampled pool unless explicitly allowed
+  segment_weights: {reason: 1.0, action: 1.5, final: 2.0}
+  weight_layers: [tool_trajectory]       # language-core and domain examples keep weight 1
+  loss_normalisation: batch_weighted_token_mean   # A1's gradient-accumulation-group token average, with weights
+  nll_scoring: {student: base_untrained, batch: 1}
+  eval_a1_on_same_questions: true        # re-evaluate A1's original adapters on the exact same dev883 questions
+  dev200_secondary_comparison: true      # also compare with A0/B1 on the 200 questions the A1 notebook evaluated
+
+sealed_test:
+  run: false                             # B2 never reads the sealed test split

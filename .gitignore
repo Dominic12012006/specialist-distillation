@@ -41,3 +41,12 @@ a1_project/
 *.jsonl
 !tests/fixtures/*.jsonl
 data/_private_gated/
+
+# runs/: experiment OUTPUTS are never committed (README files are)
+runs/*
+!runs/README.md
+!runs/*/
+runs/*/*
+!runs/*/README.md
+audit_results/*.zip
+

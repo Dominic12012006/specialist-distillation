@@ -80,6 +80,44 @@ def read_json(path):
         return json.load(handle)
 
 
+SEALED_PURPOSES = ("exclusion_fingerprints_only", "final_evaluation")
+
+
+def read_sealed(paths, purpose, freeze_verified=False):
+    """The ONLY function that reads the sealed test split. Every read is logged (purpose, caller, sha256).
+
+    * ``exclusion_fingerprints_only``: leakage/overlap detection (callers must strip labels with
+      ``sealed_shadow`` and keep only hashes).
+    * ``final_evaluation``: allowed only after ``check_freeze*`` succeeded (``freeze_verified=True``).
+    """
+    import inspect
+
+    if purpose not in SEALED_PURPOSES:
+        raise PermissionError(f"unknown sealed-test purpose: {purpose!r}")
+    if purpose == "final_evaluation" and not freeze_verified:
+        raise PermissionError("final_evaluation of the sealed test requires a verified freeze (check_freeze*)")
+    path = paths["sealed_test"]
+    entry = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "purpose": purpose,
+             "caller": inspect.stack()[1].function, "sha256": sha256_file(path)}
+    log = paths["export"] / "SEALED_ACCESS_LOG.jsonl"
+    with open(log, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(entry) + "\n")
+    return read_jsonl(path)
+
+
+def audit_sealed_log(paths):
+    """Summarise the sealed-access log. ``violations`` lists any read that was not an exclusion read
+    or a verified final evaluation, and any change of the sealed file's hash between reads."""
+    log = paths["export"] / "SEALED_ACCESS_LOG.jsonl"
+    entries = [json.loads(line) for line in open(log, encoding="utf-8")] if log.exists() else []
+    violations = [e for e in entries if e["purpose"] not in SEALED_PURPOSES]
+    hashes = {e["sha256"] for e in entries}
+    return {"reads": len(entries), "by_purpose": dict(collections.Counter(e["purpose"] for e in entries)),
+            "callers": sorted({e["caller"] for e in entries}), "violations": violations,
+            "file_hash_stable": len(hashes) <= 1,
+            "final_evaluation_reads": sum(e["purpose"] == "final_evaluation" for e in entries)}
+
+
 def mark_done(paths, stage, info):
     write_json(paths["state"] / f"{stage}.json",
                {"stage": stage, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **info})
@@ -125,7 +163,7 @@ def finqa_audit_stage(paths, seed=42, retrieval_sample=300):
     """
     train = read_jsonl(paths["processed"] / "train.jsonl")
     dev = read_jsonl(paths["processed"] / "dev.jsonl")
-    test_shadow = sealed_shadow(read_jsonl(paths["sealed_test"]))
+    test_shadow = sealed_shadow(read_sealed(paths, "exclusion_fingerprints_only"))
     test_index = build_fingerprint_index(test_shadow)
 
     labels, status_by_id = {}, {"train": {}, "dev": {}}
@@ -160,7 +198,7 @@ def finqa_audit_stage(paths, seed=42, retrieval_sample=300):
 def load_guards(paths):
     """Hash-only guards derived from dev and sealed test (no test text kept)."""
     dev = read_jsonl(paths["processed"] / "dev.jsonl")
-    test_shadow = sealed_shadow(read_jsonl(paths["sealed_test"]))
+    test_shadow = sealed_shadow(read_sealed(paths, "exclusion_fingerprints_only"))
     questions = [r["question"] for r in dev] + [r["question"] for r in test_shadow]
     return {
         "question_blocklist": build_blocklist(questions),
@@ -173,7 +211,7 @@ def load_guards(paths):
 # --------------------------------------------------------------------------
 # Fino1 / language core / UltraData
 # --------------------------------------------------------------------------
-def fino1_stage(paths, rows, all_records, cfg, seed):
+def fino1_stage(paths, rows, all_records, cfg, seed, pool_ids=None):
     """Audit Fino1 rows. ``rows`` is None when the gated dataset is unavailable."""
     domain_cfg = cfg["data"]["domain_reasoning"]
     if rows is None:
@@ -184,6 +222,12 @@ def fino1_stage(paths, rows, all_records, cfg, seed):
         rows, all_records, min_operand_coverage=domain_cfg["min_operand_coverage"],
         max_cot_chars=domain_cfg["max_cot_chars"])
     write_jsonl(paths["audit"] / "fino1_ledger.jsonl", ledger)
+    if pool_ids is not None:
+        # assembly requires every FinQA-derived example to come from the clean, unflagged train pool
+        pool = set(pool_ids)
+        outside = [e for e in accepted if e["matched_id"] not in pool]
+        accepted = [e for e in accepted if e["matched_id"] in pool]
+        summary["excluded_outside_clean_unflagged_pool"] = len(outside)
     capped = seeded_order(accepted, seed, key=lambda e: e["matched_id"])[: domain_cfg["max_examples"]]
     summary.update(status="audited", accepted_after_cap=len(capped), cap=domain_cfg["max_examples"],
                    split_overlap_rejections={k: v for k, v in summary["outcomes"].items() if k.startswith("split:")})
@@ -241,7 +285,7 @@ def teacher_stage(paths, cfg, train_by_id, pool_ids, chat, seed, progress=None):
         params["extra_body"] = t["extra_body"]
     accepted, ledger = generate_verified(
         ordered, chat, t["model"], params, max_turns=t["max_turns"],
-        stop_after_verified=t.get("stop_after_verified"), progress=progress)
+        stop_after_verified=t.get("stop_after_verified"), progress=progress, max_wall_s=t.get("max_wall_s"))
     write_jsonl(paths["teacher"] / "ledger.jsonl", ledger)
     write_jsonl(paths["teacher"] / "accepted.jsonl", accepted)
     reasons = collections.Counter(r for e in ledger for r in e.get("reasons", []))
@@ -255,7 +299,15 @@ def teacher_stage(paths, cfg, train_by_id, pool_ids, chat, seed, progress=None):
         "api_calls_this_session": chat.api_calls, "cache_hits_this_session": chat.cache_hits,
         "mean_api_requests_per_question": round(statistics.mean(e["n_requests"] for e in attempted), 2)
         if attempted else None,
+        "stopped_by_wall_clock_budget": any("wall_clock_budget" in e.get("reasons", []) for e in ledger),
+        "stopped_by_request_budget": any("budget_exhausted" in e.get("reasons", []) for e in ledger),
     }
+    from a1.teacher import verify_cache
+    cache_file = paths["teacher"] / "cache" / "teacher_requests.jsonl"
+    if cache_file.exists():
+        report = verify_cache(str(cache_file))
+        summary["cache_integrity"] = {k: report[k] for k in ("ok", "entries", "unparseable_lines", "duplicate_keys", "key_mismatches")}
+        summary["request_provenance"] = {k: report[k] for k in ("with_provenance", "without_provenance_legacy", "models_requested", "endpoints", "served_by")}
     write_json(paths["teacher"] / "summary.json", summary)
     return accepted, summary
 
@@ -285,7 +337,7 @@ def build_b1(train_by_id, pool_ids, seed):
 
 
 def assemble_stage(paths, cfg, seed, language_examples, domain_entries, teacher_accepted,
-                   train_by_id, pool_ids, guards, extra_provenance):
+                   train_by_id, pool_ids, guards, extra_provenance, b1_prebuilt=None):
     """Build and validate the A1 (and separate B1) datasets and write the manifest."""
     data_cfg = cfg["data"]
     teacher_model = cfg["teacher"]["model"]
@@ -328,17 +380,25 @@ def assemble_stage(paths, cfg, seed, language_examples, domain_entries, teacher_
     train = seeded_order(train, seed)
     val = seeded_order(val, seed)
 
-    b1_all, b1_ledger = build_b1(train_by_id, pool_ids, seed)
+    b1_all, b1_ledger = b1_prebuilt if b1_prebuilt is not None else build_b1(train_by_id, pool_ids, seed)
     for example in b1_all:
         validate_example(example)
         if example["finqa_id"] in forbidden:
             raise AssertionError("B1 example sourced from dev/test")
     b1_matched = b1_all[: len(tool_examples)] if tool_examples else []
 
+    b1_full_train, b1_full_val = split_train_val(b1_all, data_cfg["val_fraction"], seed)
+    b1_sm_train, b1_sm_val = split_train_val(b1_matched, data_cfg["val_fraction"], seed)
     outputs = {
         "a1_train": train, "a1_val": val,
         "b1_full": b1_all, "b1_size_matched": b1_matched,
+        "b1_full_train": seeded_order(b1_full_train, seed), "b1_full_val": seeded_order(b1_full_val, seed),
+        "b1_size_matched_train": seeded_order(b1_sm_train, seed), "b1_size_matched_val": seeded_order(b1_sm_val, seed),
     }
+    from a1.experiments import check_protocol_consistency
+    stale = check_protocol_consistency([e for examples in outputs.values() for e in examples])
+    if stale:
+        raise AssertionError(f"{len(stale)} tool examples were built under a different prompt/tool protocol: {stale[:3]}")
     files = {}
     for label, examples in outputs.items():
         path = paths["data"] / f"{label}.jsonl"
@@ -529,3 +589,49 @@ def paired_comparison(scores_a, scores_b, key):
     return {"metric": key, "both_correct": both, "neither": neither,
             "only_treatment_correct": only_b, "only_base_correct": only_a,
             "discordant_pairs": n, "sign_test_p_two_sided": round(p_value, 6)}
+
+
+def write_freeze_multi(paths, cfg, adapters, selection, note, extra=None):
+    """Freeze ALL final artifacts: config, data files, every adapter, and the explicit arm/seed selection.
+
+    ``adapters`` = {"A1/seed_42": adapter_dir, ...}; ``selection`` = {"A1": [42, 123, 456], ...} is the
+    explicit statement of which configurations will be evaluated on the sealed test.
+    """
+    data_hashes = {name: sha256_file(paths["data"] / name) for name in sorted(os.listdir(paths["data"]))
+                   if name.endswith(".jsonl")}
+    freeze = {
+        "frozen_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "note": note,
+        "config_digest": frozen_config_digest(cfg), "selection": selection,
+        "data_sha256": data_hashes, "adapters": {k: adapter_digest(v) for k, v in sorted(adapters.items())},
+        "sealed_access_log": audit_sealed_log(paths), **(extra or {}),
+    }
+    write_json(paths["export"] / "FREEZE.json", freeze)
+    return freeze
+
+
+def check_freeze_multi(paths, cfg, adapters, confirmation, expected_confirmation="I_CONFIRM_FINAL_FREEZE"):
+    """Raise unless the sealed test may be opened for the frozen selection. Returns the freeze record."""
+    if confirmation != expected_confirmation:
+        raise PermissionError("explicit confirmation string missing or wrong: the sealed test stays closed")
+    if not cfg["sealed_test"]["run"]:
+        raise PermissionError("sealed_test.run is false: the test split stays sealed.")
+    path = paths["export"] / "FREEZE.json"
+    if not path.exists():
+        raise PermissionError("No FREEZE.json: freeze everything before opening the sealed test.")
+    freeze = read_json(path)
+    problems = []
+    if freeze["config_digest"] != frozen_config_digest(cfg):
+        problems.append("config")
+    for name, digest in freeze["data_sha256"].items():
+        if sha256_file(paths["data"] / name) != digest:
+            problems.append(f"data:{name}")
+    if set(adapters) != set(freeze["adapters"]):
+        problems.append("adapter set differs from the frozen selection")
+    for name, directory in adapters.items():
+        if name in freeze["adapters"] and adapter_digest(directory) != freeze["adapters"][name]:
+            problems.append(f"adapter:{name}")
+    if audit_sealed_log(paths)["final_evaluation_reads"]:
+        problems.append("the sealed test was already opened once (run it only once)")
+    if problems:
+        raise PermissionError(f"Frozen artifacts changed since FREEZE.json: {problems}")
+    return freeze

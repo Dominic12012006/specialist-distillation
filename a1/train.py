@@ -260,6 +260,11 @@ def train(cfg, train_examples, val_examples, out_dir, config_digest, hf_token=No
 
     model.train()
     started = time.time()
+    elapsed_offset = 0.0   # cumulative wall time across resumed sessions
+    if start_step and os.path.exists(log_path):
+        prior = [json.loads(line) for line in open(log_path, encoding="utf-8") if line.strip()]
+        prior = [row for row in prior if row["step"] <= start_step]
+        elapsed_offset = prior[-1]["elapsed_s"] if prior else 0.0
     status = "completed"
     last_val = None
     for step in range(start_step, total_steps):
@@ -287,7 +292,7 @@ def train(cfg, train_examples, val_examples, out_dir, config_digest, hf_token=No
         optimizer.zero_grad(set_to_none=True)
 
         entry = {"step": step + 1, "epoch": group[0][0], "train_loss": step_loss / max(1, group_tokens),
-                 "lr": cfg["lr"] * factor, "grad_norm": grad_norm, "elapsed_s": round(time.time() - started, 1)}
+                 "lr": cfg["lr"] * factor, "grad_norm": grad_norm, "elapsed_s": round(elapsed_offset + time.time() - started, 1)}
         if (step + 1) % cfg["eval_every"] == 0 or step + 1 == total_steps:
             last_val = evaluate_loss(model, val_items, tokenizer.pad_token_id, device, dtype, cfg["micro_batch"])
             entry["val_loss"] = last_val
@@ -296,7 +301,7 @@ def train(cfg, train_examples, val_examples, out_dir, config_digest, hf_token=No
         if (step + 1) % 5 == 0 or "val_loss" in entry:
             log(json.dumps(entry))
 
-        out_of_time = cfg.get("time_budget_s") and time.time() - started > cfg["time_budget_s"]
+        out_of_time = cfg.get("time_budget_s") and time.time() - started > cfg["time_budget_s"]  # per SESSION
         if (step + 1) % cfg["save_every"] == 0 or step + 1 == total_steps or out_of_time:
             _save_checkpoint(model, optimizer, scaler, step + 1, ckpt_dir, config_digest, cfg["keep_last"])
         if out_of_time and step + 1 < total_steps:
@@ -308,9 +313,13 @@ def train(cfg, train_examples, val_examples, out_dir, config_digest, hf_token=No
         final_dir = os.path.join(out_dir, "adapter_final")
         model.save_pretrained(final_dir)
         tokenizer.save_pretrained(final_dir)
+    supervised = sum(1 for item in train_items for label in item["labels"] if label != IGNORE_INDEX)
+    log_rows = [json.loads(line) for line in open(log_path, encoding="utf-8")] if os.path.exists(log_path) else []
     return {"status": status, "total_steps": total_steps, "start_step": start_step,
             "final_val_loss": last_val, "precision": precision_name,
             "n_train": len(train_items), "n_val": len(val_items),
+            "supervised_tokens": supervised, "total_tokens": sum(len(i["input_ids"]) for i in train_items),
+            "elapsed_s": log_rows[-1]["elapsed_s"] if log_rows else None,
             "dropped": dropped_train + dropped_val}
 
 

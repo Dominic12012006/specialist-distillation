@@ -1,0 +1,36 @@
+{
+  "b1_full": {
+    "records": 2699,
+    "unique_ids": true,
+    "failing_examples": 0,
+    "problem_counts": {},
+    "failing_ids_sample": [],
+    "unique_questions": 2699,
+    "size_matched_records": 109,
+    "size_matched_is_prefix_of_full": true,
+    "expected_count_ok": true,
+    "ok": true
+  },
+  "b1_size_matched": {
+    "records": 109,
+    "unique_ids": true,
+    "failing_examples": 0,
+    "problem_counts": {},
+    "failing_ids_sample": [],
+    "unique_questions": 109,
+    "expected_count_ok": true,
+    "ok": true
+  },
+  "a1_vs_b1": {
+    "a1_tool_questions": 109,
+    "size_matched_questions_also_in_a1_tool_layer": 65,
+    "b1_full_questions_also_in_a1_tool_layer": 65,
+    "a1_ids_in_dev": 0,
+    "b1_ids_in_dev": 0
+  },
+  "design_notes": {
+    "b1_contains_language_core": false,
+    "b1_assistant_reasoning_text": "empty before FINAL ANSWER (human programs carry no rationale)",
+    "size_matching_rule": "first N examples of the full file in deterministic seeded order, N = number of A1 verified tool trajectories"
+  }
+}

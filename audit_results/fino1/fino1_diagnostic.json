@@ -1,0 +1,72 @@
+{
+  "fino1": {
+    "rows": 5499,
+    "columns": {
+      "Open-ended Verifiable Question": 5499,
+      "Ground-True Answer": 5499,
+      "Complex_CoT": 5499,
+      "Response": 5499
+    },
+    "missing_or_empty[Complex_CoT]": 0,
+    "non_string[Complex_CoT]": 0,
+    "missing_or_empty[Ground-True Answer]": 0,
+    "non_string[Ground-True Answer]": 0,
+    "missing_or_empty[Open-ended Verifiable Question]": 0,
+    "non_string[Open-ended Verifiable Question]": 0,
+    "missing_or_empty[Response]": 0,
+    "non_string[Response]": 0,
+    "prompt_length_chars": {
+      "n": 5499,
+      "p05": 1655,
+      "p50": 4131,
+      "p95": 6437,
+      "max": 16266
+    },
+    "prompts_containing_marker_word": {
+      "question:": 5499,
+      "context:": 5499,
+      "table": 2442,
+      "answer:": 5499
+    },
+    "question_marker_count_distribution": {
+      "1": 5499
+    },
+    "rows_with_question_marker": 5499,
+    "tail_after_last_marker_chars": {
+      "n": 5499,
+      "p05": 62,
+      "p50": 97,
+      "p95": 168,
+      "max": 375
+    },
+    "tail_multiline_fraction": 1.0,
+    "tail_ends_with_question_mark_fraction": 0.0,
+    "context_part_numbers_p50": 31,
+    "prompts_with_fewer_than_8_numbers": 12
+  },
+  "hypotheses": {
+    "H1_current_rule_exact_question_match": 0,
+    "H2_first_marker_tail_exact_match": 0,
+    "H3_first_line_of_tail_matches": 5499,
+    "H4_question_is_substring_of_prompt (any FinQA question)": 5499,
+    "H5_prompt_starts_with_a_FinQA_question": 0,
+    "H6_numeric_context_jaccard>=0.85_with_a_train_or_dev_record": 5081,
+    "H6_best_match_split": {
+      "train": 5081
+    },
+    "H6_numeric_jaccard_distribution": {
+      "n": 5487,
+      "p05": 0.0,
+      "p50": 1.0,
+      "p95": 1.0,
+      "max": 1.0
+    }
+  },
+  "likely_causes": [
+    "The question is present but the 'last Question:' split captures extra trailing text: split rule needs adjusting."
+  ],
+  "finqa_reference_records": {
+    "train_and_dev": 7134,
+    "sealed_test_read": false
+  }
+}

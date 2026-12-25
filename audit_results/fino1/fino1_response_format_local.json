@@ -1,0 +1,26 @@
+{
+  "scope": "aggregate only; FinQA train+dev reference; sealed test not read",
+  "counts": {
+    "eligible": 4924,
+    "program_answer_present_but_not_last_number": 1122,
+    "  (of these) tail contains cue: therefore": 134,
+    "  (of these) tail contains cue: equals/=": 101,
+    "last_number_matches (accepted by current rule)": 2026,
+    "program_answer_absent_from_response (real contradiction or different units)": 1677,
+    "ground_truth_string_in_response_but_no_numeric_match": 99,
+    "  (of these) tail contains cue: so,": 5,
+    "  (of these) tail contains cue: bold": 3
+  },
+  "position_from_end_of_first_matching_number (0=last, 5=5 or more from end)": {
+    "0": 11,
+    "1": 343,
+    "2": 393,
+    "3": 160,
+    "4": 128,
+    "5": 87
+  },
+  "response_length_chars_p50_p95": [
+    134,
+    604
+  ]
+}

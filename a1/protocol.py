@@ -34,6 +34,11 @@ SYSTEM_PROMPT = (
     "Give other values as plain numbers in the units used by the report."
 )
 
+# Student-facing tool schemas (used for training AND evaluation of every arm).
+# NOTE: the calculate description deliberately contains NO concrete numbers: the pilot's description contained
+# the example "(120 - 100) / 100 * 100", which the trained model copied verbatim on 1 of 24 dev questions.
+# The teacher keeps a frozen copy of the pilot schema (a1.teacher.TEACHER_TOOL_SCHEMAS) purely so the
+# existing teacher request cache stays valid; teacher trajectories never contained the example expression.
 TOOL_SCHEMAS = [
     {
         "type": "function",
@@ -62,7 +67,7 @@ TOOL_SCHEMAS = [
                 "properties": {
                     "expression": {
                         "type": "string",
-                        "description": "Arithmetic expression, e.g. (120 - 100) / 100 * 100.",
+                        "description": "Arithmetic expression built only from numbers found via search_report or given in the question.",
                     }
                 },
                 "required": ["expression"],

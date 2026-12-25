@@ -1,0 +1,98 @@
+{
+  "arms": {
+    "A0": {
+      "per_question_fields_changed_other_than_calc_hit_and_category": 0,
+      "n_calc_hit_original": 0,
+      "n_calc_hit_corrected": 0
+    },
+    "A1": {
+      "per_question_fields_changed_other_than_calc_hit_and_category": 0,
+      "n_calc_hit_original": 3,
+      "n_calc_hit_corrected": 8
+    }
+  },
+  "reconstruction_fidelity": {
+    "A0": {
+      "questions": 24,
+      "score_dicts_identical": true,
+      "mismatching": [],
+      "aggregate_metrics_identical": true
+    },
+    "A1": {
+      "questions": 24,
+      "score_dicts_identical": true,
+      "mismatching": [],
+      "aggregate_metrics_identical": true
+    }
+  },
+  "changed_questions": {
+    "A0": [],
+    "A1": [
+      {
+        "id": "BLL/2007/page_35.pdf-1",
+        "calc_hit": [
+          false,
+          true
+        ],
+        "category": [
+          "correct",
+          "correct"
+        ]
+      },
+      {
+        "id": "HOLX/2010/page_124.pdf-1",
+        "calc_hit": [
+          false,
+          true
+        ],
+        "category": [
+          "correct",
+          "correct"
+        ]
+      },
+      {
+        "id": "NKE/2016/page_37.pdf-1",
+        "calc_hit": [
+          false,
+          true
+        ],
+        "category": [
+          "correct",
+          "correct"
+        ]
+      },
+      {
+        "id": "ETR/2004/page_213.pdf-4",
+        "calc_hit": [
+          false,
+          true
+        ],
+        "category": [
+          "correct",
+          "correct"
+        ]
+      },
+      {
+        "id": "ETR/2008/page_355.pdf-1",
+        "calc_hit": [
+          false,
+          true
+        ],
+        "category": [
+          "correct",
+          "correct"
+        ]
+      }
+    ]
+  },
+  "metric_diffs": {
+    "A0": {},
+    "A1": {
+      "tool_use.calc_result_matches_gold_rate": {
+        "original": 0.125,
+        "corrected": 0.3333
+      }
+    }
+  },
+  "paired_original_metrics_unchanged": true
+}

@@ -1,0 +1,48 @@
+{
+  "A0_metrics_recompute_diffs": [],
+  "A1_metrics_recompute_diffs": [],
+  "calc_hit_defect_check": {
+    "A0": {
+      "calc_hit_original": 0,
+      "calc_hit_tolerant_posthoc": 0,
+      "n": 24,
+      "questions_flipped_by_tolerance": 0,
+      "posthoc_error_taxonomy": {
+        "calculation_wrong": 12,
+        "retrieval_miss": 9,
+        "correct": 1,
+        "answer_correct_but_format_marker_missing": 2
+      }
+    },
+    "A1": {
+      "calc_hit_original": 3,
+      "calc_hit_tolerant_posthoc": 8,
+      "n": 24,
+      "questions_flipped_by_tolerance": 5,
+      "posthoc_error_taxonomy": {
+        "correct": 9,
+        "retrieval_miss": 6,
+        "calculation_wrong": 6,
+        "max_turns_no_answer": 3
+      }
+    }
+  },
+  "retrieval_parity": {
+    "identical_first_query_count": 4,
+    "identical_first_search_coverage_count": 24,
+    "n": 24,
+    "A0_first_query_equals_question": 0,
+    "A1_first_query_equals_question": 0,
+    "A0_mean_first_query_words": 6.0,
+    "A1_mean_first_query_words": 5.0,
+    "A1_questions_with_more_than_one_search": 3
+  },
+  "a1_wrong_but_answered": 12,
+  "a1_loop_cases_calls": [
+    6,
+    6,
+    6
+  ],
+  "dev_subset_ids_in_teacher_ids": 0,
+  "dev_subset_filenames_in_teacher_filenames": 0
+}

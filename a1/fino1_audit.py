@@ -37,13 +37,24 @@ FIELDS = {
 QUESTION_MARKER_RE = re.compile(r"question\s*:", re.IGNORECASE)
 
 
+ANSWER_TAIL_RE = re.compile(r"\s*\banswer\s*:.*$", re.IGNORECASE | re.DOTALL)
+
+
 def split_prompt(prompt):
-    """Split a Fino1 prompt into (context, question|None) at the last 'Question:'."""
+    """Split a Fino1 prompt into (context, question|None) at the last 'Question:' marker.
+
+    Real Fino1 prompts end with ``Question: <question>\nAnswer:``; the diagnostic on the actual dataset
+    (audit_results/fino1/fino1_diagnostic.json) showed that EVERY prompt has exactly one 'Question:' marker
+    followed by a multi-line tail, so the question must be cut at the trailing 'Answer:' text. The
+    pilot's rule kept that tail and therefore matched 0 of 5,499 rows. This change repairs the parsing
+    only: alignment still requires an exact question match AND report-number agreement.
+    """
     markers = list(QUESTION_MARKER_RE.finditer(prompt))
     if not markers:
         return prompt, None
     last = markers[-1]
-    return prompt[: last.start()], prompt[last.end():].strip()
+    tail = ANSWER_TAIL_RE.sub("", prompt[last.end():]).strip()
+    return prompt[: last.start()], tail
 
 
 def _number_keys(text):

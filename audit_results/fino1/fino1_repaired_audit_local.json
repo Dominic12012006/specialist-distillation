@@ -1,0 +1,30 @@
+{
+  "scope": "FinQA train+dev only; sealed test NOT read; aggregate counts only",
+  "rows_inspected": 5499,
+  "accepted": 1563,
+  "outcomes": {
+    "fino1_response_answer_conflicts_with_program": 2898,
+    "accepted": 1563,
+    "finqa_label_conflict": 415,
+    "fino1_cot_conclusion_conflicts_with_program": 364,
+    "alignment:ambiguous": 106,
+    "cot_does_not_cite_program_operands": 99,
+    "finqa_label_unlabeled_answer": 42,
+    "alignment:no_context_in_prompt": 12
+  },
+  "alignment_by_split_or_status": {
+    "train": 5381,
+    "ambiguous": 106,
+    "no_context_in_prompt": 12
+  },
+  "alignment_jaccard_p05_p50_min": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "operand_coverage_of_audited_rows_p05_p50": [
+    0.5,
+    1.0
+  ],
+  "distinct_finqa_records_accepted": 1563
+}

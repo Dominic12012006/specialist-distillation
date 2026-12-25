@@ -17,9 +17,11 @@ No API key is ever read here: the caller passes in a ``chat_fn``.
 import hashlib
 import json
 import os
+import random
 import time
+from urllib.parse import urlparse
 
-from a1.protocol import SYSTEM_PROMPT, TOOL_SCHEMAS, make_assistant_message
+from a1.protocol import SYSTEM_PROMPT, make_assistant_message
 from a1.tools import ToolSession
 from a1.verify_traj import verify_trajectory
 
@@ -30,6 +32,23 @@ TEACHER_GUIDANCE = (
     "need, search again with different keywords. Do not put numbers into calculate "
     "that you have not seen in a search result."
 )
+
+
+# Frozen copy of the PILOT tool schemas as sent to the teacher. Do not edit: the teacher request cache is keyed by
+# the full request body, so changing this block would invalidate every cached response (and cost API calls).
+# Its calculate description contains a numeric example; teacher trajectories were verified to never contain it.
+TEACHER_TOOL_SCHEMAS = [
+    {"type": "function", "function": {
+        "name": "search_report",
+        "description": "Keyword search over the financial report text and tables.",
+        "parameters": {"type": "object", "properties": {"query": {
+            "type": "string", "description": "Keywords describing the facts to look up."}}, "required": ["query"]}}},
+    {"type": "function", "function": {
+        "name": "calculate",
+        "description": "Evaluate an arithmetic expression.",
+        "parameters": {"type": "object", "properties": {"expression": {
+            "type": "string", "description": "Arithmetic expression, e.g. (120 - 100) / 100 * 100."}}, "required": ["expression"]}}},
+]
 
 
 class BudgetExhausted(RuntimeError):
@@ -85,31 +104,99 @@ class CachedChat:
         wait = self.min_interval_s - (time.time() - self._last_call)
         if wait > 0:
             self._sleep(wait)
-        response = self._call_with_retry(request)
+        response, attempts = self._call_with_retry(request)
         self._last_call = time.time()
         self.api_calls += 1
+        # Provenance comes from the chat function that ACTUALLY made the call (its real client endpoint and the
+        # provider's own response fields), never from a config value that may have been overridden afterwards.
+        meta = dict(response.pop("meta", None) or getattr(self.chat_fn, "endpoint_info", None) or {})
+        provenance = {"recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "attempts": attempts,
+                      "model_requested": request.get("model"), **meta}
         self.cache[key] = response
         with open(self.cache_path, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps({"key": key, "request": request, "response": response},
+            handle.write(json.dumps({"key": key, "request": request, "response": response, "provenance": provenance},
                                     ensure_ascii=False) + "\n")
             handle.flush()
             os.fsync(handle.fileno())
         return response
 
     def _call_with_retry(self, request):
+        """Returns (response, attempts). Backoff with jitter; honours a provider Retry-After header."""
         delay = 2.0
         for attempt in range(self.max_retries):
             try:
-                return self.chat_fn(request)
+                return self.chat_fn(request), attempt + 1
             except Exception as exc:  # noqa: BLE001 - provider exceptions vary
                 status = getattr(exc, "status_code", None)
                 retryable = status in (408, 409, 429, 500, 502, 503, 504) or status is None and \
                     exc.__class__.__name__ in ("APIConnectionError", "APITimeoutError", "RateLimitError")
                 if not retryable or attempt == self.max_retries - 1:
                     raise
-                self._sleep(delay)
+                wait = _retry_after_seconds(exc)
+                self._sleep(min(wait if wait is not None else delay * (1 + 0.25 * random.random()), 120.0))
                 delay = min(delay * 2, 60.0)
         raise RuntimeError("unreachable")
+
+
+def _retry_after_seconds(exc):
+    """Seconds from a Retry-After header on an HTTP error, if the exception carries one."""
+    headers = getattr(getattr(exc, "response", None), "headers", None)
+    try:
+        value = headers.get("retry-after") if headers is not None else None
+        return float(value) if value is not None else None
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def sanitize_base_url(base_url):
+    """scheme://host[:port]/path with credentials, query and fragment removed."""
+    parsed = urlparse(str(base_url))
+    host = parsed.hostname or ""
+    port = f":{parsed.port}" if parsed.port else ""
+    return f"{parsed.scheme}://{host}{port}{parsed.path}".rstrip("/")
+
+
+def verify_cache(path):
+    """Integrity report for a teacher request cache (read-only).
+
+    Checks: parseable lines, duplicate keys, key == sha256(request) (tamper/corruption), response shape,
+    and how many entries carry request-level provenance.
+    """
+    report = {"entries": 0, "unparseable_lines": 0, "duplicate_keys": 0, "key_mismatches": 0,
+              "malformed_responses": 0, "with_provenance": 0, "without_provenance_legacy": 0,
+              "models_requested": {}, "endpoints": {}, "served_by": {}}
+    seen = set()
+    with open(path, "r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                entry = json.loads(line)
+            except json.JSONDecodeError:
+                report["unparseable_lines"] += 1
+                continue
+            report["entries"] += 1
+            if entry.get("key") in seen:
+                report["duplicate_keys"] += 1
+            seen.add(entry.get("key"))
+            if entry.get("key") != request_key(entry.get("request")):
+                report["key_mismatches"] += 1
+            response = entry.get("response") or {}
+            if not isinstance(response.get("content"), str) or not isinstance(response.get("tool_calls"), list):
+                report["malformed_responses"] += 1
+            prov = entry.get("provenance")
+            if prov:
+                report["with_provenance"] += 1
+                for field, bucket in (("model_requested", "models_requested"), ("endpoint_host", "endpoints"),
+                                      ("served_by", "served_by")):
+                    value = prov.get(field) or "unknown"
+                    report[bucket][value] = report[bucket].get(value, 0) + 1
+            else:
+                report["without_provenance_legacy"] += 1
+    report["ok"] = not (report["unparseable_lines"] or report["duplicate_keys"] or report["key_mismatches"]
+                        or report["malformed_responses"])
+    return report
 
 
 def make_openai_chat_fn(base_url, api_key):
@@ -117,6 +204,9 @@ def make_openai_chat_fn(base_url, api_key):
     from openai import OpenAI  # lazy import
 
     client = OpenAI(base_url=base_url, api_key=api_key, max_retries=0, timeout=120)
+    # taken from the client object that will really be used for the calls
+    endpoint_url = sanitize_base_url(client.base_url)
+    endpoint_host = urlparse(endpoint_url).hostname
 
     def chat_fn(request):
         body = dict(request)
@@ -137,8 +227,15 @@ def make_openai_chat_fn(base_url, api_key):
                 "completion_tokens": getattr(usage, "completion_tokens", None),
             },
             "model": response.model,
+            "meta": {
+                "endpoint_host": endpoint_host, "endpoint_base_url": endpoint_url,
+                "model_returned": response.model,
+                # OpenRouter reports the upstream provider that served the request in a `provider` field
+                "served_by": getattr(response, "provider", None) or (getattr(response, "model_extra", None) or {}).get("provider"),
+            },
         }
 
+    chat_fn.endpoint_info = {"endpoint_host": endpoint_host, "endpoint_base_url": endpoint_url}
     return chat_fn
 
 
@@ -176,7 +273,7 @@ def run_teacher_episode(record, chat, model, request_params, max_turns=8):
     stored = []
     n_requests = 0
     for _ in range(max_turns):
-        request = {"model": model, "messages": conversation, "tools": TOOL_SCHEMAS,
+        request = {"model": model, "messages": conversation, "tools": TEACHER_TOOL_SCHEMAS,
                    "tool_choice": "auto", **request_params}
         response = chat(request)
         n_requests += 1
@@ -216,14 +313,18 @@ def run_teacher_episode(record, chat, model, request_params, max_turns=8):
 
 
 def generate_verified(records, chat, model, request_params, max_turns=8,
-                      stop_after_verified=None, progress=None):
+                      stop_after_verified=None, progress=None, max_wall_s=None):
     """Run the teacher over ``records`` and verify every completed trajectory.
 
     Returns (accepted, ledger). The ledger has one entry per attempted record
     with its status and every rejection reason, so nothing is silently dropped.
     """
     accepted, ledger = [], []
+    started = time.time()
     for position, record in enumerate(records):
+        if max_wall_s is not None and time.time() - started > max_wall_s:
+            ledger.append({"id": record["id"], "status": "not_attempted", "reasons": ["wall_clock_budget"]})
+            continue
         try:
             episode = run_teacher_episode(record, chat, model, request_params, max_turns)
         except BudgetExhausted:

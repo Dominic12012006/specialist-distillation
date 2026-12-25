@@ -1,6 +1,5 @@
 """CPU-only end-to-end test of every non-GPU stage on tiny synthetic data."""
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -84,7 +83,10 @@ def test_full_cpu_pipeline(env):
     assert not any("b1-" in e["id"] for e in outputs["a1_train"])  # B1 never mixed into A1
     for info in manifest["files"].values():
         assert sha256_file(info["path"]) == info["sha256"]
-    assert (paths["data"] / "SHA256SUMS").read_text().count("\n") == 4
+    names = sorted(line.split()[1] for line in (paths["data"] / "SHA256SUMS").read_text().splitlines())
+    assert names == sorted(f"{n}.jsonl" for n in (
+        "a1_train", "a1_val", "b1_full", "b1_full_train", "b1_full_val",
+        "b1_size_matched", "b1_size_matched_train", "b1_size_matched_val"))
     tool_examples = [e for e in outputs["a1_train"] + outputs["a1_val"] if e["layer"] == "tool_trajectory"]
     assert len(tool_examples) == 6 and tool_examples[0]["verification"]["status"] == "verified_tools_executed"
 

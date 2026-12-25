@@ -1,0 +1,29 @@
+[
+  {
+    "metric": "correct_strict",
+    "both_correct": 1,
+    "neither": 15,
+    "only_treatment_correct": 8,
+    "only_base_correct": 0,
+    "discordant_pairs": 8,
+    "sign_test_p_two_sided": 0.007812
+  },
+  {
+    "metric": "trajectory_verified",
+    "both_correct": 0,
+    "neither": 17,
+    "only_treatment_correct": 7,
+    "only_base_correct": 0,
+    "discordant_pairs": 7,
+    "sign_test_p_two_sided": 0.015625
+  },
+  {
+    "metric": "calc_hit",
+    "both_correct": 0,
+    "neither": 16,
+    "only_treatment_correct": 8,
+    "only_base_correct": 0,
+    "discordant_pairs": 8,
+    "sign_test_p_two_sided": 0.007812
+  }
+]

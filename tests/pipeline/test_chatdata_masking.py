@@ -3,7 +3,6 @@ import pytest
 from a1.assemble import tool_trajectory_example
 from a1.chatdata import IGNORE_INDEX, assert_mask_invariants, assistant_spans, render_with_mask, trained_text
 from a1.finqa_data import build_b1_trajectory
-from a1.protocol import TOOL_SCHEMAS
 from tests.pipeline.helpers import FakeTokenizer, make_record
 
 TOK = FakeTokenizer()

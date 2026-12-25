@@ -6,7 +6,6 @@ from a1.assemble import (
 )
 from a1.eval_harness import aggregate, render_prompt_factory, run_episodes, score_episode, wilson_interval
 from a1.finqa_data import build_b1_trajectory
-from a1.protocol import SYSTEM_PROMPT
 from a1.train import build_schedule, epoch_order, lr_factor, n_optimizer_steps, supervised_token_count
 from tests.pipeline.helpers import FakeTokenizer, make_record
 

@@ -1,5 +1,7 @@
 # A1 Dataset Audit and Decision Report
 
+> **Addendum (final engineering pass).** §4 (Fino1) is superseded by `docs/A1_FINO1_DECISION.md`: the pilot's 0-row yield was a parser defect (every prompt ends `Question: <q>\nAnswer:`); after the repair the audit accepts **1,563** rows (aligned to train, 0 to dev) with every verification standard unchanged; the domain layer is kept (cap 400). Other changes: B1 datasets were re-verified independently (2,699 and 109 records, 0 failures; `audit_results/b1_verification.json`); the student-facing `calculate` description no longer contains a numeric example (the pilot model copied it once; the teacher keeps a frozen copy so the cached requests stay valid); accepted Fino1 records must also lie in the clean, unflagged train pool. Paths: pilot outputs now live under `runs/a1_pilot/`.
+
 Status of every number below is tagged:
 
 - **[MEASURED-LOCAL]** computed on this repository's CPU on public data that is small and was fetched for the audit

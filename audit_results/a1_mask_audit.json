@@ -1,0 +1,46 @@
+{
+  "examples": 1303,
+  "tokenizer": "tokenizers (shipped tokenizer.json) + shipped chat_template.jinja",
+  "by_layer": {
+    "language_core": {
+      "n": 1194,
+      "tokens_p50_p95_max": [
+        284,
+        618,
+        1132
+      ],
+      "supervised_fraction_mean": 0.549,
+      "mask_violations": 0,
+      "too_long": 0
+    },
+    "tool_trajectory": {
+      "n": 109,
+      "tokens_p50_p95_max": [
+        1001,
+        1813,
+        3578
+      ],
+      "supervised_fraction_mean": 0.1278,
+      "mask_violations": 0,
+      "too_long": 2
+    }
+  },
+  "too_long_examples": [
+    {
+      "id": "a1-tool-HII/2015/page_120.pdf-1",
+      "n_tokens": 3578
+    },
+    {
+      "id": "a1-tool-UNP/2014/page_21.pdf-4",
+      "n_tokens": 3195
+    }
+  ],
+  "violations_sample": [],
+  "assistant_turn_roundtrips_checked": 375,
+  "assistant_turn_roundtrip_failures": 0,
+  "total_supervised_tokens": 227453,
+  "supervised_tokens_by_layer": {
+    "language_core": 211479,
+    "tool_trajectory": 15974
+  }
+}

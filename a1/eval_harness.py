@@ -5,10 +5,13 @@ code: same system prompt, tool schemas, real tool execution, greedy decoding,
 turn limit and scoring. ``generate_fn`` is the only model-specific part.
 """
 
+import ast
 import collections
+import json
 import math
+import re
 
-from a1.finqa_data import label_audit, operand_coverage
+from a1.finqa_data import label_audit, number_in, operand_coverage, program_operands
 from a1.protocol import (
     SYSTEM_PROMPT,
     TOOL_SCHEMAS,
@@ -20,28 +23,37 @@ from a1.protocol import (
 )
 from a1.tools import ToolSession
 from a1.verify_traj import verify_trajectory
+from domain.finqa.verification.answer_verifier import FinQAExecutionError, parse_program
 
 MAX_CALLS_PER_TURN = 4
 
 
-def render_prompt_factory(tokenizer):
+def render_prompt_factory(tokenizer, tools=None):
+    tools = TOOL_SCHEMAS if tools is None else tools
+
     def render(messages):
         return tokenizer.apply_chat_template(
-            messages, tools=TOOL_SCHEMAS, tokenize=False, add_generation_prompt=True)
+            messages, tools=tools, tokenize=False, add_generation_prompt=True)
     return render
 
 
-def run_episodes(records, generate_fn, render_prompt, max_turns=6, progress=None):
+def run_episodes(records, generate_fn, render_prompt, max_turns=6, progress=None, prefix_messages=None):
     """Run the multi-turn tool loop for every record in lock-step batches.
 
     ``generate_fn(list[str]) -> list[str]`` returns one completion per prompt
     (text up to the end-of-turn token). Returns one state dict per record.
+
+    ``prefix_messages`` (few-shot demonstrations: complete user/assistant/tool exchanges) are placed
+    between the system prompt and the real question. They are NOT part of the scored trajectory:
+    ``state["trajectory_start"]`` marks where the model's own episode begins.
     """
+    prefix = list(prefix_messages or [])
     states = [{
         "record": record,
         "session": ToolSession(record),
-        "messages": [{"role": "system", "content": SYSTEM_PROMPT},
+        "messages": [{"role": "system", "content": SYSTEM_PROMPT}, *prefix,
                      {"role": "user", "content": record["question"]}],
+        "trajectory_start": 2 + len(prefix),
         "calls": [],
         "raw_turns": [],
         "malformed_turns": 0,
@@ -89,7 +101,122 @@ def run_episodes(records, generate_fn, render_prompt, max_turns=6, progress=None
     return states
 
 
-def score_episode(state):
+# --- calculate() result vs gold (corrected definition; see docs/A1_METRIC_CORRECTION.md) ---------
+# A calculator result is an UNROUNDED number, so it must not be judged at "its own precision"
+# the way a human-written final answer is (that rule demanded ~1e-9 agreement with a gold value
+# that FinQA only stores to 5 decimals: the project executor does round(result, 5)).
+GOLD_DECIMALS = 5          # official FinQA exe_ans precision (answer_verifier.execute_program)
+OBSERVATION_REL_SLACK = 1e-9   # calculate observations are formatted to 10 significant digits
+
+
+def calc_result_matches_gold(value, gold):
+    """Does one calculate() result equal the gold answer (up to the gold's own rounding)?
+
+    * numeric gold: match x or 100x (FinQA stores ratios as fractions, answers as percents),
+      within half a unit of the 5th decimal of the gold (scaled for the 100x form) plus a
+      1e-9 relative slack for observation formatting. The sign-flipped result is also
+      accepted (same leniency as the original rule: (b-a) vs (a-b)).
+    * yes/no gold: follows the project's ``greater`` convention (see B1 construction):
+      the expression is ``a - b``, positive means "yes".
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return False
+    text = str(gold).strip().lower()
+    if text in ("yes", "no"):
+        return (value > 0) == (text == "yes")
+    try:
+        target = float(gold)
+    except (TypeError, ValueError):
+        return False
+    if not math.isfinite(target):
+        return False
+    for scale in (1.0, 100.0):
+        candidate = target * scale
+        tolerance = 0.5 * 10 ** (-GOLD_DECIMALS) * scale + OBSERVATION_REL_SLACK * abs(candidate) + 1e-12
+        if abs(value - candidate) <= tolerance or abs(-value - candidate) <= tolerance:
+            return True
+    return False
+
+
+# --- failure taxonomy (mutually exclusive, exhaustive, heuristic; see docs/A1_EVALUATION_FRAMEWORK.md) ---
+FAILURE_CATEGORIES = (
+    "verified_correct",                     # strict-correct answer AND fully verified trajectory
+    "correct_answer_unverified_trajectory",  # strict-correct answer, trajectory not verified (e.g. from memory)
+    "tool_protocol_failure",                # malformed call, unknown tool, bad arguments or tool error
+    "no_final_answer",                      # loop / turn limit without an answer
+    "formatting_failure",                   # answer correct but FINAL ANSWER marker missing
+    "never_called_calculate",               # answered wrongly without any calculate call
+    "retrieval_failure",                    # not every gold operand appeared in the search observations
+    "correct_calculation_wrong_final_answer",  # some calculate result equals gold, final answer wrong
+    "incorrect_operands",                   # operands were retrieved but the calculate expressions miss gold operands
+    "incorrect_formula",                    # right operands, but a different set of operations than the gold program
+    "incorrect_calculation",                # right operands and operations, wrong structure/order/grouping
+)
+_GOLD_OP_SYMBOL = {"add": "+", "subtract": "-", "multiply": "*", "divide": "/", "exp": "**", "greater": "-"}
+_BIN_SYMBOL = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.Pow: "**"}
+
+
+def expression_operators(expression):
+    """Set of binary operator symbols used in an arithmetic expression (None if unparseable)."""
+    try:
+        tree = ast.parse(str(expression).strip(), mode="eval")
+    except SyntaxError:
+        return None
+    return {_BIN_SYMBOL.get(type(node.op), "?") for node in ast.walk(tree) if isinstance(node, ast.BinOp)}
+
+
+def expression_numbers(expression):
+    return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(expression))]
+
+
+def gold_operators(program):
+    """Operator symbols of the gold program, or None for programs with table aggregation ops."""
+    try:
+        steps = parse_program(program)
+    except FinQAExecutionError:
+        return None
+    symbols = set()
+    for operator, _, _ in steps:
+        if operator not in _GOLD_OP_SYMBOL:
+            return None
+        symbols.add(_GOLD_OP_SYMBOL[operator])
+    return symbols
+
+
+def classify_failure(record, calls, status, correct_strict, correct_lenient, trajectory_ok, coverage, calc_hit):
+    """One category per question, in strict priority order (so counts always sum to n)."""
+    if correct_strict:
+        return "verified_correct" if trajectory_ok else "correct_answer_unverified_trajectory"
+    if status == "malformed_tool_call" or any(not c["success"] or c["error_type"] in ("unknown_tool", "bad_arguments")
+                                              for c in calls):
+        return "tool_protocol_failure"
+    if status != "answered":
+        return "no_final_answer"
+    if correct_lenient:
+        return "formatting_failure"
+    calc_calls = [c for c in calls if c["name"] == "calculate"]
+    if not calc_calls:
+        return "never_called_calculate"
+    if coverage is not None and coverage < 1.0:
+        return "retrieval_failure"
+    if calc_hit:
+        return "correct_calculation_wrong_final_answer"
+    used_numbers = [n for c in calc_calls for n in expression_numbers(c["arguments"].get("expression", ""))]
+    operands = [abs(x) for x in program_operands(record.get("program"))]
+    if operands and not all(number_in(op, used_numbers) for op in operands):
+        return "incorrect_operands"
+    used_ops = set()
+    for c in calc_calls:
+        ops = expression_operators(c["arguments"].get("expression", ""))
+        if ops:
+            used_ops |= ops
+    expected_ops = gold_operators(record.get("program"))
+    if expected_ops is None or used_ops != expected_ops:
+        return "incorrect_formula"
+    return "incorrect_calculation"
+
+
+def score_episode(state, calc_matcher=calc_result_matches_gold):
     record = state["record"]
     gold = record["execution_answer"]
     calls = state["calls"]
@@ -102,15 +229,13 @@ def score_episode(state):
     calc_values = [c["raw"].get("result") for c in calls if c["name"] == "calculate" and c["success"]]
     names = [c["name"] for c in calls]
     coverage = operand_coverage(record, search_obs) if search_obs else (0.0 if calls else None)
-    calc_hit = any(
-        isinstance(v, (int, float)) and (answers_match(str(v), gold) or answers_match(str(-v), gold)
-                                         or (str(gold).lower() in ("yes", "no")))
-        for v in calc_values)
+    calc_hit = any(calc_matcher(v, gold) for v in calc_values)
 
     trajectory_ok = False
     if answered:
-        trajectory_ok = verify_trajectory(record, state["messages"][2:])["accepted"]
+        trajectory_ok = verify_trajectory(record, state["messages"][state.get("trajectory_start", 2):])["accepted"]
 
+    # legacy taxonomy: kept unchanged so the original pilot scores remain exactly reproducible
     if correct_strict:
         category = "correct"
     elif state["status"] == "malformed_tool_call":
@@ -151,6 +276,8 @@ def score_episode(state):
         "trajectory_verified": trajectory_ok,
         "malformed_turns": state["malformed_turns"],
         "category": category,
+        "failure_category": classify_failure(record, calls, state["status"], correct_strict, correct_lenient,
+                                             trajectory_ok, coverage, calc_hit),
     }
 
 
@@ -203,7 +330,63 @@ def aggregate(scores):
             "mean_calls_per_question": round(total_calls / n, 3) if n else None,
         },
         "error_taxonomy": dict(collections.Counter(s["category"] for s in scores).most_common()),
+        "failure_taxonomy": {c: sum(s.get("failure_category") == c for s in scores) for c in FAILURE_CATEGORIES},
     }
+
+
+def state_from_trace(record, trace):
+    """Rebuild a scoring state from a saved trace (offline re-scoring; no model, no generation).
+
+    ``trace`` = {"messages": [...], "status": str} as written by ``evaluate_arm``. Tool calls are
+    paired with the observation that followed them. ``valid`` / ``error_type`` are recovered from
+    the observation text the harness itself produced.
+    """
+    messages = trace["messages"]
+    start = 2 + int(trace.get("prefix_len", 0))   # few-shot demonstrations are not the model's own calls
+    calls = []
+    for index, message in enumerate(messages):
+        if index < start:
+            continue
+        for call in (message.get("tool_calls") or []):
+            function = call["function"]
+            observation = _observation_after(messages, index, call)
+            try:
+                payload = json.loads(observation)
+            except (TypeError, ValueError):
+                payload = {}
+            failed = "error" in payload
+            error = str(payload.get("error", ""))
+            if not failed:
+                error_type = None
+            elif error.startswith("Unknown tool"):
+                error_type = "unknown_tool"
+            elif error.startswith("Invalid arguments"):
+                error_type = "bad_arguments"
+            else:
+                error_type = "execution_error"
+            calls.append({
+                "name": function["name"], "arguments": function["arguments"],
+                "valid": error_type in (None, "execution_error"), "success": not failed,
+                "error_type": error_type, "observation": observation,
+                "raw": ({"success": True, "result": payload.get("result")} if not failed
+                        else {"success": False, "error": error}),
+            })
+    final = messages[-1] if messages else {}
+    answered = trace["status"] == "answered"
+    return {
+        "record": record, "messages": messages, "calls": calls, "status": trace["status"],
+        "trajectory_start": start,
+        "final_text": final.get("content") if answered else None,
+        "malformed_turns": 1 if trace["status"] == "malformed_tool_call" else 0,
+    }
+
+
+def _observation_after(messages, index, call):
+    """Observation (tool message content) answering ``call`` of assistant message ``index``."""
+    siblings = messages[index]["tool_calls"]
+    position = next(i for i, c in enumerate(siblings) if c is call)
+    cursor = index + 1 + position
+    return messages[cursor]["content"] if cursor < len(messages) and messages[cursor]["role"] == "tool" else ""
 
 
 # --------------------------------------------------------------------------

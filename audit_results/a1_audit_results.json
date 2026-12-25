@@ -1,0 +1,549 @@
+{
+  "checksums": {
+    "data_files": {
+      "a1_train": {
+        "manifest_sha_ok": true,
+        "sums_file_ok": true,
+        "records_declared": 1241,
+        "records_actual": 1241,
+        "sha256": "aca6ebbaafb6fba76b97d437e0ea983d14e4a9198b08e3de50cf7ada1dc48d79"
+      },
+      "a1_val": {
+        "manifest_sha_ok": true,
+        "sums_file_ok": true,
+        "records_declared": 62,
+        "records_actual": 62,
+        "sha256": "3264d07bb0de21782d76742c083123ff0cf0be2c8ae36538aeee2e5f98b7a045"
+      },
+      "b1_full": {
+        "manifest_sha_ok": true,
+        "sums_file_ok": true,
+        "records_declared": 2699,
+        "records_actual": 2699,
+        "sha256": "76fb67d708a29b483618a5f7b40bde027d1cee681ef4cd6b534720026ddf4926"
+      },
+      "b1_size_matched": {
+        "manifest_sha_ok": true,
+        "sums_file_ok": true,
+        "records_declared": 109,
+        "records_actual": 109,
+        "sha256": "94167f70c0980763b11e02c35b4ea97211505aa32fc2e194cc4129d0b516152f"
+      }
+    },
+    "experiment_record_matches_manifest": true,
+    "adapter_sha_matches_record": true,
+    "checkpoint_adapter_equals_final": {
+      "step_75": false,
+      "step_78": true
+    },
+    "config_digest_recomputed": "19d363c11dc74e7205f85299ad307902345f061439a7697b267407e73c5b1898",
+    "config_digest_recorded": "19d363c11dc74e7205f85299ad307902345f061439a7697b267407e73c5b1898",
+    "config_digest_matches": true,
+    "processed_train_matches_manifest": true,
+    "processed_dev_matches_manifest": true,
+    "finqa_source_sha256": {
+      "train": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
+      "dev": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+      "test": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+    },
+    "adapter_sha256": "908070f48fa7d1780931e625ca666bc91f417d39825926893a523edd91f859d2"
+  },
+  "data": {
+    "train_pool_size": 5697,
+    "flagged_train_ids": 30,
+    "pool_subset_of_train": true,
+    "pool_disjoint_from_flagged": true,
+    "teacher": {
+      "summary": {
+        "model": "openai/gpt-oss-120b",
+        "attempted": 180,
+        "verified": 109,
+        "pass_rate": 0.6056
+      },
+      "ledger_status_counts": {
+        "verified": 109,
+        "rejected": 71
+      },
+      "ledger_matches_summary": true,
+      "accepted_ids_in_clean_pool": true,
+      "accepted_unique": true,
+      "independent_reverification": {
+        "accepted": 109
+      },
+      "tool_calls_per_trajectory": {
+        "3": 15,
+        "2": 83,
+        "4": 5,
+        "6": 1,
+        "5": 3,
+        "7": 2
+      },
+      "attempted_ids_in_pool": true
+    },
+    "teacher_cache": {
+      "entries": 698,
+      "unique_keys": 698,
+      "request_models": {
+        "openai/gpt-oss-120b": 698
+      },
+      "response_models": {
+        "openai/gpt-oss-120b": 698
+      },
+      "finish_reasons": {
+        "tool_calls": 539,
+        "stop": 159
+      },
+      "total_completion_tokens": 83486,
+      "response_fields": {
+        "content": 698,
+        "tool_calls": 698,
+        "finish_reason": 698,
+        "usage": 698,
+        "model": 698
+      },
+      "provider_recorded_in_cache": "NO: cache stores model name only, not base_url/provider"
+    },
+    "a1": {
+      "records": {
+        "train": 1241,
+        "val": 62
+      },
+      "layers": {
+        "language_core": 1194,
+        "tool_trajectory": 109
+      },
+      "layers_train": {
+        "language_core": 1136,
+        "tool_trajectory": 105
+      },
+      "language_subsets": {
+        "smol-rewrite": 250,
+        "smol-summarize": 250,
+        "smol-magpie-ultra": 400,
+        "smol-constraints": 294
+      },
+      "unique_ids": true,
+      "schema_valid": true,
+      "arms": {
+        "A1": 1303
+      },
+      "verification_status": {
+        "unverified_public": 1194,
+        "verified_tools_executed": 109
+      },
+      "domain_reasoning_examples": 0,
+      "fino1_sourced_examples": 0,
+      "finqa_ids_in_dev": 0,
+      "finqa_ids_outside_clean_pool": 0,
+      "tool_examples_equal_teacher_accepted": true,
+      "tool_examples_reverified": {
+        "accepted": 109
+      },
+      "language_overlap_with_dev_questions_8gram": 0,
+      "val_fraction_actual": 0.0476,
+      "gold_program_leak_check_tool_examples": 0
+    },
+    "b1": {
+      "records": 2699,
+      "reverified": {
+        "accepted": 2699
+      },
+      "arms": {
+        "B1": 2699
+      },
+      "ids_in_dev": 0,
+      "ids_outside_pool": 0,
+      "size_matched_records": 109,
+      "size_matched_is_prefix": true,
+      "no_b1_id_in_a1": true,
+      "question_overlap_with_a1_tool": 65
+    },
+    "fino1_ledger": {
+      "rows": 5499,
+      "fields": [
+        "accepted",
+        "matched_id",
+        "operand_coverage",
+        "reason",
+        "row_index",
+        "split"
+      ],
+      "reasons": {
+        "alignment:no_question_match": 5487,
+        "alignment:no_context_in_prompt": 12
+      }
+    }
+  },
+  "training": {
+    "status": "completed",
+    "steps_logged": 78,
+    "total_steps": 78,
+    "steps_consistent": true,
+    "n_train_n_val": [
+      1240,
+      61
+    ],
+    "dropped": [
+      {
+        "id": "a1-tool-HII/2015/page_120.pdf-1",
+        "layer": "tool_trajectory",
+        "reason": "too_long",
+        "n_tokens": 3578
+      },
+      {
+        "id": "a1-tool-UNP/2014/page_21.pdf-4",
+        "layer": "tool_trajectory",
+        "reason": "too_long",
+        "n_tokens": 3195
+      }
+    ],
+    "train_loss_first3": [
+      1.2456,
+      0.9752,
+      1.0116
+    ],
+    "train_loss_last3": [
+      0.6396,
+      0.9463,
+      0.8665
+    ],
+    "train_loss_first5_mean": 0.9448,
+    "train_loss_last5_mean": 0.8651,
+    "any_nonfinite_loss": false,
+    "val_losses": [
+      [
+        25,
+        0.8849
+      ],
+      [
+        50,
+        0.8684
+      ],
+      [
+        75,
+        0.862
+      ],
+      [
+        78,
+        0.8617
+      ]
+    ],
+    "grad_norm_max": 0.781,
+    "elapsed_s_last": 611.9,
+    "epochs_in_log": [
+      0
+    ],
+    "precision": "fp16",
+    "adapter": {
+      "tensors": 392,
+      "dtypes": {
+        "F32": 392
+      },
+      "params": 36929536,
+      "lora_A_ranks": [
+        32
+      ],
+      "config": {
+        "base_model_name_or_path": "Qwen/Qwen2.5-1.5B-Instruct",
+        "r": 32,
+        "lora_alpha": 64,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "v_proj",
+          "o_proj",
+          "k_proj",
+          "up_proj",
+          "gate_proj",
+          "q_proj",
+          "down_proj"
+        ],
+        "task_type": "CAUSAL_LM",
+        "peft_type": "LORA"
+      },
+      "config_matches_yaml": true,
+      "has_nan_inf_check": "not checked (header only; no tensor load)"
+    },
+    "tokenizer_files_present": [
+      "chat_template.jinja",
+      "merges.txt",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "eval": {
+    "subset_ids_reproduce": true,
+    "A0_metrics_recomputed_match": true,
+    "A0_ids_match_subset": true,
+    "A1_metrics_recomputed_match": true,
+    "A1_ids_match_subset": true,
+    "paired_recomputed_match": true,
+    "same_subset_digest": true,
+    "rescoring": {
+      "A0": {
+        "n": 24,
+        "mismatches": {
+          "strict_mismatch": 0,
+          "verified_mismatch": 0
+        },
+        "first_search_query_equals_question": 0,
+        "traces_with_calculate": 0
+      },
+      "A1": {
+        "n": 24,
+        "mismatches": {
+          "strict_mismatch": 0,
+          "verified_mismatch": 0
+        },
+        "first_search_query_equals_question": 0,
+        "traces_with_calculate": 23
+      }
+    },
+    "by_program_shape_correct_strict": {
+      "numeric/1-step": {
+        "A0": "1/12",
+        "A1": "5/12"
+      },
+      "numeric/2-step": {
+        "A0": "0/9",
+        "A1": "4/9"
+      },
+      "numeric/3+-step": {
+        "A0": "0/3",
+        "A1": "0/3"
+      }
+    },
+    "label_status_in_subset": {
+      "clean": 23,
+      "conflict": 1
+    },
+    "a1_max_turns_ids": [
+      "ABMD/2007/page_52.pdf-2",
+      "STT/2008/page_83.pdf-1",
+      "JPM/2007/page_157.pdf-1"
+    ],
+    "a1_failed_calls": 7,
+    "a1_failed_call_error_types": {
+      "retrieval_miss": 6,
+      "calculation_wrong": 6,
+      "max_turns_no_answer": 3
+    },
+    "calls_per_question": {
+      "A0": [
+        [
+          1,
+          24
+        ]
+      ],
+      "A1": [
+        [
+          2,
+          21
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "a0_correct_strict_ids": [
+      "HOLX/2010/page_124.pdf-1"
+    ],
+    "a1_correct_strict_ids": [
+      "BLL/2007/page_35.pdf-1",
+      "HOLX/2010/page_124.pdf-1",
+      "PNC/2015/page_159.pdf-2",
+      "V/2008/page_17.pdf-1",
+      "NKE/2016/page_37.pdf-1",
+      "ETR/2004/page_213.pdf-4",
+      "ETR/2004/page_213.pdf-3",
+      "ETR/2008/page_355.pdf-1",
+      "AES/2016/page_185.pdf-2"
+    ],
+    "a1_correct_but_not_verified": [
+      "NKE/2016/page_37.pdf-1",
+      "AES/2016/page_185.pdf-2"
+    ],
+    "subset_overlap_with_teacher_train_questions": null,
+    "metrics": {
+      "A0": {
+        "n_questions": 24,
+        "accuracy": {
+          "all_dev_strict": {
+            "correct": 1,
+            "n": 24,
+            "accuracy": 0.0417,
+            "wilson95": [
+              0.0074,
+              0.2024
+            ]
+          },
+          "all_dev_lenient": {
+            "correct": 3,
+            "n": 24,
+            "accuracy": 0.125,
+            "wilson95": [
+              0.0434,
+              0.31
+            ]
+          },
+          "label_clean_strict": {
+            "correct": 1,
+            "n": 23,
+            "accuracy": 0.0435,
+            "wilson95": [
+              0.0077,
+              0.2099
+            ]
+          },
+          "label_clean_lenient": {
+            "correct": 3,
+            "n": 23,
+            "accuracy": 0.1304,
+            "wilson95": [
+              0.0454,
+              0.3213
+            ]
+          }
+        },
+        "tool_use": {
+          "any_tool_call_rate": 1.0,
+          "tool_selection_ok_rate": 0.0,
+          "search_first_rate": 1.0,
+          "call_validity_rate": 1.0,
+          "call_execution_success_rate": 1.0,
+          "malformed_episode_rate": 0.0,
+          "mean_retrieval_operand_coverage": 0.7014,
+          "calc_result_matches_gold_rate": 0.0,
+          "fully_verified_trajectory_rate": 0.0,
+          "strict_format_marker_rate": 0.4167,
+          "answered_rate": 1.0,
+          "mean_calls_per_question": 1.0
+        },
+        "error_taxonomy": {
+          "calculation_wrong": 12,
+          "retrieval_miss": 9,
+          "answer_correct_but_format_marker_missing": 2,
+          "correct": 1
+        },
+        "arm": "A0",
+        "subset_digest": "d2c74c0fc5d2e612630508f5d5f17fe10ae3b5674b062a66bf345006fe9a25df",
+        "eval_seconds": 36.0
+      },
+      "A1": {
+        "n_questions": 24,
+        "accuracy": {
+          "all_dev_strict": {
+            "correct": 9,
+            "n": 24,
+            "accuracy": 0.375,
+            "wilson95": [
+              0.2116,
+              0.5729
+            ]
+          },
+          "all_dev_lenient": {
+            "correct": 9,
+            "n": 24,
+            "accuracy": 0.375,
+            "wilson95": [
+              0.2116,
+              0.5729
+            ]
+          },
+          "label_clean_strict": {
+            "correct": 9,
+            "n": 23,
+            "accuracy": 0.3913,
+            "wilson95": [
+              0.2216,
+              0.5921
+            ]
+          },
+          "label_clean_lenient": {
+            "correct": 9,
+            "n": 23,
+            "accuracy": 0.3913,
+            "wilson95": [
+              0.2216,
+              0.5921
+            ]
+          }
+        },
+        "tool_use": {
+          "any_tool_call_rate": 1.0,
+          "tool_selection_ok_rate": 0.9583,
+          "search_first_rate": 1.0,
+          "call_validity_rate": 1.0,
+          "call_execution_success_rate": 0.8833,
+          "malformed_episode_rate": 0.0,
+          "mean_retrieval_operand_coverage": 0.7014,
+          "calc_result_matches_gold_rate": 0.125,
+          "fully_verified_trajectory_rate": 0.2917,
+          "strict_format_marker_rate": 0.875,
+          "answered_rate": 0.875,
+          "mean_calls_per_question": 2.5
+        },
+        "error_taxonomy": {
+          "correct": 9,
+          "retrieval_miss": 6,
+          "calculation_wrong": 6,
+          "max_turns_no_answer": 3
+        },
+        "arm": "A1",
+        "subset_digest": "d2c74c0fc5d2e612630508f5d5f17fe10ae3b5674b062a66bf345006fe9a25df",
+        "eval_seconds": 69.8,
+        "adapter_sha256": "908070f48fa7d1780931e625ca666bc91f417d39825926893a523edd91f859d2"
+      }
+    }
+  },
+  "archives": {
+    "zip_path": "/home/dominic/Desktop/distilled-specialist-ai/a1/a1_work/a1_artifacts_shareable.zip",
+    "zip_files": 52,
+    "zip_forbidden_names": [],
+    "zip_secret_pattern_hits": [],
+    "zip_gated_marker_hits": [
+      "export/provenance.json",
+      "audit/provenance.json",
+      "data/manifest.json"
+    ],
+    "zip_has_language_core_text_cache": true,
+    "zip_language_core_user_prompts": 1194,
+    "zip_adapter_files": [
+      "train/adapter_final/README.md",
+      "train/adapter_final/added_tokens.json",
+      "train/adapter_final/vocab.json",
+      "train/adapter_final/chat_template.jinja",
+      "train/adapter_final/tokenizer_config.json",
+      "train/adapter_final/adapter_model.safetensors",
+      "train/adapter_final/merges.txt",
+      "train/adapter_final/special_tokens_map.json",
+      "train/adapter_final/adapter_config.json",
+      "train/adapter_final/tokenizer.json"
+    ],
+    "fino1_ledger_fields_in_zip": [
+      "accepted",
+      "matched_id",
+      "operand_coverage",
+      "reason",
+      "row_index",
+      "split"
+    ],
+    "extracted_dir_equals_zip": true,
+    "extracted_only": [],
+    "zip_only": [],
+    "private_workdir_secret_pattern_hits": []
+  },
+  "experiment_record_checks": {
+    "no A1 example sourced from FinQA dev/test": true,
+    "B1 examples absent from A1 files": true,
+    "all tool trajectories verified by re-execution": true,
+    "verified tool trajectories >= 100": true,
+    "loss-mask invariants (preflight)": true,
+    "manifest checksums match files": true,
+    "adapter saved": true,
+    "sealed test unopened": true,
+    "A0 and A1 evaluated on the same dev subset": true
+  }
+}

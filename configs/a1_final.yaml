@@ -1,0 +1,122 @@
+# A1 FINAL configuration (embedded in notebooks/A1_FINAL_COMPLETE.ipynb).
+# The pilot configuration configs/a1.yaml is kept unchanged for reproducing the pilot.
+# Values marked [est.] are planning estimates, not results.
+
+experiment:
+  name: a1_final
+  seed: 42                      # DATA seed: language sampling, teacher question order, dataset splits, dev subset
+  training_seeds: [42, 123, 456]   # one isolated run per (arm, seed)
+  description: >
+    Final A1 experiment matrix on FinQA with Qwen2.5-1.5B-Instruct: A0 zero-shot, A0 few-shot, A1, B1 size-matched,
+    B1 full. A1 = language core + audited domain reasoning (Fino1, repaired matcher) + execution-verified teacher
+    tool trajectories. B1 = human FinQA gold-program trajectories only. Same recipe and evaluation for all arms.
+
+environment:
+  require_gpu: true
+  min_free_disk_gb: 25
+  min_gpu_memory_gb: 14
+  pip_pins:                     # torch is NOT reinstalled (Kaggle's CUDA build is used as-is)
+    transformers: "4.57.6"
+    tokenizers: "0.22.1"
+    huggingface_hub: "0.36.0"
+    peft: "0.18.1"
+    datasets: "4.4.1"
+    accelerate: "1.12.0"
+    openai: "1.109.1"
+    safetensors: ">=0.4.3"
+
+finqa:
+  repo_url: https://github.com/czyssrs/FinQA.git
+  commit: 0f16e2867befa6840783e58be38c9efb9229d742
+  expected_counts: {train: 6251, dev: 883, test: 1147}
+  expected_source_sha256:      # recorded from the pilot run's data preparation of this exact commit
+    train: 49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6
+    dev: a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51
+    test: 831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc
+
+student:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  max_seq_len: 3072
+
+teacher:
+  # The provider is NEVER taken from this file: it is recorded per request from the real client endpoint.
+  base_url: https://openrouter.ai/api/v1     # default; override with Kaggle secret TEACHER_BASE_URL(_OR)
+  model: openai/gpt-oss-120b                 # override with secret TEACHER_MODEL
+  request_params: {temperature: 0.6, max_tokens: 900}
+  extra_body: {}
+  max_questions: 500
+  max_requests: 2500            # hard budget of LIVE requests per run (cache hits are free)
+  max_turns: 8
+  min_interval_s: 1.0
+  stop_after_verified: 400
+  max_wall_s: 21600             # stop politely after 6 h of teacher generation in one session (cache keeps progress)
+  min_verified_for_full_run: 250
+
+data:
+  val_fraction: 0.05
+  language_core:
+    revision: 5feaf2fd3ffca7c237fc38d1861bc30365d48ffa
+    ifeval_revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+    subsets: {smol-constraints: 300, smol-rewrite: 250, smol-summarize: 250, smol-magpie-ultra: 400}
+    oversample_scan: 6
+  domain_reasoning:
+    # DECISION (docs/A1_FINO1_DECISION.md): the pilot's 0/5,499 yield was a parser defect (trailing "Answer:" text
+    # was kept in the question). Parser repaired; every verification standard unchanged.
+    enabled: true
+    repo: TheFinAI/Fino1_Reasoning_Path_FinQA
+    revision: 28a91882b67e0bdfce71501513c6c389932ebc96
+    max_examples: 400
+    target: response
+    min_operand_coverage: 0.75
+    max_cot_chars: 6000
+  tool_trajectory:
+    tool_repeat: 1
+    top_k: 5
+  fewshot:
+    k: 2
+    max_chars: 3500
+  ultradata:
+    use_for_training: false
+    audit_bytes_per_shard: 8000000
+
+training:                       # IDENTICAL for A1, B1_size_matched and B1_full (audited from the recorded run configs)
+  method: LoRA
+  precision: auto
+  epochs: 3
+  micro_batch: 2
+  grad_accum: 8
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  eval_every: 25
+  save_every: 25
+  keep_last: 2
+  time_budget_s: 32400          # per SESSION: pause cleanly after 9 h; re-running the cell resumes
+  lora:
+    r: 32
+    alpha: 64
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+evaluation:
+  subset_seed: 42               # fixes the evaluation question ids for EVERY arm and seed
+  default_preset: dev200
+  presets:
+    pilot24: {size: 24}         # reproduces the pilot's 24 questions (nested prefix of the larger sets)
+    dev200: {size: 200}
+    dev883: {size: null}        # all official dev questions
+  max_turns: 6
+  max_new_tokens: 320
+  batch_size: 8
+  chunk_size: 50                # evaluation is saved/resumed in chunks of this many questions
+  decoding: greedy
+
+# Estimated GPU time on a Tesla T4 [est., extrapolated from the pilot: 612 s for 1,301 sequences / 3.5e5 tokens]:
+#   A1 x3 seeds ~ 1.8 h | B1_size_matched x3 ~ 0.3 h | B1_full x3 ~ 8-9 h | evaluations ~ 2 h  => 12-13 h total.
+# This does not fit one Kaggle session: the notebook runs ARMS_TO_RUN x SEEDS_TO_RUN per session and skips completed
+# runs. See docs/A1_NOTEBOOK_GUIDE.md ("Session plan").
+
+sealed_test:
+  run: false
+  freeze_note_required: true

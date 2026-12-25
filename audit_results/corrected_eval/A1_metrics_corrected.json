@@ -1,0 +1,70 @@
+{
+  "n_questions": 24,
+  "accuracy": {
+    "all_dev_strict": {
+      "correct": 9,
+      "n": 24,
+      "accuracy": 0.375,
+      "wilson95": [
+        0.2116,
+        0.5729
+      ]
+    },
+    "all_dev_lenient": {
+      "correct": 9,
+      "n": 24,
+      "accuracy": 0.375,
+      "wilson95": [
+        0.2116,
+        0.5729
+      ]
+    },
+    "label_clean_strict": {
+      "correct": 9,
+      "n": 23,
+      "accuracy": 0.3913,
+      "wilson95": [
+        0.2216,
+        0.5921
+      ]
+    },
+    "label_clean_lenient": {
+      "correct": 9,
+      "n": 23,
+      "accuracy": 0.3913,
+      "wilson95": [
+        0.2216,
+        0.5921
+      ]
+    }
+  },
+  "tool_use": {
+    "any_tool_call_rate": 1.0,
+    "tool_selection_ok_rate": 0.9583,
+    "search_first_rate": 1.0,
+    "call_validity_rate": 1.0,
+    "call_execution_success_rate": 0.8833,
+    "malformed_episode_rate": 0.0,
+    "mean_retrieval_operand_coverage": 0.7014,
+    "calc_result_matches_gold_rate": 0.3333,
+    "fully_verified_trajectory_rate": 0.2917,
+    "strict_format_marker_rate": 0.875,
+    "answered_rate": 0.875,
+    "mean_calls_per_question": 2.5
+  },
+  "error_taxonomy": {
+    "correct": 9,
+    "retrieval_miss": 6,
+    "calculation_wrong": 6,
+    "max_turns_no_answer": 3
+  },
+  "arm": "A1",
+  "subset_digest": "d2c74c0fc5d2e612630508f5d5f17fe10ae3b5674b062a66bf345006fe9a25df",
+  "corrected_from": {
+    "original_metrics_file": "eval/A1_metrics.json",
+    "original_metrics_sha256": "3c293108e23287f59c34bf944acda9b0b29af7d830b39329c2fab6e57afcd768",
+    "traces_sha256": "91ee36bb81a2867e18b863135e9ab25a34c413cf341cfcf4f4589c2e1cd63254",
+    "scores_sha256": "8617e4bcfc96bda3001e7bd9511029a2568dc79ec975ec63f57c5d4d779e9d76",
+    "change": "calc_result_matches_gold (docs/A1_METRIC_CORRECTION.md); model outputs unchanged"
+  }
+}

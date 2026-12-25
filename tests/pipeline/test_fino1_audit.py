@@ -1,4 +1,4 @@
-from a1.fino1_audit import AlignmentIndex, audit_dataset, split_prompt
+from a1.fino1_audit import audit_dataset, split_prompt
 from tests.pipeline.helpers import make_record
 
 TABLE = [["", "2020", "2019", "2018"], ["revenue", "$ 1200", "$ 1000", "$ 900"],
@@ -36,6 +36,26 @@ def run(rows):
 def test_split_prompt():
     assert split_prompt("ctx Question: what?")[1] == "what?"
     assert split_prompt("no marker")[1] is None
+
+
+def test_split_prompt_strips_trailing_answer_line_real_fino1_layout():
+    # the real dataset layout (see audit_results/fino1/fino1_diagnostic.json): "Question: <q>\nAnswer:"
+    context, question = split_prompt("Context: a b c\nQuestion: what is x in 2019?\nAnswer:")
+    assert question == "what is x in 2019?" and context.strip() == "Context: a b c"
+    assert split_prompt("C\nQuestion: q one\nAnswer: ")[1] == "q one"
+    assert split_prompt("C\nQuestion: q one answer: 5")[1] == "q one"          # same-line form
+    assert split_prompt("C\nquestion:   spaced  \n\nANSWER:\n")[1] == "spaced"
+
+
+def test_repaired_matcher_aligns_the_real_layout_without_weakening_checks():
+    row_prompt = prompt_for(TRAIN) + "\nAnswer:"
+    accepted, ledger, _ = run([row(TRAIN) | {"Open-ended Verifiable Question": row_prompt}])
+    assert ledger[0]["reason"] == "accepted"
+    # still rejected when the context does not belong to the question (no weakening)
+    other = make_record("OT/1-1", table=[["", "a"]] + [[f"r{i}", f"$ {i * 977 + 13}"] for i in range(10)])
+    wrong = prompt_for(other).replace(other["question"], TRAIN["question"]) + "\nAnswer:"
+    _, ledger, _ = run([row(TRAIN) | {"Open-ended Verifiable Question": wrong}])
+    assert ledger[0]["reason"] == "alignment:context_mismatch"
 
 
 def test_good_row_accepted_with_provenance():

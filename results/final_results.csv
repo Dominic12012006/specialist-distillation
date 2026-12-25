@@ -1,0 +1,136 @@
+arm,metric,mean,std,n_seeds,per_seed
+A0_zeroshot,accuracy.all_dev_strict,0.03,,1,"{""baseline"": 0.03}"
+A0_zeroshot,accuracy.all_dev_lenient,0.08,,1,"{""baseline"": 0.08}"
+A0_zeroshot,accuracy.label_clean_strict,0.0339,,1,"{""baseline"": 0.0339}"
+A0_zeroshot,accuracy.label_clean_lenient,0.0904,,1,"{""baseline"": 0.0904}"
+A0_zeroshot,tool_use.any_tool_call_rate,0.99,,1,"{""baseline"": 0.99}"
+A0_zeroshot,tool_use.tool_selection_ok_rate,0.07,,1,"{""baseline"": 0.07}"
+A0_zeroshot,tool_use.search_first_rate,0.99,,1,"{""baseline"": 0.99}"
+A0_zeroshot,tool_use.call_validity_rate,1.0,,1,"{""baseline"": 1.0}"
+A0_zeroshot,tool_use.call_execution_success_rate,0.9774,,1,"{""baseline"": 0.9774}"
+A0_zeroshot,tool_use.malformed_episode_rate,0.0,,1,"{""baseline"": 0.0}"
+A0_zeroshot,tool_use.mean_retrieval_operand_coverage,0.6975,,1,"{""baseline"": 0.6975}"
+A0_zeroshot,tool_use.calc_result_matches_gold_rate,0.0,,1,"{""baseline"": 0.0}"
+A0_zeroshot,tool_use.fully_verified_trajectory_rate,0.0,,1,"{""baseline"": 0.0}"
+A0_zeroshot,tool_use.strict_format_marker_rate,0.385,,1,"{""baseline"": 0.385}"
+A0_zeroshot,tool_use.answered_rate,1.0,,1,"{""baseline"": 1.0}"
+A0_zeroshot,tool_use.mean_calls_per_question,1.33,,1,"{""baseline"": 1.33}"
+A0_zeroshot,failure_taxonomy.verified_correct,0.0,,1,
+A0_zeroshot,failure_taxonomy.correct_answer_unverified_trajectory,6.0,,1,
+A0_zeroshot,failure_taxonomy.tool_protocol_failure,4.0,,1,
+A0_zeroshot,failure_taxonomy.no_final_answer,0.0,,1,
+A0_zeroshot,failure_taxonomy.formatting_failure,10.0,,1,
+A0_zeroshot,failure_taxonomy.never_called_calculate,171.0,,1,
+A0_zeroshot,failure_taxonomy.retrieval_failure,4.0,,1,
+A0_zeroshot,failure_taxonomy.correct_calculation_wrong_final_answer,0.0,,1,
+A0_zeroshot,failure_taxonomy.incorrect_operands,5.0,,1,
+A0_zeroshot,failure_taxonomy.incorrect_formula,0.0,,1,
+A0_zeroshot,failure_taxonomy.incorrect_calculation,0.0,,1,
+A0_fewshot,accuracy.all_dev_strict,0.11,,1,"{""baseline"": 0.11}"
+A0_fewshot,accuracy.all_dev_lenient,0.11,,1,"{""baseline"": 0.11}"
+A0_fewshot,accuracy.label_clean_strict,0.1243,,1,"{""baseline"": 0.1243}"
+A0_fewshot,accuracy.label_clean_lenient,0.1243,,1,"{""baseline"": 0.1243}"
+A0_fewshot,tool_use.any_tool_call_rate,0.99,,1,"{""baseline"": 0.99}"
+A0_fewshot,tool_use.tool_selection_ok_rate,0.2,,1,"{""baseline"": 0.2}"
+A0_fewshot,tool_use.search_first_rate,0.99,,1,"{""baseline"": 0.99}"
+A0_fewshot,tool_use.call_validity_rate,1.0,,1,"{""baseline"": 1.0}"
+A0_fewshot,tool_use.call_execution_success_rate,0.9793,,1,"{""baseline"": 0.9793}"
+A0_fewshot,tool_use.malformed_episode_rate,0.0,,1,"{""baseline"": 0.0}"
+A0_fewshot,tool_use.mean_retrieval_operand_coverage,0.7028,,1,"{""baseline"": 0.7028}"
+A0_fewshot,tool_use.calc_result_matches_gold_rate,0.05,,1,"{""baseline"": 0.05}"
+A0_fewshot,tool_use.fully_verified_trajectory_rate,0.045,,1,"{""baseline"": 0.045}"
+A0_fewshot,tool_use.strict_format_marker_rate,0.96,,1,"{""baseline"": 0.96}"
+A0_fewshot,tool_use.answered_rate,0.995,,1,"{""baseline"": 0.995}"
+A0_fewshot,tool_use.mean_calls_per_question,1.21,,1,"{""baseline"": 1.21}"
+A0_fewshot,failure_taxonomy.verified_correct,9.0,,1,
+A0_fewshot,failure_taxonomy.correct_answer_unverified_trajectory,13.0,,1,
+A0_fewshot,failure_taxonomy.tool_protocol_failure,1.0,,1,
+A0_fewshot,failure_taxonomy.no_final_answer,0.0,,1,
+A0_fewshot,failure_taxonomy.formatting_failure,0.0,,1,
+A0_fewshot,failure_taxonomy.never_called_calculate,149.0,,1,
+A0_fewshot,failure_taxonomy.retrieval_failure,15.0,,1,
+A0_fewshot,failure_taxonomy.correct_calculation_wrong_final_answer,0.0,,1,
+A0_fewshot,failure_taxonomy.incorrect_operands,2.0,,1,
+A0_fewshot,failure_taxonomy.incorrect_formula,11.0,,1,
+A0_fewshot,failure_taxonomy.incorrect_calculation,0.0,,1,
+A1,accuracy.all_dev_strict,0.3883,0.0029,3,"{""123"": 0.39, ""42"": 0.39, ""456"": 0.385}"
+A1,accuracy.all_dev_lenient,0.3883,0.0029,3,"{""123"": 0.39, ""42"": 0.39, ""456"": 0.385}"
+A1,accuracy.label_clean_strict,0.4237,0.0057,3,"{""123"": 0.4294, ""42"": 0.4237, ""456"": 0.4181}"
+A1,accuracy.label_clean_lenient,0.4237,0.0057,3,"{""123"": 0.4294, ""42"": 0.4237, ""456"": 0.4181}"
+A1,tool_use.any_tool_call_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+A1,tool_use.tool_selection_ok_rate,0.8267,0.0493,3,"{""123"": 0.77, ""42"": 0.86, ""456"": 0.85}"
+A1,tool_use.search_first_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+A1,tool_use.call_validity_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+A1,tool_use.call_execution_success_rate,0.9929,0.0034,3,"{""123"": 0.9925, ""42"": 0.9965, ""456"": 0.9898}"
+A1,tool_use.malformed_episode_rate,0.0,0.0,3,"{""123"": 0.0, ""42"": 0.0, ""456"": 0.0}"
+A1,tool_use.mean_retrieval_operand_coverage,0.797,0.0175,3,"{""123"": 0.8168, ""42"": 0.7906, ""456"": 0.7836}"
+A1,tool_use.calc_result_matches_gold_rate,0.4283,0.0126,3,"{""123"": 0.44, ""42"": 0.43, ""456"": 0.415}"
+A1,tool_use.fully_verified_trajectory_rate,0.38,0.005,3,"{""123"": 0.385, ""42"": 0.375, ""456"": 0.38}"
+A1,tool_use.strict_format_marker_rate,0.8133,0.0558,3,"{""123"": 0.75, ""42"": 0.855, ""456"": 0.835}"
+A1,tool_use.answered_rate,0.8133,0.0558,3,"{""123"": 0.75, ""42"": 0.855, ""456"": 0.835}"
+A1,tool_use.mean_calls_per_question,3.045,0.2443,3,"{""123"": 3.325, ""42"": 2.875, ""456"": 2.935}"
+A1,failure_taxonomy.verified_correct,76.0,,3,
+A1,failure_taxonomy.correct_answer_unverified_trajectory,1.6667,,3,
+A1,failure_taxonomy.tool_protocol_failure,2.0,,3,
+A1,failure_taxonomy.no_final_answer,36.3333,,3,
+A1,failure_taxonomy.formatting_failure,0.0,,3,
+A1,failure_taxonomy.never_called_calculate,0.0,,3,
+A1,failure_taxonomy.retrieval_failure,32.0,,3,
+A1,failure_taxonomy.correct_calculation_wrong_final_answer,7.3333,,3,
+A1,failure_taxonomy.incorrect_operands,25.0,,3,
+A1,failure_taxonomy.incorrect_formula,17.0,,3,
+A1,failure_taxonomy.incorrect_calculation,2.6667,,3,
+B1_size_matched,accuracy.all_dev_strict,0.3283,0.0058,3,"{""123"": 0.335, ""42"": 0.325, ""456"": 0.325}"
+B1_size_matched,accuracy.all_dev_lenient,0.3283,0.0058,3,"{""123"": 0.335, ""42"": 0.325, ""456"": 0.325}"
+B1_size_matched,accuracy.label_clean_strict,0.3559,0.0,3,"{""123"": 0.3559, ""42"": 0.3559, ""456"": 0.3559}"
+B1_size_matched,accuracy.label_clean_lenient,0.3559,0.0,3,"{""123"": 0.3559, ""42"": 0.3559, ""456"": 0.3559}"
+B1_size_matched,tool_use.any_tool_call_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_size_matched,tool_use.tool_selection_ok_rate,0.9967,0.0029,3,"{""123"": 0.995, ""42"": 0.995, ""456"": 1.0}"
+B1_size_matched,tool_use.search_first_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_size_matched,tool_use.call_validity_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_size_matched,tool_use.call_execution_success_rate,0.9843,0.0101,3,"{""123"": 0.9875, ""42"": 0.9925, ""456"": 0.973}"
+B1_size_matched,tool_use.malformed_episode_rate,0.0033,0.0029,3,"{""123"": 0.005, ""42"": 0.005, ""456"": 0.0}"
+B1_size_matched,tool_use.mean_retrieval_operand_coverage,0.6606,0.0,3,"{""123"": 0.6606, ""42"": 0.6606, ""456"": 0.6606}"
+B1_size_matched,tool_use.calc_result_matches_gold_rate,0.3517,0.0029,3,"{""123"": 0.35, ""42"": 0.35, ""456"": 0.355}"
+B1_size_matched,tool_use.fully_verified_trajectory_rate,0.32,0.0087,3,"{""123"": 0.33, ""42"": 0.315, ""456"": 0.315}"
+B1_size_matched,tool_use.strict_format_marker_rate,0.9933,0.0029,3,"{""123"": 0.995, ""42"": 0.995, ""456"": 0.99}"
+B1_size_matched,tool_use.answered_rate,0.9933,0.0029,3,"{""123"": 0.995, ""42"": 0.995, ""456"": 0.99}"
+B1_size_matched,tool_use.mean_calls_per_question,2.01,0.026,3,"{""123"": 1.995, ""42"": 1.995, ""456"": 2.04}"
+B1_size_matched,failure_taxonomy.verified_correct,64.0,,3,
+B1_size_matched,failure_taxonomy.correct_answer_unverified_trajectory,1.6667,,3,
+B1_size_matched,failure_taxonomy.tool_protocol_failure,4.3333,,3,
+B1_size_matched,failure_taxonomy.no_final_answer,0.0,,3,
+B1_size_matched,failure_taxonomy.formatting_failure,0.0,,3,
+B1_size_matched,failure_taxonomy.never_called_calculate,0.0,,3,
+B1_size_matched,failure_taxonomy.retrieval_failure,77.6667,,3,
+B1_size_matched,failure_taxonomy.correct_calculation_wrong_final_answer,6.0,,3,
+B1_size_matched,failure_taxonomy.incorrect_operands,23.6667,,3,
+B1_size_matched,failure_taxonomy.incorrect_formula,16.3333,,3,
+B1_size_matched,failure_taxonomy.incorrect_calculation,6.3333,,3,
+B1_full,accuracy.all_dev_strict,0.385,0.01,3,"{""123"": 0.375, ""42"": 0.385, ""456"": 0.395}"
+B1_full,accuracy.all_dev_lenient,0.385,0.01,3,"{""123"": 0.375, ""42"": 0.385, ""456"": 0.395}"
+B1_full,accuracy.label_clean_strict,0.4219,0.0065,3,"{""123"": 0.4181, ""42"": 0.4181, ""456"": 0.4294}"
+B1_full,accuracy.label_clean_lenient,0.4219,0.0065,3,"{""123"": 0.4181, ""42"": 0.4181, ""456"": 0.4294}"
+B1_full,tool_use.any_tool_call_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.tool_selection_ok_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.search_first_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.call_validity_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.call_execution_success_rate,0.9917,0.0058,3,"{""123"": 0.995, ""42"": 0.985, ""456"": 0.995}"
+B1_full,tool_use.malformed_episode_rate,0.0,0.0,3,"{""123"": 0.0, ""42"": 0.0, ""456"": 0.0}"
+B1_full,tool_use.mean_retrieval_operand_coverage,0.6606,0.0,3,"{""123"": 0.6606, ""42"": 0.6606, ""456"": 0.6606}"
+B1_full,tool_use.calc_result_matches_gold_rate,0.4033,0.0058,3,"{""123"": 0.4, ""42"": 0.4, ""456"": 0.41}"
+B1_full,tool_use.fully_verified_trajectory_rate,0.38,0.01,3,"{""123"": 0.37, ""42"": 0.38, ""456"": 0.39}"
+B1_full,tool_use.strict_format_marker_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.answered_rate,1.0,0.0,3,"{""123"": 1.0, ""42"": 1.0, ""456"": 1.0}"
+B1_full,tool_use.mean_calls_per_question,2.0,0.0,3,"{""123"": 2.0, ""42"": 2.0, ""456"": 2.0}"
+B1_full,failure_taxonomy.verified_correct,76.0,,3,
+B1_full,failure_taxonomy.correct_answer_unverified_trajectory,1.0,,3,
+B1_full,failure_taxonomy.tool_protocol_failure,3.3333,,3,
+B1_full,failure_taxonomy.no_final_answer,0.0,,3,
+B1_full,failure_taxonomy.formatting_failure,0.0,,3,
+B1_full,failure_taxonomy.never_called_calculate,0.0,,3,
+B1_full,failure_taxonomy.retrieval_failure,79.3333,,3,
+B1_full,failure_taxonomy.correct_calculation_wrong_final_answer,4.3333,,3,
+B1_full,failure_taxonomy.incorrect_operands,14.6667,,3,
+B1_full,failure_taxonomy.incorrect_formula,15.6667,,3,
+B1_full,failure_taxonomy.incorrect_calculation,5.6667,,3,
