@@ -1,0 +1,18 @@
+{
+  "examples": 1893,
+  "dropped_too_long": 1,
+  "tool_segments": {
+    "reason": 0,
+    "action": 23421,
+    "final": 20718
+  },
+  "other_layers_weight_values": [
+    1.0
+  ],
+  "tool_weight_values": [
+    1.5,
+    2.0
+  ],
+  "total_tokens": 1177574,
+  "supervised_tokens": 278721
+}

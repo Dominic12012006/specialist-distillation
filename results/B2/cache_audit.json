@@ -1,0 +1,37 @@
+{
+  "raw_cache_integrity": {
+    "entries": 9395,
+    "unparseable_lines": 0,
+    "duplicate_keys": 15,
+    "key_mismatches": 0,
+    "malformed_responses": 0,
+    "with_provenance": 9395,
+    "without_provenance_legacy": 0,
+    "models_requested": {
+      "openai/gpt-oss-120b": 9395
+    },
+    "endpoints": {
+      "openrouter.ai": 9296,
+      "api.groq.com": 99
+    },
+    "served_by": {
+      "Crusoe": 6500,
+      "AkashML": 352,
+      "Amazon Bedrock": 48,
+      "PrimeIntellect": 1009,
+      "BaseTen": 1181,
+      "Near AI": 104,
+      "Groq": 87,
+      "Cerebras": 2,
+      "CoreWeave": 9,
+      "SambaNova": 2,
+      "unknown": 99,
+      "Parasail": 2
+    },
+    "ok": false
+  },
+  "conflicting_duplicate_groups": 12,
+  "candidate_failures": [],
+  "recorded_pool_validated": true,
+  "original_cache_preserved": true
+}

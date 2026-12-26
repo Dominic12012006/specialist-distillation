@@ -1,0 +1,119 @@
+{
+  "completeness": {
+    "missing_attempts": 0,
+    "complete": true,
+    "missing_sample": []
+  },
+  "verified_per_k": {
+    "1": 273,
+    "2": 278,
+    "3": 268,
+    "4": 272,
+    "5": 271,
+    "6": 271,
+    "7": 270,
+    "8": 276,
+    "9": 274
+  },
+  "finished_per_k": {
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300,
+    "5": 300,
+    "6": 300,
+    "7": 300,
+    "8": 300,
+    "9": 300
+  },
+  "candidates_per_question_distribution": {
+    "1": 2,
+    "2": 2,
+    "3": 4,
+    "4": 7,
+    "5": 3,
+    "6": 10,
+    "7": 9,
+    "8": 12,
+    "9": 37,
+    "10": 214
+  },
+  "mean_candidates_per_question": 9.177,
+  "questions_with_only_the_a1_candidate": 2,
+  "rejection_reasons": {
+    "ungrounded_numbers": "84",
+    "final_answer_wrong": "70",
+    "max_turns_exceeded": "56",
+    "calculate_never_used": "22",
+    "final_answer_not_derived_from_calculate": "11",
+    "tool_error": "4",
+    "final_answer_marker_missing": "1"
+  },
+  "teacher_cache_integrity": {
+    "ok": false,
+    "entries": 9395,
+    "key_mismatches": 0,
+    "duplicate_keys": 15
+  },
+  "request_provenance": {
+    "with_provenance": 9395,
+    "models_requested": {
+      "openai/gpt-oss-120b": 9395
+    },
+    "endpoints": {
+      "openrouter.ai": 9296,
+      "api.groq.com": 99
+    },
+    "served_by": {
+      "Crusoe": 6500,
+      "AkashML": 352,
+      "Amazon Bedrock": 48,
+      "PrimeIntellect": 1009,
+      "BaseTen": 1181,
+      "Near AI": 104,
+      "Groq": 87,
+      "Cerebras": 2,
+      "CoreWeave": 9,
+      "SambaNova": 2,
+      "unknown": 99,
+      "Parasail": 2
+    }
+  },
+  "cache_audit": {
+    "raw_cache_integrity": {
+      "entries": 9395,
+      "unparseable_lines": 0,
+      "duplicate_keys": 15,
+      "key_mismatches": 0,
+      "malformed_responses": 0,
+      "with_provenance": 9395,
+      "without_provenance_legacy": 0,
+      "models_requested": {
+        "openai/gpt-oss-120b": 9395
+      },
+      "endpoints": {
+        "openrouter.ai": 9296,
+        "api.groq.com": 99
+      },
+      "served_by": {
+        "Crusoe": 6500,
+        "AkashML": 352,
+        "Amazon Bedrock": 48,
+        "PrimeIntellect": 1009,
+        "BaseTen": 1181,
+        "Near AI": 104,
+        "Groq": 87,
+        "Cerebras": 2,
+        "CoreWeave": 9,
+        "SambaNova": 2,
+        "unknown": 99,
+        "Parasail": 2
+      },
+      "ok": false
+    },
+    "conflicting_duplicate_groups": 12,
+    "candidate_failures": [],
+    "recorded_pool_validated": true,
+    "original_cache_preserved": true
+  }
+}

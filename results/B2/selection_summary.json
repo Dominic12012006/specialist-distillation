@@ -1,0 +1,36 @@
+{
+  "questions": 300,
+  "selected": 299,
+  "dropped_no_scorable_candidate": 1,
+  "questions_where_a1_trajectory_was_replaced": 263,
+  "questions_where_a1_trajectory_was_kept": 36,
+  "questions_with_only_the_a1_candidate": 2,
+  "scored_candidates_per_question": {
+    "1": 2,
+    "2": 2,
+    "3": 4,
+    "4": 7,
+    "5": 3,
+    "6": 10,
+    "7": 9,
+    "8": 11,
+    "9": 38,
+    "10": 213
+  },
+  "mean_scored_candidates": 9.177,
+  "mean_selected_nll": 0.5569,
+  "mean_a1_nll": 0.6597,
+  "mean_nll_gain_vs_a1": 0.1027,
+  "selected_k_distribution": {
+    "0": 36,
+    "1": 31,
+    "2": 23,
+    "3": 34,
+    "4": 33,
+    "5": 25,
+    "6": 30,
+    "7": 24,
+    "8": 36,
+    "9": 27
+  }
+}
