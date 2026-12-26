@@ -6,8 +6,6 @@ Research on training compact, domain-specialist language models to reason over f
 
 **Current status (26 December 2026):** the A0, A1, B1 and B2 experiments are complete on FinQA development questions, with three seeds per trained arm. B2 (SmartAD-style trajectory selection and weighted loss) did **not** show an improvement over A1. The official test split remains sealed, and the teacher itself has not been evaluated yet.
 
-> The active research implementation, notebooks, and measured results live on the [`a1-kaggle-pipeline` branch](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline). This README is the overview for the default branch; the original M0/M1 groundwork is retained on `main`.
-
 ## Results at a glance
 
 All values are percentages on FinQA **development** questions, not held-out test performance. Trained arms report mean ± sample standard deviation across seeds **42, 123, 456**; A0 baselines are single deterministic runs. "Supported" means the comparison passed the project's pre-specified rule: three seeds, every per-seed test below 0.05 after correction, and a 95% interval that excludes zero.
@@ -21,7 +19,7 @@ All values are percentages on FinQA **development** questions, not held-out test
 
 The accuracy difference is **+0.8 points (95% CI -0.7 to +2.3): not supported.** B2 was ahead in two seeds and behind in one.
 
-![Strict accuracy of A1 and B2 per seed](https://raw.githubusercontent.com/Dominic12012006/specialist-distillation/a1-kaggle-pipeline/results/B2/figures/a1_vs_b2_per_seed.png)
+![Strict accuracy of A1 and B2 per seed](https://raw.githubusercontent.com/Dominic12012006/specialist-distillation/main/results/B2/figures/a1_vs_b2_per_seed.png)
 
 ### All arms on the shared 200 dev questions (secondary comparison)
 
@@ -43,7 +41,7 @@ These 200 questions are harder for A1 than the full set, so the two tables canno
 - **SmartAD-style selection and weighting gave no detectable gain.** The design could detect about 2.2 points; SmartAD reports effects of about 1 to 2. A small effect is therefore still possible.
 - **Non-answering is the main known weakness.** A1 and B2 give no final answer to roughly 15% of the 883 questions, while B1 almost always answers (measured on the 200-question set).
 
-**Measured artifacts:** B2 [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/B2/B2_ANALYSIS.md) · [report](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/B2/B2_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/B2/b2_results.json) · [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/docs/B2_EXECUTION_NOTES.md) — A1/B1 [report](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/A1/A1_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/A1/final_results.json) · [CSV](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/results/A1/final_results.csv)
+**Measured artifacts:** B2 [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_ANALYSIS.md) · [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/b2_results.json) · [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_EXECUTION_NOTES.md) — A1/B1 [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/A1_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/final_results.json) · [CSV](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/final_results.csv)
 
 ## Experimental design
 
@@ -111,36 +109,37 @@ B2 tests two SmartAD-style changes jointly while retaining A1's training questio
 - Teacher requests used both OpenRouter and Groq.
 - The teacher cache holds 15 duplicate keys, 12 with differing responses. Every candidate was re-verified independently of the cache.
 
-See the [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/docs/B2_EXECUTION_NOTES.md), [B2 design](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/docs/B2_DESIGN.md) and [B2 configuration](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/configs/b2.yaml).
+See the [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_EXECUTION_NOTES.md), [B2 design](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_DESIGN.md) and [B2 configuration](https://github.com/Dominic12012006/specialist-distillation/blob/main/configs/b2.yaml).
 
 ## Repository structure
 
-The following paths are on the [active research branch](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline).
+The main paths are.
 
 | Path | Purpose |
 | :--- | :--- |
-| [`a1/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/a1) | Data audits, teacher sampling and caches, training, evaluation, statistics, and B2 modules |
-| [`domain/finqa/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/domain/finqa) | Dataset preparation, retrieval, arithmetic, and answer verification |
-| [`configs/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/configs) | Pinned experiment settings for A1 and B2 |
-| [`notebooks/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/notebooks) | Self-contained Kaggle experiment notebooks |
-| [`scripts/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/scripts) | Notebook generation and reproducibility utilities |
-| [`tests/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/tests) | Unit, integration, and CPU dry-run tests |
-| [`docs/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/docs) | Protocol, research design, validation, and execution guides |
-| [`results/`](https://github.com/Dominic12012006/specialist-distillation/tree/a1-kaggle-pipeline/results) | Measured metrics, reports and figures for A1/B1 and B2 |
+| [`a1/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/a1) | Data audits, teacher sampling and caches, training, evaluation, statistics, and B2 modules |
+| [`domain/finqa/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/domain/finqa) | Dataset preparation, retrieval, arithmetic, and answer verification |
+| [`configs/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/configs) | Pinned experiment settings for A1 and B2 |
+| [`notebooks/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/notebooks) | Self-contained Kaggle experiment notebooks |
+| [`scripts/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/scripts) | Notebook generation and reproducibility utilities |
+| [`tests/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/tests) | Unit, integration, and CPU dry-run tests |
+| [`docs/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/docs) | Protocol, research design, validation, and execution guides |
+| [`results/`](https://github.com/Dominic12012006/specialist-distillation/tree/main/results) | Measured metrics, reports and figures for A1/B1 and B2 |
 
 ## Reproduce the experiments
 
 Clone the active research branch:
 
 ```bash
-git clone --branch a1-kaggle-pipeline https://github.com/Dominic12012006/specialist-distillation.git
+git clone https://github.com/Dominic12012006/specialist-distillation.git
 cd specialist-distillation
 ```
 
 | Notebook | Purpose | Documentation |
 | :--- | :--- | :--- |
-| [A1_FINAL_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/notebooks/A1_FINAL_COMPLETE.ipynb) | Final A0/A1/B1 experiment matrix | [A1 notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/docs/A1_NOTEBOOK_GUIDE.md) |
-| [B2_SMARTAD_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/notebooks/B2_SMARTAD_COMPLETE.ipynb) | Candidate selection, weighted training, and A1/B2 reevaluation (includes corrections made after the run) | [B2 design](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/docs/B2_DESIGN.md) |
+| [A1_FINAL_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/A1_FINAL_COMPLETE.ipynb) | Final A0/A1/B1 experiment matrix | [A1 notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/A1_NOTEBOOK_GUIDE.md) |
+| [B2_SMARTAD_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/B2_SMARTAD_COMPLETE.ipynb) | Candidate selection, weighted training, and A1/B2 reevaluation (includes corrections made after the run) | [B2 design](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_DESIGN.md) |
+| [FOLLOWUP_NO_API_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/FOLLOWUP_NO_API_COMPLETE.ipynb) | Remaining experiments that need no teacher API (**not yet run on Kaggle**) | [Notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/README.md) |
 
 1. Import the required notebook into Kaggle and enable internet access and a GPU for model training/evaluation.
 2. Configure Kaggle Secrets: `TEACHER_API_KEY` or `TEACHER_API_KEY_OPENROUTER` for sampling, and `HF_TOKEN` where access to gated datasets or models is required.
@@ -173,7 +172,7 @@ python3 scripts/build_b2_report.py      # re-audits the B2 results and rebuilds 
 3. Decide on a recipe change.
 4. Open the sealed test once, after freezing the final selection.
 
-The full list is in the [project status](https://github.com/Dominic12012006/specialist-distillation/blob/a1-kaggle-pipeline/PROJECT_COMPLETION_STATUS.md).
+The full list is in the [project status](https://github.com/Dominic12012006/specialist-distillation/blob/main/PROJECT_COMPLETION_STATUS.md).
 
 ---
 
