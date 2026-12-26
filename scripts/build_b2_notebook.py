@@ -75,6 +75,7 @@ EVAL_A1_ON_SAME_QUESTIONS = True       # re-evaluate A1's ORIGINAL adapters on t
 
 RUN_TEACHER_GENERATION = True          # False: never call the API (pending attempts are then reported, not generated)
 ALLOW_INCOMPLETE_CANDIDATES = False    # False: refuse to select from a partially sampled pool
+TEACHER_KEY_SECRET_NAME = None         # name (NOT the value) of the Kaggle secret holding the teacher key, if it is not one of the default names
 A1_INPUT_OVERRIDE = None               # path to the A1 output directory 'a1_final' if auto-detection finds several/none
 
 SESSION_BUDGET_HOURS = 11.0            # your Kaggle session limit; runs that cannot finish inside it are DEFERRED, not started
@@ -216,6 +217,8 @@ def free_gpu():
 # ---- secrets (Kaggle Secrets; aliases accepted; values are never printed or written) ----
 SECRET_ALIASES = {"HF_TOKEN": ["HF_TOKEN"], "TEACHER_API_KEY": ["TEACHER_API_KEY", "TEACHER_API_KEY_OPENROUTER"],
                   "TEACHER_BASE_URL": ["TEACHER_BASE_URL", "TEACHER_BASE_URL_OR"], "TEACHER_MODEL": ["TEACHER_MODEL"]}
+if TEACHER_KEY_SECRET_NAME:
+    SECRET_ALIASES["TEACHER_API_KEY"].insert(0, TEACHER_KEY_SECRET_NAME)
 def get_secret(canonical):
     for name in SECRET_ALIASES[canonical]:
         try:
@@ -339,12 +342,14 @@ Safeguards: a hard live-request cap, a wall-clock budget, a thread-safe append-o
 retry with backoff and `Retry-After`, and an abort if the first requests all fail (e.g. a wrong key) instead of burning the session. Every live request records its endpoint, upstream provider and returned model.
 """)
 code("""
-from a1.b2_candidates import ThreadSafeCachedChat, sample_candidates, candidate_pool
+from a1.b2_candidates import ThreadSafeCachedChat, sample_candidates, candidate_pool, audit_candidate_pool, describe_api_error
 from a1.teacher import make_openai_chat_fn, verify_cache
 
 cache_path = f"{WORK}/teacher/cache/teacher_requests.jsonl"
 os.makedirs(os.path.dirname(cache_path), exist_ok=True)
 CANDIDATE_SUMMARY = {}
+_finished = finished_pairs(read_attempts(attempts_path))       # recomputed here: this cell may be re-run after a partial run
+pending = [(q, k) for k in range(1, K) for q in QUESTION_IDS if (q, k) not in _finished]
 if "candidates" in PHASES:
     if pending and RUN_TEACHER_GENERATION:
         if not TEACHER_API_KEY:
@@ -354,7 +359,7 @@ if "candidates" in PHASES:
             reply = probe({"model": cfg["teacher"]["model"], "messages": [{"role": "user", "content": "Reply with the single word OK."}], "max_tokens": 32})
             log("teacher access OK: " + json.dumps(reply.get("meta", {})))
         except Exception as exc:
-            raise RuntimeError(f"Teacher API check failed ({type(exc).__name__}); nothing was sampled. Check the secrets and the model id.") from None
+            raise RuntimeError(f"Teacher API check failed: {describe_api_error(exc, [TEACHER_API_KEY])}. Nothing was sampled. Check the secrets, the endpoint and the model id.") from None
         chat = ThreadSafeCachedChat(probe, cache_path, max_requests=cfg["b2"]["max_requests"], min_interval_s=cfg["b2"]["min_interval_s"])
         def progress(done, total, verified):
             if done % 50 == 0 or done == total:
@@ -380,13 +385,19 @@ CANDIDATE_STATS = {"completeness": completeness, "verified_per_k": verified_per_
                    "candidates_per_question_distribution": n_candidates.value_counts().sort_index().to_dict(),
                    "mean_candidates_per_question": round(float(n_candidates.mean()), 3),
                    "questions_with_only_the_a1_candidate": int((n_candidates == 1).sum()),
-                   "rejection_reasons": dict(pd.Series([x.split(":")[0] for r in rows if r["status"] == "rejected" for x in r.get("reasons", [])]).value_counts().head(10)),
+                   "rejection_reasons": {k: int(v) for k, v in pd.Series([x.split(":")[0] for r in rows if r["status"] == "rejected" for x in r.get("reasons", [])], dtype=object).value_counts().head(10).items()},
                    "teacher_cache_integrity": cache_report and {k: cache_report[k] for k in ("ok", "entries", "key_mismatches", "duplicate_keys")},
                    "request_provenance": cache_report and {k: cache_report[k] for k in ("with_provenance", "models_requested", "endpoints", "served_by")}}
+# The gate: cache corruption, repeated/missing attempts or a candidate that fails re-verification stop the run. Duplicate cache
+# keys and mixed endpoints are warnings: selection uses the recorded, re-verified trajectories, not the cache (which is never edited).
+CACHE_AUDIT = audit_candidate_pool(rows, pool, train_by_id, QUESTION_IDS, K, cache_path, allow_incomplete=True)
+CANDIDATE_STATS["cache_audit"] = CACHE_AUDIT
+P.write_json(Path(WORK) / "candidates" / "cache_audit.json", CACHE_AUDIT)
 P.write_json(Path(WORK) / "candidates" / "candidate_stats.json", CANDIDATE_STATS)
-log("candidate pool: " + json.dumps({k: v for k, v in CANDIDATE_STATS.items() if k not in ("request_provenance", "rejection_reasons")}))
-if cache_report is not None:
-    assert cache_report["ok"], cache_report
+for w in CACHE_AUDIT["warnings"]:
+    log("WARNING: " + w)
+log("candidate pool: " + json.dumps({k: v for k, v in CANDIDATE_STATS.items() if k not in ("request_provenance", "rejection_reasons", "cache_audit")}))
+assert CACHE_AUDIT["ok"], CACHE_AUDIT["problems"]
 hbar({str(k): v for k, v in n_candidates.value_counts().sort_index().items()}, "Verified candidates per question (incl. A1's own)", "candidates_per_question.png")
 
 LATER_PHASES = {"nll", "assemble", "train", "eval", "analysis"} & set(PHASES)
@@ -491,7 +502,12 @@ if "assemble" in PHASES:
         else:
             stats["other_layers_weight_values"] |= values
     assert stats["other_layers_weight_values"] <= {1.0}, "language/domain tokens must have weight 1"
-    assert stats["tool_weight_values"] == {weights["reason"], weights["action"], weights["final"]}, stats["tool_weight_values"]
+    # a segment may legitimately be empty (this teacher writes no prose before its tool calls), so check only the segments that occur
+    expected_weights = {float(weights[name]) for name, count in stats["tool_segments"].items() if count}
+    assert stats["tool_weight_values"] == expected_weights, (stats["tool_weight_values"], expected_weights)
+    for name, count in stats["tool_segments"].items():
+        if not count:
+            log(f"WARNING: no '{name}' tokens in the selected tool trajectories: weight {weights[name]} has no effect in this run")
     stats = {k: (sorted(v) if isinstance(v, set) else v) for k, v in stats.items()}
     P.write_json(Path(WORK) / "audit" / "b2_tokenization_preflight.json", stats)
     log("tokenization / weight preflight passed: " + json.dumps(stats))
@@ -664,7 +680,7 @@ code("""
 checks = {}
 checks["A1 output validated (hashes, counts, protocol, recipe, trajectories re-verified)"] = validation["ok"]
 checks["training recipe identical across A1 and B2 (recorded configs)"] = X.audit_parity(B2_RUNS)["ok"] if any((Path(B2_RUNS) / "B2").glob("seed_*/config.json")) else True
-checks["teacher cache integrity"] = (cache_report is None) or cache_report["ok"]
+checks["teacher cache uncorrupted and every pooled candidate re-verified (duplicate keys are recorded as warnings)"] = CACHE_AUDIT["ok"]
 checks["candidate pool complete (or explicitly allowed to be incomplete)"] = completeness["complete"] or ALLOW_INCOMPLETE_CANDIDATES
 if os.path.exists(f"{data_dir}/manifest.json"):
     m = json.load(open(f"{data_dir}/manifest.json"))
@@ -676,8 +692,27 @@ if results883:
     checks["all runs scored with the corrected harness"] = all("failure_category" in s for runs in results883.values() for r in runs.values() for s in r["scores"])
 checks["the sealed test split was never opened (no sealed path is used by this notebook)"] = not any("sealed" in str(p) for p in Path(OUT).rglob("*") if p.is_file())
 display(pd.Series(checks, name="passed").to_frame())
-assert all(checks.values()), [k for k, v in checks.items() if not v]
-P.write_json(Path(OUT) / "acceptance_checks.json", {"checks": checks, "deferred": DEFERRED})
+FAILED_CHECKS = [k for k, v in checks.items() if not v]
+P.write_json(Path(OUT) / "acceptance_checks.json", {"checks": checks, "failed": FAILED_CHECKS, "deferred": DEFERRED})
+if FAILED_CHECKS:
+    log("ACCEPTANCE CHECKS FAILED (report and bundle are still written; the last cell raises): " + json.dumps(FAILED_CHECKS))
+""")
+code("""
+if analysis883["arms"]:
+    context = {
+        "preset": EVAL_PRESET, "seeds_requested": cfg["experiment"]["training_seeds"], "k": K, "a1_temperature": A1_TEMPERATURE,
+        "design_facts": {"A1 input": A1_ROOT, "teacher": cfg["teacher"]["model"], "B2 training examples": json.dumps({k: v["records"] for k, v in json.load(open(f"{data_dir}/manifest.json"))["files"].items()}) if os.path.exists(f"{data_dir}/manifest.json") else "n/a"},
+        "selection": {**(SELECTION_SUMMARY or {}), "verified attempts per k (new samples)": CANDIDATE_STATS["verified_per_k"],
+                      "verified candidates per question": CANDIDATE_STATS["candidates_per_question_distribution"],
+                      "teacher request provenance (served_by)": (CANDIDATE_STATS.get("request_provenance") or {}).get("served_by")},
+        "consistency": consistency, "extra_limitations": [f"Candidate audit warning: {w}." for w in CACHE_AUDIT["warnings"]] + [f"FAILED acceptance check: {c}." for c in FAILED_CHECKS] + ([f"DEFERRED runs: {DEFERRED}"] if DEFERRED else []),
+        "reproducibility": {"protocol digest": X.protocol_digest()[:16], "environment": json.dumps(ENV_RECORD)},
+    }
+    report_text = B.render_b2_report(analysis883, analysis200, context)
+    (Path(OUT) / "results" / "B2_FINAL_REPORT.md").write_text(report_text)
+    display(Markdown(report_text))
+else:
+    log("no completed evaluations yet: the report is generated once the eval phase has finished")
 """)
 code("""
 import zipfile
@@ -696,23 +731,7 @@ log(f"shareable bundle: {bundle} ({os.path.getsize(bundle) / 1e6:.1f} MB); exclu
 log(f"output size: {sum(f.stat().st_size for f in Path(OUT).rglob('*') if f.is_file()) / 1e9:.2f} GB")
 if DEFERRED:
     log("STILL TO DO (re-run with this output attached as an input): " + json.dumps(DEFERRED))
-""")
-code("""
-if analysis883["arms"]:
-    context = {
-        "preset": EVAL_PRESET, "seeds_requested": cfg["experiment"]["training_seeds"], "k": K, "a1_temperature": A1_TEMPERATURE,
-        "design_facts": {"A1 input": A1_ROOT, "teacher": cfg["teacher"]["model"], "B2 training examples": json.dumps({k: v["records"] for k, v in json.load(open(f"{data_dir}/manifest.json"))["files"].items()}) if os.path.exists(f"{data_dir}/manifest.json") else "n/a"},
-        "selection": {**(SELECTION_SUMMARY or {}), "verified attempts per k (new samples)": CANDIDATE_STATS["verified_per_k"],
-                      "verified candidates per question": CANDIDATE_STATS["candidates_per_question_distribution"],
-                      "teacher request provenance (served_by)": (CANDIDATE_STATS.get("request_provenance") or {}).get("served_by")},
-        "consistency": consistency, "extra_limitations": ([f"DEFERRED runs: {DEFERRED}"] if DEFERRED else []),
-        "reproducibility": {"protocol digest": X.protocol_digest()[:16], "environment": json.dumps(ENV_RECORD)},
-    }
-    report_text = B.render_b2_report(analysis883, analysis200, context)
-    (Path(OUT) / "results" / "B2_FINAL_REPORT.md").write_text(report_text)
-    display(Markdown(report_text))
-else:
-    log("no completed evaluations yet: the report is generated once the eval phase has finished")
+assert not FAILED_CHECKS, FAILED_CHECKS
 """)
 md("""
 ### Before the session ends

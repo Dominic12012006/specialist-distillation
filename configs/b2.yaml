@@ -14,7 +14,7 @@ experiment:
 
 environment:
   require_gpu: true
-  min_free_disk_gb: 25
+  min_free_disk_gb: 15          # Kaggle's /kaggle/working offers ~20 GB; the B2 run started with 20.9 GB free
   min_gpu_memory_gb: 14
   pip_pins:                     # torch is NOT reinstalled (Kaggle's CUDA build is used as-is)
     transformers: "4.57.6"
@@ -77,7 +77,7 @@ evaluation:
   chunk_size: 50                # evaluation is saved/resumed in chunks of this many questions
   decoding: greedy
 
-# Estimated GPU time on a Tesla T4 [est., extrapolated from the pilot: 612 s for 1,301 sequences / 3.5e5 tokens]:
+# A1-era estimate, kept from configs/a1_final.yaml [est., extrapolated from the pilot: 612 s for 1,301 sequences / 3.5e5 tokens]:
 #   A1 x3 seeds ~ 1.8 h | B1_size_matched x3 ~ 0.3 h | B1_full x3 ~ 8-9 h | evaluations ~ 2 h  => 12-13 h total.
 # This does not fit one Kaggle session: the notebook runs ARMS_TO_RUN x SEEDS_TO_RUN per session and skips completed
 # runs. See docs/A1_NOTEBOOK_GUIDE.md ("Session plan").

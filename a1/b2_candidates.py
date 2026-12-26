@@ -12,12 +12,13 @@ re-run replays finished requests for free; (b) every finished attempt is appende
 
 import collections
 import concurrent.futures
+import hashlib
 import json
 import os
 import threading
 import time
 
-from a1.teacher import BudgetExhausted, CachedChat, request_key, run_teacher_episode
+from a1.teacher import BudgetExhausted, CachedChat, request_key, run_teacher_episode, verify_cache
 from a1.verify_traj import verify_trajectory
 
 DONE_STATUSES = ("verified", "rejected")
@@ -27,7 +28,10 @@ class ThreadSafeCachedChat(CachedChat):
     """``CachedChat`` usable from many threads.
 
     Differences from the parent: the cache, counters and the append-only file are protected by a lock; the live-request
-    budget counts in-flight requests (so concurrency can never overshoot it); calls are paced globally.
+    budget counts in-flight requests (so concurrency can never overshoot it); calls are paced globally; and identical
+    concurrent requests are single-flight: one thread calls the API, the others wait and replay its cached response.
+    (Without this, two questions with the same text sampled at the same k both missed the cache and stored two different
+    responses under one key. See docs/B2_EXECUTION_NOTES.md.)
     """
 
     def __init__(self, chat_fn, cache_path, max_requests=None, min_interval_s=0.0, max_retries=6, sleep=time.sleep):
@@ -36,6 +40,7 @@ class ThreadSafeCachedChat(CachedChat):
         self._pace_lock = threading.Lock()
         self._reserved = 0
         self._next_slot = 0.0
+        self._inflight = {}                 # key -> Event, set when the owning thread has finished (or failed)
 
     def _pace(self):
         if self.min_interval_s <= 0:
@@ -49,13 +54,26 @@ class ThreadSafeCachedChat(CachedChat):
 
     def __call__(self, request):
         key = request_key(request)
-        with self._lock:
-            if key in self.cache:
-                self.cache_hits += 1
-                return self.cache[key]
-            if self.max_requests is not None and self._reserved >= self.max_requests:
-                raise BudgetExhausted(f"API request budget of {self.max_requests} reached")
-            self._reserved += 1
+        while True:
+            with self._lock:
+                if key in self.cache:
+                    self.cache_hits += 1
+                    return self.cache[key]
+                owner_done = self._inflight.get(key)
+                if owner_done is None:
+                    if self.max_requests is not None and self._reserved >= self.max_requests:
+                        raise BudgetExhausted(f"API request budget of {self.max_requests} reached")
+                    self._reserved += 1
+                    self._inflight[key] = threading.Event()
+                    break
+            owner_done.wait()               # then re-check: a cache hit, or this thread takes over if the owner failed
+        try:
+            return self._request_and_store(key, request)
+        finally:
+            with self._lock:
+                self._inflight.pop(key).set()
+
+    def _request_and_store(self, key, request):
         try:
             self._pace()
             response, attempts = self._call_with_retry(request)
@@ -99,6 +117,18 @@ def finished_pairs(rows):
 def attempt_params(base_params, k, seed_base):
     """Per-sample request parameters: the seed makes every (sample index) a distinct, replayable cache key."""
     return {**base_params, "seed": int(seed_base) + int(k)}
+
+
+def _as_completed_or_stop(futures, stop):
+    """``as_completed`` that, on an interrupt (Kaggle/Jupyter "stop"), cancels queued attempts so that re-running the cell
+    cannot leave a second pool working on the same attempts."""
+    try:
+        yield from concurrent.futures.as_completed(futures)
+    except BaseException:
+        stop.set()
+        for future in futures:
+            future.cancel()
+        raise
 
 
 def sample_candidates(records_by_id, question_ids, k_values, chat, model, base_params, seed_base, attempts_path,
@@ -145,7 +175,7 @@ def sample_candidates(records_by_id, question_ids, k_values, chat, model, base_p
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool, \
             open(attempts_path, "a", encoding="utf-8") as sink:
         futures = [pool.submit(one, t) for t in tasks]
-        for future in concurrent.futures.as_completed(futures):
+        for future in _as_completed_or_stop(futures, stop):
             try:
                 task, kind, row = future.result()
             except Exception as exc:  # noqa: BLE001 - provider/network errors: not recorded as a result (retried next run)
@@ -194,3 +224,77 @@ def candidate_pool(a1_trajectories, attempts_rows, question_ids, k_total):
         candidates.sort(key=lambda c: c["k"])
     missing = [(qid, k) for qid in question_ids for k in range(1, k_total) if (qid, k) not in done]
     return pool, {"missing_attempts": len(missing), "complete": not missing, "missing_sample": missing[:5]}
+
+
+# ---------------------------------------------------------------- auditing a finished pool
+def cache_duplicates(cache_path):
+    """Read-only: duplicated request keys in the cache and how many of those groups hold different responses."""
+    responses = collections.defaultdict(list)
+    if cache_path and os.path.exists(cache_path):
+        with open(cache_path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError:
+                    continue                    # counted as unparseable by verify_cache
+                responses[entry.get("key")].append(json.dumps(entry.get("response"), sort_keys=True))
+    groups = [r for r in responses.values() if len(r) > 1]
+    return {"duplicate_groups": len(groups), "conflicting_duplicate_groups": sum(len(set(r)) > 1 for r in groups)}
+
+
+def _file_sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def audit_candidate_pool(rows, pool, records_by_id, question_ids, k_total, cache_path=None, allow_incomplete=False):
+    """The gate before selection. Never modifies the cache.
+
+    ``ok`` requires: no CORRUPTION in the request cache (unparseable lines, keys that do not hash their request, malformed
+    responses); every (question, k) attempt recorded exactly once (missing ones only if ``allow_incomplete``); and every
+    pooled candidate accepted by an independent re-verification. Duplicate cache keys are reported as a WARNING, not a
+    failure: selection uses the recorded, re-verified trajectories, never the cache. They do mean that replaying the cache
+    may not reproduce those attempts exactly.
+    """
+    report = {"raw_cache_integrity": None, "conflicting_duplicate_groups": 0}
+    problems, warnings = [], []
+    if cache_path and os.path.exists(cache_path):
+        integrity = verify_cache(cache_path)
+        report.update(raw_cache_integrity=integrity, cache_sha256=_file_sha256(cache_path), **cache_duplicates(cache_path))
+        problems += [f"cache {name}: {integrity[name]}" for name in ("unparseable_lines", "key_mismatches", "malformed_responses") if integrity[name]]
+        if integrity["duplicate_keys"]:
+            warnings.append(f"{integrity['duplicate_keys']} duplicate cache keys ({report['conflicting_duplicate_groups']} groups with "
+                            "different responses): a cache replay may not reproduce those attempts exactly")
+        if len(integrity["endpoints"]) > 1:
+            warnings.append(f"mixed teacher endpoints: {integrity['endpoints']}")
+    counts = collections.Counter((r["finqa_id"], r["k"]) for r in rows if r.get("status") in DONE_STATUSES)
+    expected = {(q, k) for q in question_ids for k in range(1, k_total)}
+    missing, unexpected = expected - set(counts), set(counts) - expected
+    repeated = [pair for pair, n in counts.items() if n > 1]
+    if missing:
+        (warnings if allow_incomplete else problems).append(f"{len(missing)} attempts missing")
+    if unexpected:
+        problems.append(f"{len(unexpected)} unexpected attempts")
+    if repeated:
+        problems.append(f"{len(repeated)} attempts recorded more than once")
+    failures = [[qid, c["k"]] for qid, candidates in pool.items() for c in candidates
+                if not verify_trajectory(records_by_id[qid], c["messages"])["accepted"]]
+    if failures:
+        problems.append(f"{len(failures)} pooled candidates fail re-verification")
+    report.update(candidates_reverified=sum(len(c) for c in pool.values()), candidate_failures=failures,
+                  recorded_pool_validated=not (missing or unexpected or repeated or failures), problems=problems, warnings=warnings,
+                  ok=not problems)
+    return report
+
+
+def describe_api_error(exc, secrets=()):
+    """A useful one-line description of a provider error (type, HTTP status, message) with any secret value removed."""
+    status = getattr(exc, "status_code", None)
+    text = " ".join(str(exc).split())
+    for secret in secrets:
+        if secret:
+            text = text.replace(secret, "[redacted]")
+    return type(exc).__name__ + (f" (HTTP {status})" if status is not None else "") + f": {text[:500]}"

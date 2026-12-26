@@ -108,6 +108,7 @@ def select_lowest_nll(pool, score_rows):
                 scored.append((row["nll"], candidate["k"], candidate))
         a1 = by_key.get((qid, 0))
         entry = {"finqa_id": qid, "n_candidates": len(pool[qid]), "n_scored": len(scored),
+                 "n_too_long": sum(bool((by_key.get((qid, c["k"])) or {}).get("too_long")) for c in pool[qid]),
                  "a1_nll": a1["nll"] if a1 else None}
         if not scored:
             entry.update(selected_k=None, selected_nll=None, status="dropped_no_scorable_candidate")
@@ -130,6 +131,9 @@ def selection_summary(selection):
     return {
         "questions": len(selection), "selected": len(selected),
         "dropped_no_scorable_candidate": len(selection) - len(selected),
+        "dropped_questions": [{k: s.get(k) for k in ("finqa_id", "n_candidates", "n_too_long")} for s in selection if s["status"] != "selected"],
+        "candidates_not_scored": sum(s["n_candidates"] - s["n_scored"] for s in selection),
+        "candidates_too_long": sum(s.get("n_too_long", 0) for s in selection),
         "questions_where_a1_trajectory_was_replaced": sum(1 for s in selected if not s["a1_selected"]),
         "questions_where_a1_trajectory_was_kept": sum(1 for s in selected if s["a1_selected"]),
         "questions_with_only_the_a1_candidate": counts.get(1, 0),

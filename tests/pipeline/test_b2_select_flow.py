@@ -259,3 +259,13 @@ def test_score_agreement():
 
 def test_b2_arm_is_registered_with_the_experiment_registry():
     assert X.ARMS["B2"]["trained"] and X.run_dir("/x", "B2", 42).name == "seed_42"
+
+
+def test_dropped_questions_are_named_with_the_number_of_too_long_candidates():
+    """The Kaggle run reported 299 of 300 selected without recording why; the summary now carries the reason."""
+    pool = {"q1": [{"finqa_id": "q1", "k": k, "messages": []} for k in range(2)], "q2": [{"finqa_id": "q2", "k": k, "messages": []} for k in range(3)]}
+    rows = [{"finqa_id": "q1", "k": 0, "nll": 1.0}, {"finqa_id": "q1", "k": 1, "nll": None, "too_long": True}]
+    rows += [{"finqa_id": "q2", "k": k, "nll": None, "too_long": True} for k in range(3)]
+    summary = S.selection_summary(S.select_lowest_nll(pool, rows)[0])
+    assert summary["dropped_questions"] == [{"finqa_id": "q2", "n_candidates": 3, "n_too_long": 3}]
+    assert summary["candidates_not_scored"] == summary["candidates_too_long"] == 4 and summary["selected"] == 1

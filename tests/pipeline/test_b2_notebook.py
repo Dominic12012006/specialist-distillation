@@ -237,3 +237,19 @@ def test_candidate_design_matches_the_decisions(nb):
     md = "\n".join(source(c) for c in nb["cells"] if c["cell_type"] == "markdown")
     for phrase in ("K = 10", "whole last assistant message", "tool trajectories only", "all-ones weights reproduce A1's loss exactly", "dev883"):
         assert phrase in md, phrase
+
+
+def test_runtime_corrections_after_the_kaggle_run(nb):
+    """Each assertion pins one correction listed in docs/B2_EXECUTION_NOTES.md."""
+    text = glue(nb)
+    assert 'cache_report["ok"]' not in text and text.count('CACHE_AUDIT["ok"]') == 2          # duplicates warn, corruption stops
+    assert CONFIG["environment"]["min_free_disk_gb"] <= 19                                    # Kaggle offers ~20 GB
+    assert "TEACHER_KEY_SECRET_NAME" in text and "describe_api_error(exc, [TEACHER_API_KEY])" in text
+    assert 'if count}' in text and "has no effect in this run" in text                        # an empty 'reason' segment is legal
+    assert text.index("B2_FINAL_REPORT.md") < text.index("zipfile.ZipFile(") < text.index("assert not FAILED_CHECKS")
+    assert text.index('"acceptance_checks.json"') < text.index("render_b2_report(")
+
+
+def test_executed_notebook_is_preserved_byte_for_byte():
+    digest = hashlib.sha256((ROOT / "notebooks" / "B2_SMARTAD_KAGGLE_EXECUTED.ipynb").read_bytes()).hexdigest()
+    assert digest == "55a745b6b9ff16b6f75fef19b1ed03620269e4032aa82326077c822d0ad4bdd8"

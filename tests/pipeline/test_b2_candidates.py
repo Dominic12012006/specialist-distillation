@@ -139,3 +139,113 @@ def test_candidate_pool_has_a1_as_k0_and_reports_incomplete_sampling(tmp_path):
     assert not report["complete"] and report["missing_attempts"] == 6                     # k=3 never ran
     pool, report = C.candidate_pool(a1, rows, IDS, k_total=3)
     assert report["complete"]
+
+
+# ------------------------------------------------------------------ regressions from the Kaggle B2 run (docs/B2_EXECUTION_NOTES.md)
+def test_identical_concurrent_requests_make_one_api_call_and_one_cache_line(tmp_path):
+    """Two questions with the same text at the same k used to race past the cache and store two responses under one key."""
+    import time
+    calls, lock = [], threading.Lock()
+
+    def slow(request):
+        with lock:
+            calls.append(1)
+            n = len(calls)
+        time.sleep(0.1)
+        return {"content": f"answer {n}", "tool_calls": []}
+    path = tmp_path / "cache.jsonl"
+    chat = C.ThreadSafeCachedChat(slow, str(path))
+    out, start = [], threading.Barrier(6)
+    threads = [threading.Thread(target=lambda: (start.wait(), out.append(chat({"q": 1})["content"]))) for _ in range(6)]
+    [t.start() for t in threads]
+    [t.join(10) for t in threads]
+    assert out == ["answer 1"] * 6 and len(calls) == 1 and len(path.read_text().splitlines()) == 1
+    assert chat.api_calls == 1 and chat.cache_hits == 5
+    assert C.cache_duplicates(str(path)) == {"duplicate_groups": 0, "conflicting_duplicate_groups": 0}
+
+
+def test_a_waiter_takes_over_when_the_owner_of_an_identical_request_fails(tmp_path):
+    import time
+    calls, lock = [], threading.Lock()
+
+    def first_fails(request):
+        with lock:
+            calls.append(1)
+            n = len(calls)
+        time.sleep(0.05)
+        if n == 1:
+            raise ValueError("not retryable")
+        return {"content": "ok", "tool_calls": []}
+    chat = C.ThreadSafeCachedChat(first_fails, str(tmp_path / "c.jsonl"), max_requests=1)
+    out, start = [], threading.Barrier(2)
+
+    def work():
+        start.wait()
+        try:
+            out.append(chat({"q": 1})["content"])
+        except ValueError:
+            out.append("error")
+    threads = [threading.Thread(target=work) for _ in range(2)]
+    [t.start() for t in threads]
+    [t.join(10) for t in threads]
+    assert sorted(out) == ["error", "ok"] and chat._inflight == {}
+
+
+def _finished_pool(tmp_path):
+    run(tmp_path, {"live": 0}, ks=(1, 2))
+    rows = C.read_attempts(str(tmp_path / "attempts.jsonl"))
+    messages = {r["finqa_id"]: {"messages": r["messages"]} for r in rows if r["k"] == 1}
+    pool, _ = C.candidate_pool(messages, rows, IDS, 3)
+    return rows, pool, tmp_path / "cache.jsonl"
+
+
+def test_duplicate_cache_keys_are_a_warning_but_corruption_is_an_error(tmp_path):
+    rows, pool, cache = _finished_pool(tmp_path)
+    clean = C.audit_candidate_pool(rows, pool, RECORDS, IDS, 3, str(cache))
+    assert clean["ok"] and not clean["warnings"] and clean["candidates_reverified"] == 18
+    entries = [json.loads(line) for line in cache.read_text().splitlines()]
+    altered = {**entries[1], "response": {**entries[1]["response"], "content": "another sample"}}
+    with open(cache, "a") as handle:                    # one identical and one conflicting duplicate, as on Kaggle
+        handle.write(json.dumps(entries[0]) + "\n" + json.dumps(altered) + "\n")
+    before = cache.read_bytes()
+    audit = C.audit_candidate_pool(rows, pool, RECORDS, IDS, 3, str(cache))
+    assert audit["ok"] and audit["raw_cache_integrity"]["ok"] is False
+    assert audit["duplicate_groups"] == 2 and audit["conflicting_duplicate_groups"] == 1 and len(audit["warnings"]) == 1
+    assert cache.read_bytes() == before                 # the evidence is never edited
+    with open(cache, "a") as handle:
+        handle.write(json.dumps({**entries[0], "key": "0" * 64}) + "\n")
+    broken = C.audit_candidate_pool(rows, pool, RECORDS, IDS, 3, str(cache))
+    assert not broken["ok"] and "key_mismatches" in broken["problems"][0]
+
+
+def test_audit_rejects_missing_repeated_and_unverifiable_attempts(tmp_path):
+    rows, pool, cache = _finished_pool(tmp_path)
+    missing = C.audit_candidate_pool(rows[1:], pool, RECORDS, IDS, 3)
+    assert not missing["ok"] and C.audit_candidate_pool(rows[1:], pool, RECORDS, IDS, 3, allow_incomplete=True)["ok"]
+    assert not C.audit_candidate_pool(rows + rows[:1], pool, RECORDS, IDS, 3)["ok"]
+    bad = json.loads(json.dumps(pool))
+    bad[IDS[0]][1]["messages"][-1]["content"] = "FINAL ANSWER: 99%"
+    audit = C.audit_candidate_pool(rows, bad, RECORDS, IDS, 3)
+    assert not audit["ok"] and audit["candidate_failures"] == [[IDS[0], bad[IDS[0]][1]["k"]]]
+
+
+def test_api_errors_are_described_without_leaking_the_key():
+    exc = RuntimeError("401 bad key SECRET-VALUE\n for model")
+    exc.status_code = 401
+    text = C.describe_api_error(exc, ["SECRET-VALUE", None])
+    assert text == "RuntimeError (HTTP 401): 401 bad key [redacted] for model"
+
+
+def test_interrupt_cancels_queued_attempts(tmp_path):
+    import time
+    counter = {"live": 0}
+
+    def progress(done, total, verified):
+        raise KeyboardInterrupt
+    slow = make_chat_fn(counter)
+    chat = C.ThreadSafeCachedChat(lambda r: (time.sleep(0.02), slow(r))[1], str(tmp_path / "cache.jsonl"))
+    with pytest.raises(KeyboardInterrupt):
+        C.sample_candidates(RECORDS, IDS, range(1, 6), chat, "m", PARAMS, 7000, str(tmp_path / "attempts.jsonl"), workers=1, progress=progress)
+    live = counter["live"]
+    time.sleep(0.1)
+    assert counter["live"] == live < 30                 # 30 attempts x 3 requests were queued; nothing keeps running
