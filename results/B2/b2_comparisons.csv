@@ -1,0 +1,37 @@
+question_set,metric,reference,treatment,difference,ci_low,ci_high,seed_reference,seed_treatment,only_reference,only_treatment,p_sign,p_holm_family,evidence
+dev883,correct_strict,A1,B2,0.0083,-0.0072,0.0234,123,123,55,64,0.463488,1.0,not supported
+dev883,correct_strict,A1,B2,0.0083,-0.0072,0.0234,42,42,53,45,0.479692,1.0,not supported
+dev883,correct_strict,A1,B2,0.0083,-0.0072,0.0234,456,456,49,70,0.066291,0.397746,not supported
+dev883,trajectory_verified,A1,B2,0.0042,-0.0102,0.0185,123,123,54,54,1.0,1.0,not supported
+dev883,trajectory_verified,A1,B2,0.0042,-0.0102,0.0185,42,42,45,41,0.746534,1.0,not supported
+dev883,trajectory_verified,A1,B2,0.0042,-0.0102,0.0185,456,456,47,62,0.179671,0.898355,not supported
+dev200,correct_strict,A1,B2,0.0133,-0.015,0.0417,123,123,10,13,0.677639,1.0,not supported
+dev200,correct_strict,A1,B2,0.0133,-0.015,0.0417,42,42,10,12,0.831812,1.0,not supported
+dev200,correct_strict,A1,B2,0.0133,-0.015,0.0417,456,456,12,15,0.701108,1.0,not supported
+dev200,correct_strict,A0_zeroshot,B2,0.3717,0.305,0.4383,baseline,123,2,77,0.0,0.0,supported (second arm better)
+dev200,correct_strict,A0_zeroshot,B2,0.3717,0.305,0.4383,baseline,42,2,76,0.0,0.0,supported (second arm better)
+dev200,correct_strict,A0_zeroshot,B2,0.3717,0.305,0.4383,baseline,456,2,76,0.0,0.0,supported (second arm better)
+dev200,correct_strict,A0_fewshot,B2,0.2917,0.2233,0.3617,baseline,123,6,65,0.0,0.0,supported (second arm better)
+dev200,correct_strict,A0_fewshot,B2,0.2917,0.2233,0.3617,baseline,42,7,65,0.0,0.0,supported (second arm better)
+dev200,correct_strict,A0_fewshot,B2,0.2917,0.2233,0.3617,baseline,456,7,65,0.0,0.0,supported (second arm better)
+dev200,correct_strict,B1_size_matched,B2,0.0733,0.0133,0.1333,123,123,14,28,0.043559,0.653385,not supported
+dev200,correct_strict,B1_size_matched,B2,0.0733,0.0133,0.1333,42,42,15,30,0.035698,0.571168,not supported
+dev200,correct_strict,B1_size_matched,B2,0.0733,0.0133,0.1333,456,456,17,32,0.044384,0.653385,not supported
+dev200,correct_strict,B1_full,B2,0.0167,-0.0483,0.0817,123,123,21,27,0.470879,1.0,not supported
+dev200,correct_strict,B1_full,B2,0.0167,-0.0483,0.0817,42,42,24,27,0.779768,1.0,not supported
+dev200,correct_strict,B1_full,B2,0.0167,-0.0483,0.0817,456,456,29,30,1.0,1.0,not supported
+dev200,trajectory_verified,A1,B2,0.0167,-0.01,0.0433,123,123,9,12,0.663624,1.0,not supported
+dev200,trajectory_verified,A1,B2,0.0167,-0.01,0.0433,42,42,8,11,0.647606,1.0,not supported
+dev200,trajectory_verified,A1,B2,0.0167,-0.01,0.0433,456,456,11,15,0.557197,1.0,not supported
+dev200,trajectory_verified,A0_zeroshot,B2,0.3967,0.3333,0.4617,baseline,123,0,80,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,A0_zeroshot,B2,0.3967,0.3333,0.4617,baseline,42,0,78,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,A0_zeroshot,B2,0.3967,0.3333,0.4617,baseline,456,0,80,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,A0_fewshot,B2,0.3517,0.285,0.4167,baseline,123,2,73,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,A0_fewshot,B2,0.3517,0.285,0.4167,baseline,42,2,71,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,A0_fewshot,B2,0.3517,0.285,0.4167,baseline,456,1,72,0.0,0.0,supported (second arm better)
+dev200,trajectory_verified,B1_size_matched,B2,0.0767,0.0183,0.1367,123,123,14,28,0.043559,0.653385,not supported
+dev200,trajectory_verified,B1_size_matched,B2,0.0767,0.0183,0.1367,42,42,14,29,0.031539,0.536163,not supported
+dev200,trajectory_verified,B1_size_matched,B2,0.0767,0.0183,0.1367,456,456,16,33,0.021294,0.383292,not supported
+dev200,trajectory_verified,B1_full,B2,0.0167,-0.05,0.0833,123,123,21,27,0.470879,1.0,not supported
+dev200,trajectory_verified,B1_full,B2,0.0167,-0.05,0.0833,42,42,25,27,0.889884,1.0,not supported
+dev200,trajectory_verified,B1_full,B2,0.0167,-0.05,0.0833,456,456,28,30,0.895683,1.0,not supported

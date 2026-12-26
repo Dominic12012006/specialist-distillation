@@ -1,0 +1,9 @@
+question_set,arm,n_seeds,accuracy.all_dev_strict,accuracy.all_dev_strict.std,accuracy.label_clean_strict,accuracy.label_clean_strict.std,tool_use.fully_verified_trajectory_rate,tool_use.fully_verified_trajectory_rate.std,tool_use.tool_selection_ok_rate,tool_use.tool_selection_ok_rate.std,tool_use.answered_rate,tool_use.answered_rate.std,tool_use.calc_result_matches_gold_rate,tool_use.calc_result_matches_gold_rate.std,tool_use.mean_retrieval_operand_coverage,tool_use.mean_retrieval_operand_coverage.std,tool_use.mean_calls_per_question,tool_use.mean_calls_per_question.std
+dev883,A1,3,0.4209,0.0078,0.4428,0.0084,0.4085,0.008,0.855,0.0394,0.8331,0.0422,0.4492,0.0091,0.8048,0.0126,2.937,0.1943
+dev883,B2,3,0.4292,0.0127,0.4502,0.0135,0.4126,0.0082,0.8743,0.0256,0.8562,0.024,0.4553,0.0112,0.8049,0.0065,2.823,0.1269
+dev200,A0_zeroshot,1,0.03,,0.0339,,0.0,,0.07,,1.0,,0.0,,0.6975,,1.33,
+dev200,A0_fewshot,1,0.11,,0.1243,,0.045,,0.2,,0.995,,0.05,,0.7028,,1.21,
+dev200,A1,3,0.3883,0.0029,0.4237,0.0057,0.38,0.005,0.8267,0.0493,0.8133,0.0558,0.4283,0.0126,0.797,0.0175,3.045,0.2443
+dev200,B1_size_matched,3,0.3283,0.0058,0.3559,0.0,0.32,0.0087,0.9967,0.0029,0.9933,0.0029,0.3517,0.0029,0.6606,0.0,2.01,0.026
+dev200,B1_full,3,0.385,0.01,0.4219,0.0065,0.38,0.01,1.0,0.0,1.0,0.0,0.4033,0.0058,0.6606,0.0,2.0,0.0
+dev200,B2,3,0.4017,0.0029,0.435,0.0057,0.3967,0.0058,0.8583,0.0153,0.8433,0.0153,0.435,0.0132,0.7938,0.0162,2.8717,0.0813

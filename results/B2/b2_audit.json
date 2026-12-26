@@ -1,0 +1,141 @@
+{
+  "ok": true,
+  "n_checks": 19,
+  "checks": [
+    {
+      "check": "A1 and B2 each completed seeds 42, 123, 456 on 883 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identical question ids: each arm scored 883 and each paired table (an id intersection) also has 883",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dev883: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "dev883: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "dev883: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dev200: means, sample stds, integer counts, failure categories sum to 200 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "dev200: every paired 2x2 table sums to 200, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "dev200: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dev200: A0, A1 and B1 values are identical to results/A1/final_results.json",
+      "ok": true,
+      "detail": "['A0_fewshot', 'A0_zeroshot', 'A1', 'B1_full', 'B1_size_matched']"
+    },
+    {
+      "check": "re-evaluated A1 adapters reproduce the original dev200 outcome on 200/200 questions for every seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "b2_results.csv equals the dev883 block of b2_results.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "selection and candidate summaries embedded in b2_results.json equal the standalone files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "2,700 new attempts finished; verified new + 300 reused = pooled candidates",
+      "ok": true,
+      "detail": "2453 + 300 = 2753"
+    },
+    {
+      "check": "every rejected attempt has a recorded reason",
+      "ok": true,
+      "detail": "248 reasons for 247 rejected attempts"
+    },
+    {
+      "check": "teacher cache: no corruption; endpoint and provider counts sum to all entries",
+      "ok": true,
+      "detail": "{'openrouter.ai': 9296, 'api.groq.com': 99}"
+    },
+    {
+      "check": "all pooled candidates passed independent re-verification (as recorded on Kaggle)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "selection: 299 selected + 1 dropped = 300; replaced + kept = 299",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tokenization preflight covers A1's examples minus the dropped question",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "training-example counts are consistent with the dropped question",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "missing_300th_trajectory": {
+    "pooled_candidates": 2753,
+    "scored_candidates": 2744,
+    "unscored_candidates": 9,
+    "dropped_question_in_training_split": true,
+    "a1_training_examples_dropped_as_too_long": 3,
+    "of_which_tool_trajectories": 2,
+    "proven": "One question had no candidate that could be scored, and it sat in A1's training split. Selection skips a candidate only if it exceeds the 3,072-token window or its score is not finite. A1's own length filter had dropped two tool trajectories from the same split.",
+    "most_likely": "All of that question's candidates, A1's included, were longer than the window. Neither arm would then have trained on it, and a second question whose A1 trajectory was too long gained a usable one, which matches B2's one extra trained example (1,799 vs 1,798).",
+    "not_recoverable": "The question id and the recorded reason (they need work/selection/selection.jsonl and nll_scores.jsonl from the Kaggle output)."
+  },
+  "post_hoc": {
+    "note": "Descriptive, computed after the results were known. Not part of the pre-specified tests.",
+    "per_seed_accuracy_difference": {
+      "123": 0.0102,
+      "42": -0.0091,
+      "456": 0.0238
+    },
+    "seed_level_t_interval_95": [
+      -0.0327,
+      0.0493
+    ],
+    "minimum_detectable_difference_80pct_power": 0.0219,
+    "accuracy_among_answered": {
+      "A1": 0.5052,
+      "B2": 0.5013
+    },
+    "tool_layer_share_of_supervised_tokens": 0.1584,
+    "tool_layer_share_of_weighted_loss_mass": 0.2461,
+    "final_share_within_tool_layer": {
+      "uniform": 0.4694,
+      "weighted": 0.5412
+    }
+  },
+  "not_verifiable_from_the_downloaded_files": [
+    "bootstrap intervals (need per-question scores; only bounded for plausibility)",
+    "adapter hashes, training logs and validation losses",
+    "the generated text behind any score",
+    "the exact notebook version that ran the training and evaluation phases"
+  ]
+}
