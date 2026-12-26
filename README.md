@@ -113,7 +113,7 @@ See the [execution notes](https://github.com/Dominic12012006/specialist-distilla
 
 ## Repository structure
 
-The main paths are.
+The main paths are:
 
 | Path | Purpose |
 | :--- | :--- |
