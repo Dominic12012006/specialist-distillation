@@ -1,0 +1,29 @@
+# Follow-up experiments, embedded in notebooks/FOLLOWUP_NO_API_COMPLETE.ipynb. Loaded ON TOP of configs/b2.yaml, whose
+# finqa / student / training / evaluation sections equal the recorded A1 recipe. Only what differs is listed here.
+followup:
+  data_seed: 42                       # same data seed as A1 (split and order)
+  val_fraction: 0.05
+  language_core:                      # same source, revision and mix as A1 (checked by a test against configs/a1_final.yaml)
+    revision: 5feaf2fd3ffca7c237fc38d1861bc30365d48ffa
+    ifeval_revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+    mix: {smol-constraints: 300, smol-rewrite: 250, smol-summarize: 250, smol-magpie-ultra: 400}
+    oversample_scan: 6
+  sweep_sizes: {L0: 0, L1: 250, L2: 1000, L3: 5000, L4: 20000}      # HANDOFF.md section 11.2 (provisional sizes)
+  composition: {C1: smol-constraints, C2: smol-summarize, C3: smol-rewrite}
+  composition_size: 1000              # N* is not known before the sweep; 1000 is a provisional choice (= L2)
+  student_3b:
+    name: Qwen/Qwen2.5-3B-Instruct    # Qwen RESEARCH license (non-commercial); read the model card before sharing adapters
+    training: {micro_batch: 1, grad_accum: 16}   # same 16-sequence optimizer step as the 1.5B recipe, less memory
+  probes:
+    ifeval_max_new_tokens: 512        # shorter than the usual 1280: long answers are cut, so compare arms only with each other
+    squad_revision: 7b6d24c440a36b6815f21b70d25016731768db1f
+    squad_questions: 500
+    squad_max_new_tokens: 48
+    batch_size: 16
+  typo: {word_fraction: 0.2, seed: 42}
+  calibration_max_tokens: 6144
+  quantization:
+    llama_cpp_tag: b13718
+    types: [Q8_0, Q4_K_M]
+    parallel: 8
+    context_per_slot: 8192
