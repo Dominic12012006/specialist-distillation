@@ -629,3 +629,16 @@ Status: the full A1 experiment is **engineered and CPU-tested but not executed**
 - **Outputs live in `runs/`** (pilot under `runs/a1_pilot/`); the sealed test split was never opened.
 - **Needs you:** Kaggle secrets and Fino1 access, several GPU sessions (~12-13 h estimated), roughly 1,240 teacher requests (~$0.3 at illustrative prices), the licence decisions, and the single sealed-test opening after a freeze.
 
+
+---
+
+## 21. Update after A1/B1 and B2 were run (26 December 2026; supersedes the "next steps" of Sections 17-20)
+
+Read `README.md`, then `PROJECT_COMPLETION_STATUS.md`. Do not start from Section 18.
+
+- **Complete:** A0 (two variants), A1, B1 (two variants) on 200 dev questions; B2 vs A1 on all 883. Three seeds per trained arm. Student: Qwen2.5-1.5B-Instruct. Teacher: `openai/gpt-oss-120b`.
+- **Findings:** A1 and B2 clearly beat the untrained model. Neither is shown to beat B1. B2 is not shown to beat A1 (+0.8 points, 95% CI -0.7 to +2.3). Never write "B2 outperforms A1".
+- **B2 differs from the plan in Section 11:** K = 10 instead of 2-4; 299 trajectories instead of 300; no reasoning tokens, so the 1 : 1.5 : 2 weighting was in effect 1.5 : 2. Details: `docs/B2_EXECUTION_NOTES.md`.
+- **Gate M9 has not passed**, so the logit-level arms (A2-A6) stay on hold.
+- **Sealed test:** never opened.
+- **Next:** (1) download the per-question scores and traces from Kaggle; (2) diagnose why about 15% of questions get no final answer; (3) evaluate the teacher (T0); (4) decide whether to change the recipe; (5) freeze and open the sealed test once.

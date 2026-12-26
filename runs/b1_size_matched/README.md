@@ -1,3 +1,3 @@
-# b1_size_matched: NOT RUN
+# b1_size_matched: run on Kaggle, files not downloaded
 
-Human-supervised baseline (same number of questions as A1's tool layer). Produced by `notebooks/A1_FINAL_COMPLETE.ipynb` (Section 10). No result exists yet. Pilot B1 datasets (109 / 2,699 examples) exist and were independently verified (`audit_results/b1_verification.json`) but were NOT trained.
+Executed by `notebooks/A1_FINAL_COMPLETE.ipynb` (18 December 2026). Aggregate results: `results/A1/`. The per-run files (scores, traces, logs, adapters) are not in this repository; if the Kaggle output still exists, download `a1_final/runs/` to fill this directory.

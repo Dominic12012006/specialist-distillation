@@ -1,4 +1,4 @@
-> **SUPERSEDED (19 Dec 2026):** the full-scale A1 run has since been executed on Kaggle (results in `results/`). Statements below that say the full experiment is "NOT RUN" are out of date. The current status is in `PROJECT_COMPLETION_STATUS.md`.
+> **SUPERSEDED (19 Dec 2026):** the full-scale A1 run has since been executed on Kaggle (results in `results/A1/`), and so has B2 (`results/B2/`). Statements below that say the full experiment is "NOT RUN" are out of date. The current status is in `PROJECT_COMPLETION_STATUS.md`.
 
 # Distilled Specialist AI: Project Status
 

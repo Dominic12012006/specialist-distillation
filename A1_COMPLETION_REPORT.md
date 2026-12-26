@@ -1,4 +1,4 @@
-> **Note (19 Dec 2026):** this report audits the *pilot*. The full-scale run has since been executed; see `PROJECT_COMPLETION_STATUS.md` and `results/`.
+> **Note (19 Dec 2026):** this report audits the *pilot*. The full-scale run has since been executed; see `PROJECT_COMPLETION_STATUS.md` and `results/A1/`.
 
 # A1 Completion Report
 

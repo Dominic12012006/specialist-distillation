@@ -1,3 +1,3 @@
-# b1_full: NOT RUN
+# b1_full: run on Kaggle, files not downloaded
 
-Human-supervised baseline on all verified gold-program trajectories. Produced by `notebooks/A1_FINAL_COMPLETE.ipynb` (Section 10); ~8-9 GPU-hours for 3 seeds [est.] so it needs its own Kaggle session(s). No result exists yet.
+Executed by `notebooks/A1_FINAL_COMPLETE.ipynb` (18 December 2026). Aggregate results: `results/A1/`. The per-run files (scores, traces, logs, adapters) are not in this repository; if the Kaggle output still exists, download `a1_final/runs/` to fill this directory.

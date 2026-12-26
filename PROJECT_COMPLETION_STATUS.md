@@ -1,4 +1,4 @@
-# Project Completion Status: where we are (19 December 2026)
+# Project Completion Status: where we are (26 December 2026)
 
 This is the single up-to-date answer to "what is done, what is not, and what comes next". It supersedes the "NOT RUN" statements in `PROJECT_STATUS.md`, `A1_REMAINING_WORK.md` and `A1_COMPLETION_REPORT.md` (those were written before the full-scale Kaggle run).
 Legend: ✅ done and evidenced · 🟡 partly done / needs a follow-up · ❌ not done · ⛔ blocked by a decision or a failed gate.
@@ -6,12 +6,22 @@ Evidence tags: **[V]** verified in this repository (tests or re-derivation) · *
 
 ---
 
-## 1. One-paragraph summary
+## 1. Summary
 
-The whole **A1 experiment has now been executed on Kaggle** at the intended scale: A0 zero-shot, A0 few-shot, A1, B1 size-matched and B1 full, with 3 seeds (42, 123, 456) for every trained arm, all evaluated on the same 200 dev questions with the corrected harness. The results files are in `results/`.
-The **headline finding** is that A1 clearly beats the untrained base model (0.388 vs 0.030 zero-shot and 0.110 few-shot, "supported"), but **A1 does not beat the human-supervised baseline B1** beyond noise (0.388 vs 0.385 for B1_full; +0.06 over B1_size_matched, not significant under the pre-set rules).
-By the project's own Go/No-Go rule (`HANDOFF.md` §11.2/§15, gate M9) this means the project should **fix the data/recipe before moving on to the logit-level arms (A2–A5)**.
-The **sealed test set has not been opened**, the teacher model (T0) has not been evaluated, and everything beyond A1 (B2, logit-level arms, ablations, language-core sweep, second domain, quantization, 3B student, paper) has not started.
+- **Complete:** A0, A1 and B1 on 200 dev questions, and B2 against A1 on all 883 dev questions, with 3 seeds for every trained arm.
+- **A1 clearly beats the untrained model** (0.388 vs 0.030 zero-shot and 0.110 few-shot; supported).
+- **A1 does not beat human supervision (B1)** beyond noise, so gate M9 has not passed.
+- **B2 does not beat A1** beyond noise: 0.429 vs 0.421, +0.008 (95% CI -0.007 to +0.023; not supported). It does not pass the M9 gate either.
+- **Not done:** the teacher's own score (T0), all ablations, the language-core sweep, the logit-level arms, the 3B student, deployment, the second domain and the paper.
+- **The sealed test set has not been opened.**
+
+| Experiment | State |
+|---|---|
+| A0 zero-shot, A0 few-shot, A1, B1 size-matched, B1 full | ✅ complete (dev200) |
+| B2 | ✅ complete (dev883; dev200 secondary) |
+| T0, non-answer diagnosis, sealed test | **pending**: needed to close the current claims |
+| X1–X5, L0–L4, C1–C3, Q1–Q2, D2, 3B student | **proposed**: not started |
+| A2–A6 (logit-level) | **proposed, blocked** by gate M9 |
 
 ---
 
@@ -34,7 +44,19 @@ The **sealed test set has not been opened**, the teacher model (T0) has not been
 
 ---
 
-## 3. A1 results to date (dev200, 3 seeds; mean ± sample std) [R, internally audited]
+## 3. Results to date
+
+### B2 vs A1 (dev883, 3 seeds; mean ± sample std) [R, audited: `results/B2/b2_audit.json`]
+
+| Metric | A1 | B2 | Difference (95% CI) | Evidence |
+|---|---|---|---|---|
+| Accuracy, strict | 0.421 ± 0.008 | 0.429 ± 0.013 | +0.008 (-0.007, +0.023) | not supported |
+| Fully verified trajectory | 0.408 ± 0.008 | 0.413 ± 0.008 | +0.004 (-0.010, +0.019) | not supported |
+| Answered within turn limit | 0.833 ± 0.042 | 0.856 ± 0.024 | not tested | – |
+
+On dev200, B2 scores 0.402 ± 0.003: supported against both A0 arms, not supported against A1, B1 size-matched or B1 full. Interpretation: `results/B2/B2_ANALYSIS.md`.
+
+### A1 matrix (dev200, 3 seeds; mean ± sample std) [R, internally audited]
 
 | Metric | A0 zero-shot | A0 few-shot | **A1** | B1 size-matched | B1 full |
 |---|---|---|---|---|---|
@@ -72,10 +94,13 @@ Total GPU training time was about **10.7 hours** (3 × (4,639 + 762 + 7,436) s),
 ### Experiments
 - ✅ Pilot (smoke scale) A0 vs A1: done and audited.
 - ✅ **Full A1 matrix on dev200: done** (5 arms, 9 trained runs).
+- ✅ **B2 done** (3 trained runs; A1 and B2 evaluated on dev883), audited, with report and figures in `results/B2/`.
 
 ---
 
-## 5. Open issues found in the results (fix before final analysis)
+## 5. Open issues found in the A1 results (fix before final analysis)
+
+B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 117 of 883 questions per seed end with no final answer (A1: 135).
 
 | # | Issue | Severity | Action |
 |---|---|---|---|
@@ -92,12 +117,12 @@ Total GPU training time was about **10.7 hours** (3 × (4,639 + 762 + 7,436) s),
 ### 6a. Immediate (finish A1 properly)
 | # | Task | Needs you? | Rough size |
 |---|---|---|---|
-| R1 | Bring the per-run Kaggle artifacts locally and re-audit them (issue 3) | copy the files | ≈ 1 h |
+| R1 | Bring the per-run Kaggle artifacts of A1 **and B2** locally and re-audit them (issue 3; B2 list in `docs/B2_EXECUTION_NOTES.md` §4) | copy the files | ≈ 1 h |
 | R2 | Diagnose A1's non-answering (issue 1) from traces; decide whether to change the recipe and rerun | **decision** | diagnosis ≈ 1–2 h CPU; a rerun of A1 ≈ 4 GPU-h (3 seeds, estimate from measured 4,639 s/run) |
 | R3 | Fix the Holm description / code and report cosmetics (issues 2, 4); re-score offline | approval | ≈ 1 h |
 | R4 | **T0:** evaluate the teacher on the same 200 dev questions (needed for the "teacher's own score" gate and for H1) | API spend | ≈ 200 questions × ~4 requests ≈ 800 requests, small cost (estimate) |
-| R5 | Optional: dev883 (all 883 dev questions) for tighter intervals | GPU | ≈ 4–5× the dev200 evaluation time (estimate) |
-| R6 | Update the stale status docs; commit the work (nothing has been committed since `799c1f4`; 61 uncommitted entries) | **your call** | minutes |
+| R5 | dev883 | – | ✅ done for A1 and B2; B1 and A0 are still dev200 only (optional) |
+| R6 | Update the status docs and commit | – | ✅ done, 26 Dec 2026 |
 
 ### 6b. Closing the A1 claim
 | # | Task | Notes |
@@ -106,11 +131,11 @@ Total GPU training time was about **10.7 hours** (3 × (4,639 + 762 + 7,436) s),
 | C2 | Decide the M9 outcome: accept "A1 ≈ B1_full" as the finding, or improve the recipe and re-run | the plan says fix data/recipe first when the gate fails |
 | C3 | Licensing decisions before sharing any adapter (Llama-3.1 outputs in SmolTalk, GPT-4o text in Fino1, teacher-provider terms) | unresolved, blocks release only |
 
-### 6c. Not started (the rest of the project plan, `HANDOFF.md` §11)
+### 6c. The rest of the project plan (not started, except B2, `HANDOFF.md` §11)
 | Group | Items | Status |
 |---|---|---|
 | Teacher baseline | **T0** | ❌ (see R4) |
-| SmartAD-style baseline | **B2** (student-aware selection + segment-weighted loss; needs K > 1 teacher samples) | ❌ |
+| SmartAD-style baseline | **B2** | ✅ done (no supported gain over A1) |
 | Logit-level arms | A2, A3, A6 (compute-matched control), A4, A5 | ⛔ blocked by the gate until A1 ≥ B1; also needs a tokenizer-compatibility check with the teacher |
 | Full framework | row **F** (full framework) not yet added to the tracker; ablations X1–X5 | ❌ |
 | Language-core experiment (the headline RQ3) | sweep L0–L4, composition C1–C3, language probes (IFEval, SQuAD, paraphrase/typo) | ❌ |
@@ -138,17 +163,19 @@ Total GPU training time was about **10.7 hours** (3 × (4,639 + 762 + 7,436) s),
 3. **R3** fix the Holm wording/code and cosmetics, re-score offline.
 4. **R4** evaluate T0 (cheap), then decide the recipe change and rerun A1 if warranted.
 5. **C1** freeze and open the sealed test once, then **C3** the licensing decision.
-6. Only after the A1-vs-B1 gate is resolved: B2 and the language-core sweep (the stated headline contribution), then logit-level arms if the gate passes, then deployment measurements, then the second domain, then the paper.
+6. Only after the A1-vs-B1 gate is resolved: the language-core sweep (the stated headline contribution), then logit-level arms if the gate passes, then deployment measurements, then the second domain, then the paper.
 
 ---
 
 ## 8. Quick reference
 | Need | Where |
 |---|---|
-| Final results | `results/{A1_FINAL_REPORT.md, final_results.json, final_results.csv}` |
+| A1/B1 results | `results/A1/` |
+| B2 results, analysis, figures | `results/B2/` (start with `B2_ANALYSIS.md`) |
+| B2 run history and corrections | `docs/B2_EXECUTION_NOTES.md` |
 | Final notebook (executed) | `notebooks/A1_FINAL_COMPLETE.ipynb` |
 | How the pipeline works / runs | `docs/A1_NOTEBOOK_GUIDE.md`, `docs/A1_EVALUATION_FRAMEWORK.md` |
 | Fino1 decision | `docs/A1_FINO1_DECISION.md` |
 | Pilot audit | `A1_COMPLETION_REPORT.md`, `runs/a1_pilot/`, `runs/a1_corrected/` |
 | Original plan, milestones, arms | `HANDOFF.md` (§11 arms, §15 milestones) |
-| Tests | `python3 -m pytest -q` → 253 passed |
+| Tests | `python3 -m pytest -q` |

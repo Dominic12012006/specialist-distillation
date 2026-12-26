@@ -1,3 +1,3 @@
-# a1_full: NOT RUN
+# a1_full: run on Kaggle, files not downloaded
 
-A1 at full scale (500 teacher questions, 3 epochs, seeds 42/123/456, 200-question evaluation) is produced by `notebooks/A1_FINAL_COMPLETE.ipynb` (Sections 6-11). Download `a1_final/runs/A1/` from the Kaggle output into this directory (as `A1/seed_<n>/`). No result exists yet.
+Executed by `notebooks/A1_FINAL_COMPLETE.ipynb` (18 December 2026). Aggregate results: `results/A1/`. The per-run files (scores, traces, logs, adapters) are not in this repository; if the Kaggle output still exists, download `a1_final/runs/` to fill this directory.
