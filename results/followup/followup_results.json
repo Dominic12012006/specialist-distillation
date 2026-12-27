@@ -1,0 +1,5314 @@
+{
+  "generated_utc": "2026-12-27T05:03:22Z",
+  "arms": {
+    "1.5b": {
+      "A0_zeroshot": {
+        "seeds": [
+          "baseline"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.0442,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0442
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.1076,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1076
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.0481,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0481
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.1148,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1148
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 0.9909,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9909
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.0725,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0725
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 0.9887,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9887
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": null,
+            "per_seed": {
+              "baseline": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9696,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9696
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.7178,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.7178
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.0045,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0045
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.0011,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0011
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.3511,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.3511
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.9966,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9966
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 1.304,
+            "std": null,
+            "per_seed": {
+              "baseline": 1.304
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 1.0,
+          "correct_answer_unverified_trajectory": 38.0,
+          "tool_protocol_failure": 29.0,
+          "no_final_answer": 2.0,
+          "formatting_failure": 53.0,
+          "never_called_calculate": 726.0,
+          "retrieval_failure": 18.0,
+          "correct_calculation_wrong_final_answer": 0.0,
+          "incorrect_operands": 13.0,
+          "incorrect_formula": 2.0,
+          "incorrect_calculation": 1.0
+        }
+      },
+      "A0_fewshot": {
+        "seeds": [
+          "baseline"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.1257,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1257
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.1268,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1268
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.1346,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1346
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.1358,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1358
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 0.9955,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9955
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.1721,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.1721
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 0.9943,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9943
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": null,
+            "per_seed": {
+              "baseline": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9933,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9933
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0011,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0011
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.7153,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.7153
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.0419,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0419
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.0351,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.0351
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.9728,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9728
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.9966,
+            "std": null,
+            "per_seed": {
+              "baseline": 0.9966
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 1.181,
+            "std": null,
+            "per_seed": {
+              "baseline": 1.181
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 31.0,
+          "correct_answer_unverified_trajectory": 80.0,
+          "tool_protocol_failure": 2.0,
+          "no_final_answer": 1.0,
+          "formatting_failure": 1.0,
+          "never_called_calculate": 654.0,
+          "retrieval_failure": 65.0,
+          "correct_calculation_wrong_final_answer": 3.0,
+          "incorrect_operands": 15.0,
+          "incorrect_formula": 29.0,
+          "incorrect_calculation": 2.0
+        }
+      },
+      "B1_size_matched": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.3262,
+            "std": 0.0041,
+            "per_seed": {
+              "123": 0.3296,
+              "42": 0.3216,
+              "456": 0.3273
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.3262,
+            "std": 0.0041,
+            "per_seed": {
+              "123": 0.3296,
+              "42": 0.3216,
+              "456": 0.3273
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.3444,
+            "std": 0.0044,
+            "per_seed": {
+              "123": 0.3457,
+              "42": 0.3395,
+              "456": 0.3481
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.3444,
+            "std": 0.0044,
+            "per_seed": {
+              "123": 0.3457,
+              "42": 0.3395,
+              "456": 0.3481
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.9962,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 0.9966,
+              "42": 0.9955,
+              "456": 0.9966
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9897,
+            "std": 0.008,
+            "per_seed": {
+              "123": 0.9915,
+              "42": 0.9966,
+              "456": 0.981
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0038,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 0.0034,
+              "42": 0.0045,
+              "456": 0.0034
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.639,
+            "std": 0.0,
+            "per_seed": {
+              "123": 0.639,
+              "42": 0.639,
+              "456": 0.639
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.348,
+            "std": 0.0013,
+            "per_seed": {
+              "123": 0.3488,
+              "42": 0.3465,
+              "456": 0.3488
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.319,
+            "std": 0.0037,
+            "per_seed": {
+              "123": 0.3216,
+              "42": 0.3148,
+              "456": 0.3205
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.994,
+            "std": 0.0037,
+            "per_seed": {
+              "123": 0.9966,
+              "42": 0.9955,
+              "456": 0.9898
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.994,
+            "std": 0.0037,
+            "per_seed": {
+              "123": 0.9966,
+              "42": 0.9955,
+              "456": 0.9898
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.0057,
+            "std": 0.0168,
+            "per_seed": {
+              "123": 1.997,
+              "42": 1.995,
+              "456": 2.025
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 281.6667,
+          "correct_answer_unverified_trajectory": 6.3333,
+          "tool_protocol_failure": 13.3333,
+          "no_final_answer": 0.0,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 368.0,
+          "correct_calculation_wrong_final_answer": 22.3333,
+          "incorrect_operands": 104.3333,
+          "incorrect_formula": 57.0,
+          "incorrect_calculation": 30.0
+        }
+      },
+      "B1_full": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.3945,
+            "std": 0.0058,
+            "per_seed": {
+              "123": 0.3896,
+              "42": 0.393,
+              "456": 0.4009
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.3945,
+            "std": 0.0058,
+            "per_seed": {
+              "123": 0.3896,
+              "42": 0.393,
+              "456": 0.4009
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.4148,
+            "std": 0.0054,
+            "per_seed": {
+              "123": 0.4111,
+              "42": 0.4123,
+              "456": 0.421
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.4148,
+            "std": 0.0054,
+            "per_seed": {
+              "123": 0.4111,
+              "42": 0.4123,
+              "456": 0.421
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.9996,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 1.0,
+              "42": 0.9989,
+              "456": 1.0
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9951,
+            "std": 0.0032,
+            "per_seed": {
+              "123": 0.996,
+              "42": 0.9915,
+              "456": 0.9977
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0004,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 0.0,
+              "42": 0.0011,
+              "456": 0.0
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.639,
+            "std": 0.0,
+            "per_seed": {
+              "123": 0.639,
+              "42": 0.639,
+              "456": 0.639
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.4066,
+            "std": 0.0052,
+            "per_seed": {
+              "123": 0.4077,
+              "42": 0.4009,
+              "456": 0.4111
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.3892,
+            "std": 0.0053,
+            "per_seed": {
+              "123": 0.3873,
+              "42": 0.3851,
+              "456": 0.3952
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.9996,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 1.0,
+              "42": 0.9989,
+              "456": 1.0
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.9996,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 1.0,
+              "42": 0.9989,
+              "456": 1.0
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 1.9997,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 2.0,
+              "42": 1.999,
+              "456": 2.0
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 343.6667,
+          "correct_answer_unverified_trajectory": 4.6667,
+          "tool_protocol_failure": 7.3333,
+          "no_final_answer": 0.0,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 376.3333,
+          "correct_calculation_wrong_final_answer": 15.3333,
+          "incorrect_operands": 62.0,
+          "incorrect_formula": 47.3333,
+          "incorrect_calculation": 26.3333
+        }
+      },
+      "L0": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.4209,
+            "std": 0.0036,
+            "per_seed": {
+              "123": 0.4168,
+              "42": 0.4224,
+              "456": 0.4236
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.4213,
+            "std": 0.0041,
+            "per_seed": {
+              "123": 0.4168,
+              "42": 0.4224,
+              "456": 0.4247
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.4424,
+            "std": 0.0047,
+            "per_seed": {
+              "123": 0.437,
+              "42": 0.4457,
+              "456": 0.4444
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.4424,
+            "std": 0.0047,
+            "per_seed": {
+              "123": 0.437,
+              "42": 0.4457,
+              "456": 0.4444
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.8399,
+            "std": 0.0487,
+            "per_seed": {
+              "123": 0.7837,
+              "42": 0.8675,
+              "456": 0.8686
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9867,
+            "std": 0.0044,
+            "per_seed": {
+              "123": 0.9918,
+              "42": 0.9842,
+              "456": 0.9841
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0023,
+            "std": 0.002,
+            "per_seed": {
+              "123": 0.0034,
+              "42": 0.0,
+              "456": 0.0034
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.8023,
+            "std": 0.009,
+            "per_seed": {
+              "123": 0.811,
+              "42": 0.8027,
+              "456": 0.7931
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.4518,
+            "std": 0.0052,
+            "per_seed": {
+              "123": 0.4473,
+              "42": 0.4575,
+              "456": 0.4507
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.4111,
+            "std": 0.002,
+            "per_seed": {
+              "123": 0.41,
+              "42": 0.4134,
+              "456": 0.41
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.8226,
+            "std": 0.0398,
+            "per_seed": {
+              "123": 0.7769,
+              "42": 0.8414,
+              "456": 0.8494
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.8241,
+            "std": 0.0403,
+            "per_seed": {
+              "123": 0.778,
+              "42": 0.8414,
+              "456": 0.8528
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.9593,
+            "std": 0.1747,
+            "per_seed": {
+              "123": 3.161,
+              "42": 2.862,
+              "456": 2.855
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 363.0,
+          "correct_answer_unverified_trajectory": 8.6667,
+          "tool_protocol_failure": 15.3333,
+          "no_final_answer": 144.0,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 146.3333,
+          "correct_calculation_wrong_final_answer": 26.6667,
+          "incorrect_operands": 105.0,
+          "incorrect_formula": 55.0,
+          "incorrect_calculation": 19.0
+        },
+        "training_cost": {
+          "optimizer_steps_mean": 125.0,
+          "wall_seconds_mean": 2403.9,
+          "n_train_examples": 662,
+          "supervised_tokens": 62854,
+          "total_tokens": 745715
+        }
+      },
+      "L1": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.413,
+            "std": 0.0121,
+            "per_seed": {
+              "123": 0.4156,
+              "42": 0.4236,
+              "456": 0.3998
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.413,
+            "std": 0.0121,
+            "per_seed": {
+              "123": 0.4156,
+              "42": 0.4236,
+              "456": 0.3998
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.4333,
+            "std": 0.0152,
+            "per_seed": {
+              "123": 0.4395,
+              "42": 0.4444,
+              "456": 0.416
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.4333,
+            "std": 0.0152,
+            "per_seed": {
+              "123": 0.4395,
+              "42": 0.4444,
+              "456": 0.416
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.8543,
+            "std": 0.0343,
+            "per_seed": {
+              "123": 0.863,
+              "42": 0.8165,
+              "456": 0.8834
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9804,
+            "std": 0.004,
+            "per_seed": {
+              "123": 0.9824,
+              "42": 0.983,
+              "456": 0.9758
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0027,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 0.0023,
+              "42": 0.0034,
+              "456": 0.0023
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.7937,
+            "std": 0.0126,
+            "per_seed": {
+              "123": 0.7955,
+              "42": 0.8053,
+              "456": 0.7803
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.439,
+            "std": 0.0126,
+            "per_seed": {
+              "123": 0.4439,
+              "42": 0.4485,
+              "456": 0.4247
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.4009,
+            "std": 0.0126,
+            "per_seed": {
+              "123": 0.4032,
+              "42": 0.4122,
+              "456": 0.3873
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.8339,
+            "std": 0.028,
+            "per_seed": {
+              "123": 0.8414,
+              "42": 0.8029,
+              "456": 0.8573
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.8343,
+            "std": 0.0281,
+            "per_seed": {
+              "123": 0.8426,
+              "42": 0.8029,
+              "456": 0.8573
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.8643,
+            "std": 0.1217,
+            "per_seed": {
+              "123": 2.838,
+              "42": 2.997,
+              "456": 2.758
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 354.0,
+          "correct_answer_unverified_trajectory": 10.6667,
+          "tool_protocol_failure": 20.3333,
+          "no_final_answer": 128.6667,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 163.6667,
+          "correct_calculation_wrong_final_answer": 21.6667,
+          "incorrect_operands": 106.6667,
+          "incorrect_formula": 56.3333,
+          "incorrect_calculation": 21.0
+        },
+        "training_cost": {
+          "optimizer_steps_mean": 171.0,
+          "wall_seconds_mean": 2911.5,
+          "n_train_examples": 912,
+          "supervised_tokens": 108028,
+          "total_tokens": 826755
+        }
+      },
+      "L2": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.4266,
+            "std": 0.013,
+            "per_seed": {
+              "123": 0.4394,
+              "42": 0.4134,
+              "456": 0.427
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.4266,
+            "std": 0.013,
+            "per_seed": {
+              "123": 0.4394,
+              "42": 0.4134,
+              "456": 0.427
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.449,
+            "std": 0.0136,
+            "per_seed": {
+              "123": 0.463,
+              "42": 0.4358,
+              "456": 0.4481
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.449,
+            "std": 0.0136,
+            "per_seed": {
+              "123": 0.463,
+              "42": 0.4358,
+              "456": 0.4481
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.8618,
+            "std": 0.0289,
+            "per_seed": {
+              "123": 0.8301,
+              "42": 0.8867,
+              "456": 0.8686
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9756,
+            "std": 0.0083,
+            "per_seed": {
+              "123": 0.9848,
+              "42": 0.9685,
+              "456": 0.9736
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0015,
+            "std": 0.0017,
+            "per_seed": {
+              "123": 0.0011,
+              "42": 0.0034,
+              "456": 0.0
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.8017,
+            "std": 0.0129,
+            "per_seed": {
+              "123": 0.8139,
+              "42": 0.7882,
+              "456": 0.803
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.45,
+            "std": 0.0132,
+            "per_seed": {
+              "123": 0.4621,
+              "42": 0.436,
+              "456": 0.4519
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.4153,
+            "std": 0.0126,
+            "per_seed": {
+              "123": 0.427,
+              "42": 0.402,
+              "456": 0.4168
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.8422,
+            "std": 0.0238,
+            "per_seed": {
+              "123": 0.8154,
+              "42": 0.8607,
+              "456": 0.8505
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.8422,
+            "std": 0.0238,
+            "per_seed": {
+              "123": 0.8154,
+              "42": 0.8607,
+              "456": 0.8505
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.8823,
+            "std": 0.1514,
+            "per_seed": {
+              "123": 3.053,
+              "42": 2.764,
+              "456": 2.83
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 366.6667,
+          "correct_answer_unverified_trajectory": 10.0,
+          "tool_protocol_failure": 19.6667,
+          "no_final_answer": 124.0,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 146.0,
+          "correct_calculation_wrong_final_answer": 20.6667,
+          "incorrect_operands": 118.0,
+          "incorrect_formula": 57.3333,
+          "incorrect_calculation": 20.6667
+        },
+        "training_cost": {
+          "optimizer_steps_mean": 312.0,
+          "wall_seconds_mean": 4145.9,
+          "n_train_examples": 1662,
+          "supervised_tokens": 239211,
+          "total_tokens": 1066024
+        }
+      },
+      "A1": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.4209,
+            "std": 0.0078,
+            "per_seed": {
+              "123": 0.427,
+              "42": 0.4236,
+              "456": 0.4122
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.4209,
+            "std": 0.0078,
+            "per_seed": {
+              "123": 0.427,
+              "42": 0.4236,
+              "456": 0.4122
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.4428,
+            "std": 0.0084,
+            "per_seed": {
+              "123": 0.4494,
+              "42": 0.4457,
+              "456": 0.4333
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.4428,
+            "std": 0.0084,
+            "per_seed": {
+              "123": 0.4494,
+              "42": 0.4457,
+              "456": 0.4333
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.855,
+            "std": 0.0394,
+            "per_seed": {
+              "123": 0.8097,
+              "42": 0.8811,
+              "456": 0.8743
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9796,
+            "std": 0.0068,
+            "per_seed": {
+              "123": 0.986,
+              "42": 0.9803,
+              "456": 0.9724
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0015,
+            "std": 0.0007,
+            "per_seed": {
+              "123": 0.0011,
+              "42": 0.0011,
+              "456": 0.0023
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.8048,
+            "std": 0.0126,
+            "per_seed": {
+              "123": 0.8193,
+              "42": 0.7987,
+              "456": 0.7963
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.4492,
+            "std": 0.0091,
+            "per_seed": {
+              "123": 0.4575,
+              "42": 0.4507,
+              "456": 0.4394
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.4085,
+            "std": 0.008,
+            "per_seed": {
+              "123": 0.4168,
+              "42": 0.4077,
+              "456": 0.4009
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.8331,
+            "std": 0.0422,
+            "per_seed": {
+              "123": 0.7848,
+              "42": 0.863,
+              "456": 0.8516
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.8331,
+            "std": 0.0422,
+            "per_seed": {
+              "123": 0.7848,
+              "42": 0.863,
+              "456": 0.8516
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.937,
+            "std": 0.1943,
+            "per_seed": {
+              "123": 3.161,
+              "42": 2.814,
+              "456": 2.836
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 360.6667,
+          "correct_answer_unverified_trajectory": 11.0,
+          "tool_protocol_failure": 17.0,
+          "no_final_answer": 134.6667,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.0,
+          "retrieval_failure": 143.3333,
+          "correct_calculation_wrong_final_answer": 25.0,
+          "incorrect_operands": 109.6667,
+          "incorrect_formula": 60.0,
+          "incorrect_calculation": 21.6667
+        },
+        "training_cost": {
+          "optimizer_steps_mean": 338.0,
+          "wall_seconds_mean": 4639.2667,
+          "n_train_examples": 1798,
+          "supervised_tokens": 263933,
+          "total_tokens": 1111975
+        }
+      },
+      "B2": {
+        "seeds": [
+          "123",
+          "42",
+          "456"
+        ],
+        "n_questions": [
+          883
+        ],
+        "metrics": {
+          "accuracy.all_dev_strict": {
+            "mean": 0.4292,
+            "std": 0.0127,
+            "per_seed": {
+              "123": 0.4371,
+              "42": 0.4145,
+              "456": 0.436
+            }
+          },
+          "accuracy.all_dev_lenient": {
+            "mean": 0.4292,
+            "std": 0.0127,
+            "per_seed": {
+              "123": 0.4371,
+              "42": 0.4145,
+              "456": 0.436
+            }
+          },
+          "accuracy.label_clean_strict": {
+            "mean": 0.4502,
+            "std": 0.0135,
+            "per_seed": {
+              "123": 0.458,
+              "42": 0.4346,
+              "456": 0.458
+            }
+          },
+          "accuracy.label_clean_lenient": {
+            "mean": 0.4502,
+            "std": 0.0135,
+            "per_seed": {
+              "123": 0.458,
+              "42": 0.4346,
+              "456": 0.458
+            }
+          },
+          "tool_use.any_tool_call_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.tool_selection_ok_rate": {
+            "mean": 0.8743,
+            "std": 0.0256,
+            "per_seed": {
+              "123": 0.9026,
+              "42": 0.8675,
+              "456": 0.8528
+            }
+          },
+          "tool_use.search_first_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "per_seed": {
+              "123": 1.0,
+              "42": 1.0,
+              "456": 1.0
+            }
+          },
+          "tool_use.call_execution_success_rate": {
+            "mean": 0.9799,
+            "std": 0.0065,
+            "per_seed": {
+              "123": 0.9725,
+              "42": 0.9823,
+              "456": 0.9848
+            }
+          },
+          "tool_use.malformed_episode_rate": {
+            "mean": 0.0007,
+            "std": 0.0006,
+            "per_seed": {
+              "123": 0.0011,
+              "42": 0.0011,
+              "456": 0.0
+            }
+          },
+          "tool_use.mean_retrieval_operand_coverage": {
+            "mean": 0.8049,
+            "std": 0.0065,
+            "per_seed": {
+              "123": 0.7974,
+              "42": 0.8093,
+              "456": 0.8079
+            }
+          },
+          "tool_use.calc_result_matches_gold_rate": {
+            "mean": 0.4553,
+            "std": 0.0112,
+            "per_seed": {
+              "123": 0.4643,
+              "42": 0.4428,
+              "456": 0.4587
+            }
+          },
+          "tool_use.fully_verified_trajectory_rate": {
+            "mean": 0.4126,
+            "std": 0.0082,
+            "per_seed": {
+              "123": 0.4168,
+              "42": 0.4032,
+              "456": 0.4179
+            }
+          },
+          "tool_use.strict_format_marker_rate": {
+            "mean": 0.8554,
+            "std": 0.0246,
+            "per_seed": {
+              "123": 0.8834,
+              "42": 0.846,
+              "456": 0.8369
+            }
+          },
+          "tool_use.answered_rate": {
+            "mean": 0.8562,
+            "std": 0.024,
+            "per_seed": {
+              "123": 0.8834,
+              "42": 0.8471,
+              "456": 0.8381
+            }
+          },
+          "tool_use.mean_calls_per_question": {
+            "mean": 2.823,
+            "std": 0.1269,
+            "per_seed": {
+              "123": 2.678,
+              "42": 2.877,
+              "456": 2.914
+            }
+          }
+        },
+        "failure_taxonomy_mean": {
+          "verified_correct": 364.3333,
+          "correct_answer_unverified_trajectory": 14.6667,
+          "tool_protocol_failure": 13.6667,
+          "no_final_answer": 117.3333,
+          "formatting_failure": 0.0,
+          "never_called_calculate": 0.3333,
+          "retrieval_failure": 151.0,
+          "correct_calculation_wrong_final_answer": 24.3333,
+          "incorrect_operands": 118.3333,
+          "incorrect_formula": 59.3333,
+          "incorrect_calculation": 19.6667
+        },
+        "training_cost": {
+          "optimizer_steps_mean": 338.0,
+          "wall_seconds_mean": 5007.8333,
+          "n_train_examples": 1799,
+          "supervised_tokens": 265271,
+          "total_tokens": 1120961
+        }
+      }
+    }
+  },
+  "families": {
+    "gate_1.5b": {
+      "title": "Does distillation beat human supervision? (all 883 questions)",
+      "student": "1.5b",
+      "comparisons": [
+        {
+          "metric": "correct_strict",
+          "arm_a": "B1_size_matched",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3262,
+            0.0041
+          ],
+          "accuracy_b_mean_std": [
+            0.4209,
+            0.0077
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0948,
+            "ci_low": 0.0676,
+            "ci_high": 0.1219
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 228,
+              "only_a": 63,
+              "only_b": 149,
+              "neither": 443,
+              "p_sign": 0.0,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 226,
+              "only_a": 58,
+              "only_b": 148,
+              "neither": 451,
+              "p_sign": 0.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 226,
+              "only_a": 63,
+              "only_b": 138,
+              "neither": 456,
+              "p_sign": 0.0,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "supported (second arm better)",
+            "reasons": [
+              "all conservative criteria met (>=100 questions, >=3 seeds, all per-seed Holm p<0.05, bootstrap CI excludes 0)"
+            ]
+          }
+        },
+        {
+          "metric": "correct_strict",
+          "arm_a": "B1_full",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3945,
+            0.0058
+          ],
+          "accuracy_b_mean_std": [
+            0.4209,
+            0.0077
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0264,
+            "ci_low": -0.0034,
+            "ci_high": 0.0559
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 247,
+              "only_a": 97,
+              "only_b": 130,
+              "neither": 409,
+              "p_sign": 0.033448,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.100344,
+              "p_holm_family": 0.367928
+            },
+            {
+              "n": 883,
+              "both": 243,
+              "only_a": 104,
+              "only_b": 131,
+              "neither": 405,
+              "p_sign": 0.089662,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.179324,
+              "p_holm_family": 0.806958
+            },
+            {
+              "n": 883,
+              "both": 245,
+              "only_a": 109,
+              "only_b": 119,
+              "neither": 410,
+              "p_sign": 0.551244,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.551244,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "correct_strict",
+          "arm_a": "B1_size_matched",
+          "arm_b": "B2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3262,
+            0.0041
+          ],
+          "accuracy_b_mean_std": [
+            0.4292,
+            0.0128
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.1031,
+            "ci_low": 0.0751,
+            "ci_high": 0.131
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 234,
+              "only_a": 57,
+              "only_b": 152,
+              "neither": 440,
+              "p_sign": 0.0,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 220,
+              "only_a": 64,
+              "only_b": 146,
+              "neither": 453,
+              "p_sign": 0.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 228,
+              "only_a": 61,
+              "only_b": 157,
+              "neither": 437,
+              "p_sign": 0.0,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "supported (second arm better)",
+            "reasons": [
+              "all conservative criteria met (>=100 questions, >=3 seeds, all per-seed Holm p<0.05, bootstrap CI excludes 0)"
+            ]
+          }
+        },
+        {
+          "metric": "correct_strict",
+          "arm_a": "B1_full",
+          "arm_b": "B2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3945,
+            0.0058
+          ],
+          "accuracy_b_mean_std": [
+            0.4292,
+            0.0128
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0347,
+            "ci_low": 0.0042,
+            "ci_high": 0.0649
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 247,
+              "only_a": 97,
+              "only_b": 139,
+              "neither": 400,
+              "p_sign": 0.00748,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.02244,
+              "p_holm_family": 0.08976
+            },
+            {
+              "n": 883,
+              "both": 236,
+              "only_a": 111,
+              "only_b": 130,
+              "neither": 406,
+              "p_sign": 0.246204,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.246204,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 246,
+              "only_a": 108,
+              "only_b": 139,
+              "neither": 390,
+              "p_sign": 0.056061,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.112122,
+              "p_holm_family": 0.56061
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "B1_size_matched",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.319,
+            0.0036
+          ],
+          "accuracy_b_mean_std": [
+            0.4085,
+            0.008
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0895,
+            "ci_low": 0.0623,
+            "ci_high": 0.1163
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 224,
+              "only_a": 60,
+              "only_b": 144,
+              "neither": 455,
+              "p_sign": 0.0,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 223,
+              "only_a": 55,
+              "only_b": 137,
+              "neither": 468,
+              "p_sign": 0.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 221,
+              "only_a": 62,
+              "only_b": 133,
+              "neither": 467,
+              "p_sign": 0.0,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "supported (second arm better)",
+            "reasons": [
+              "all conservative criteria met (>=100 questions, >=3 seeds, all per-seed Holm p<0.05, bootstrap CI excludes 0)"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "B1_full",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3892,
+            0.0054
+          ],
+          "accuracy_b_mean_std": [
+            0.4085,
+            0.008
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0193,
+            "ci_low": -0.0106,
+            "ci_high": 0.0483
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 244,
+              "only_a": 98,
+              "only_b": 124,
+              "neither": 417,
+              "p_sign": 0.093145,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.279435,
+              "p_holm_family": 0.806958
+            },
+            {
+              "n": 883,
+              "both": 238,
+              "only_a": 102,
+              "only_b": 122,
+              "neither": 421,
+              "p_sign": 0.204164,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.408328,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 240,
+              "only_a": 109,
+              "only_b": 114,
+              "neither": 420,
+              "p_sign": 0.788879,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.788879,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "B1_size_matched",
+          "arm_b": "B2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.319,
+            0.0036
+          ],
+          "accuracy_b_mean_std": [
+            0.4126,
+            0.0082
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0936,
+            "ci_low": 0.0661,
+            "ci_high": 0.1208
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 227,
+              "only_a": 57,
+              "only_b": 141,
+              "neither": 458,
+              "p_sign": 0.0,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 218,
+              "only_a": 60,
+              "only_b": 138,
+              "neither": 467,
+              "p_sign": 0.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            },
+            {
+              "n": 883,
+              "both": 222,
+              "only_a": 61,
+              "only_b": 147,
+              "neither": 453,
+              "p_sign": 0.0,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.0,
+              "p_holm_family": 0.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "supported (second arm better)",
+            "reasons": [
+              "all conservative criteria met (>=100 questions, >=3 seeds, all per-seed Holm p<0.05, bootstrap CI excludes 0)"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "B1_full",
+          "arm_b": "B2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.3892,
+            0.0054
+          ],
+          "accuracy_b_mean_std": [
+            0.4126,
+            0.0082
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0234,
+            "ci_low": -0.0072,
+            "ci_high": 0.0532
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 240,
+              "only_a": 102,
+              "only_b": 128,
+              "neither": 413,
+              "p_sign": 0.09905,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.29715,
+              "p_holm_family": 0.806958
+            },
+            {
+              "n": 883,
+              "both": 233,
+              "only_a": 107,
+              "only_b": 123,
+              "neither": 420,
+              "p_sign": 0.322633,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.436042,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 240,
+              "only_a": 109,
+              "only_b": 129,
+              "neither": 405,
+              "p_sign": 0.218021,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.436042,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        }
+      ],
+      "not_run": []
+    },
+    "gate_3b": {
+      "title": "The same gate (M9) with the planned 3B student",
+      "student": "3b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "B1_size_matched",
+          "A1"
+        ],
+        [
+          "B1_full",
+          "A1"
+        ],
+        [
+          "A0_fewshot",
+          "A1"
+        ]
+      ]
+    },
+    "x3_factorial": {
+      "title": "X3: what selection and weighting do separately",
+      "student": "1.5b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "A1",
+          "X3_selection_only"
+        ],
+        [
+          "A1",
+          "X3_weighting_only"
+        ],
+        [
+          "X3_weighting_only",
+          "B2"
+        ],
+        [
+          "X3_selection_only",
+          "B2"
+        ]
+      ]
+    },
+    "ablations": {
+      "title": "X1, X2, X4, X5: one change to A1 each",
+      "student": "1.5b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "A1",
+          "X1_no_domain"
+        ],
+        [
+          "A1",
+          "X2_no_tools"
+        ],
+        [
+          "A1",
+          "X4_unverified"
+        ],
+        [
+          "A1",
+          "X5_staged"
+        ]
+      ]
+    },
+    "language_sweep": {
+      "title": "RQ3: amount of language core, compared with none",
+      "student": "1.5b",
+      "comparisons": [
+        {
+          "metric": "correct_strict",
+          "arm_a": "L0",
+          "arm_b": "L1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4209,
+            0.0036
+          ],
+          "accuracy_b_mean_std": [
+            0.413,
+            0.0121
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": -0.0079,
+            "ci_low": -0.0223,
+            "ci_high": 0.006
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 311,
+              "only_a": 57,
+              "only_b": 56,
+              "neither": 459,
+              "p_sign": 1.0,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 326,
+              "only_a": 47,
+              "only_b": 48,
+              "neither": 462,
+              "p_sign": 1.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 308,
+              "only_a": 66,
+              "only_b": 45,
+              "neither": 464,
+              "p_sign": 0.057164,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.171492,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "correct_strict",
+          "arm_a": "L0",
+          "arm_b": "L2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4209,
+            0.0036
+          ],
+          "accuracy_b_mean_std": [
+            0.4266,
+            0.013
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0057,
+            "ci_low": -0.0083,
+            "ci_high": 0.0193
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 326,
+              "only_a": 42,
+              "only_b": 62,
+              "neither": 453,
+              "p_sign": 0.061926,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.185778,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 319,
+              "only_a": 54,
+              "only_b": 46,
+              "neither": 464,
+              "p_sign": 0.484118,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.968236,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 331,
+              "only_a": 43,
+              "only_b": 46,
+              "neither": 463,
+              "p_sign": 0.832258,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.968236,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "correct_strict",
+          "arm_a": "L0",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4209,
+            0.0036
+          ],
+          "accuracy_b_mean_std": [
+            0.4209,
+            0.0077
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": -0.0,
+            "ci_low": -0.014,
+            "ci_high": 0.0143
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 319,
+              "only_a": 49,
+              "only_b": 58,
+              "neither": 457,
+              "p_sign": 0.43944,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 322,
+              "only_a": 51,
+              "only_b": 52,
+              "neither": 458,
+              "p_sign": 1.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 317,
+              "only_a": 57,
+              "only_b": 47,
+              "neither": 462,
+              "p_sign": 0.377584,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "L0",
+          "arm_b": "L1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4111,
+            0.002
+          ],
+          "accuracy_b_mean_std": [
+            0.4009,
+            0.0126
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": -0.0102,
+            "ci_low": -0.0242,
+            "ci_high": 0.0034
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 307,
+              "only_a": 55,
+              "only_b": 49,
+              "neither": 472,
+              "p_sign": 0.624144,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 320,
+              "only_a": 45,
+              "only_b": 44,
+              "neither": 474,
+              "p_sign": 1.0,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 300,
+              "only_a": 62,
+              "only_b": 42,
+              "neither": 479,
+              "p_sign": 0.061926,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.185778,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "L0",
+          "arm_b": "L2",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4111,
+            0.002
+          ],
+          "accuracy_b_mean_std": [
+            0.4153,
+            0.0125
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": 0.0042,
+            "ci_low": -0.0094,
+            "ci_high": 0.0174
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 319,
+              "only_a": 43,
+              "only_b": 58,
+              "neither": 463,
+              "p_sign": 0.163279,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 0.489837,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 314,
+              "only_a": 51,
+              "only_b": 41,
+              "neither": 477,
+              "p_sign": 0.348141,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 0.696282,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 322,
+              "only_a": 40,
+              "only_b": 46,
+              "neither": 475,
+              "p_sign": 0.590036,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 0.696282,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        },
+        {
+          "metric": "trajectory_verified",
+          "arm_a": "L0",
+          "arm_b": "A1",
+          "n_questions": 883,
+          "accuracy_a_mean_std": [
+            0.4111,
+            0.002
+          ],
+          "accuracy_b_mean_std": [
+            0.4085,
+            0.008
+          ],
+          "seed_averaged_difference_b_minus_a": {
+            "n": 883,
+            "mean_diff": -0.0026,
+            "ci_low": -0.0162,
+            "ci_high": 0.0109
+          },
+          "per_seed": [
+            {
+              "n": 883,
+              "both": 315,
+              "only_a": 47,
+              "only_b": 53,
+              "neither": 468,
+              "p_sign": 0.617299,
+              "seed_a": "123",
+              "seed_b": "123",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 318,
+              "only_a": 47,
+              "only_b": 42,
+              "neither": 476,
+              "p_sign": 0.671809,
+              "seed_a": "42",
+              "seed_b": "42",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            },
+            {
+              "n": 883,
+              "both": 310,
+              "only_a": 52,
+              "only_b": 44,
+              "neither": 477,
+              "p_sign": 0.475152,
+              "seed_a": "456",
+              "seed_b": "456",
+              "p_holm_within_comparison": 1.0,
+              "p_holm_family": 1.0
+            }
+          ],
+          "n_seeds": {
+            "a": 3,
+            "b": 3
+          },
+          "trained": {
+            "a": true,
+            "b": true
+          },
+          "evidence": {
+            "label": "not supported",
+            "reasons": [
+              "not every seed's Holm-adjusted sign test is significant at 0.05",
+              "bootstrap CI of the seed-averaged difference includes 0"
+            ]
+          }
+        }
+      ],
+      "not_run": [
+        [
+          "L0",
+          "L3"
+        ],
+        [
+          "L0",
+          "L4"
+        ]
+      ]
+    },
+    "composition": {
+      "title": "C1-C3: one language subset against the same number of mixed examples",
+      "student": "1.5b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "L2",
+          "C1"
+        ],
+        [
+          "L2",
+          "C2"
+        ],
+        [
+          "L2",
+          "C3"
+        ]
+      ]
+    },
+    "double_steps": {
+      "title": "A6: A1 with twice the steps",
+      "student": "1.5b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "A1",
+          "A6_double_steps"
+        ]
+      ]
+    },
+    "quantization": {
+      "title": "Q1, Q2: quantized A1 against A1",
+      "student": "1.5b",
+      "comparisons": [],
+      "not_run": [
+        [
+          "A1",
+          "A1_Q8_0"
+        ],
+        [
+          "A1",
+          "A1_Q4_K_M"
+        ]
+      ]
+    }
+  },
+  "robustness": {},
+  "probes": {
+    "A0_zeroshot": {
+      "baseline": {
+        "ifeval_prompt_strict": 0.3993,
+        "ifeval_instruction_strict": 0.5048,
+        "n_ifeval": 541,
+        "squad_em": 0.69,
+        "squad_f1": 0.8022,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    },
+    "A1": {
+      "123": {
+        "ifeval_prompt_strict": 0.4621,
+        "ifeval_instruction_strict": 0.5528,
+        "n_ifeval": 541,
+        "squad_em": 0.404,
+        "squad_f1": 0.6266,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "42": {
+        "ifeval_prompt_strict": 0.4529,
+        "ifeval_instruction_strict": 0.5635,
+        "n_ifeval": 541,
+        "squad_em": 0.478,
+        "squad_f1": 0.6872,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "456": {
+        "ifeval_prompt_strict": 0.451,
+        "ifeval_instruction_strict": 0.5456,
+        "n_ifeval": 541,
+        "squad_em": 0.51,
+        "squad_f1": 0.6939,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    },
+    "B1_full": {
+      "123": {
+        "ifeval_prompt_strict": 0.3826,
+        "ifeval_instruction_strict": 0.476,
+        "n_ifeval": 541,
+        "squad_em": 0.61,
+        "squad_f1": 0.749,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "42": {
+        "ifeval_prompt_strict": 0.3734,
+        "ifeval_instruction_strict": 0.482,
+        "n_ifeval": 541,
+        "squad_em": 0.634,
+        "squad_f1": 0.7674,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "456": {
+        "ifeval_prompt_strict": 0.3956,
+        "ifeval_instruction_strict": 0.4916,
+        "n_ifeval": 541,
+        "squad_em": 0.628,
+        "squad_f1": 0.756,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    },
+    "L0": {
+      "123": {
+        "ifeval_prompt_strict": 0.3253,
+        "ifeval_instruction_strict": 0.4353,
+        "n_ifeval": 541,
+        "squad_em": 0.32,
+        "squad_f1": 0.5786,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "42": {
+        "ifeval_prompt_strict": 0.3438,
+        "ifeval_instruction_strict": 0.4568,
+        "n_ifeval": 541,
+        "squad_em": 0.48,
+        "squad_f1": 0.6899,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "456": {
+        "ifeval_prompt_strict": 0.342,
+        "ifeval_instruction_strict": 0.446,
+        "n_ifeval": 541,
+        "squad_em": 0.468,
+        "squad_f1": 0.6763,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    },
+    "L1": {
+      "123": {
+        "ifeval_prompt_strict": 0.4362,
+        "ifeval_instruction_strict": 0.5372,
+        "n_ifeval": 541,
+        "squad_em": 0.568,
+        "squad_f1": 0.7438,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "42": {
+        "ifeval_prompt_strict": 0.4399,
+        "ifeval_instruction_strict": 0.548,
+        "n_ifeval": 541,
+        "squad_em": 0.576,
+        "squad_f1": 0.7485,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "456": {
+        "ifeval_prompt_strict": 0.4658,
+        "ifeval_instruction_strict": 0.5719,
+        "n_ifeval": 541,
+        "squad_em": 0.598,
+        "squad_f1": 0.7642,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    },
+    "L2": {
+      "123": {
+        "ifeval_prompt_strict": 0.4436,
+        "ifeval_instruction_strict": 0.5444,
+        "n_ifeval": 541,
+        "squad_em": 0.48,
+        "squad_f1": 0.678,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "42": {
+        "ifeval_prompt_strict": 0.4621,
+        "ifeval_instruction_strict": 0.5576,
+        "n_ifeval": 541,
+        "squad_em": 0.442,
+        "squad_f1": 0.6561,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      },
+      "456": {
+        "ifeval_prompt_strict": 0.4436,
+        "ifeval_instruction_strict": 0.5408,
+        "n_ifeval": 541,
+        "squad_em": 0.488,
+        "squad_f1": 0.6881,
+        "n_squad": 500,
+        "max_new_tokens": 512
+      }
+    }
+  },
+  "calibration": {},
+  "quantization": {},
+  "diagnosis": {
+    "A1": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 121,
+          "patterns": {
+            "repeats the same call": 94,
+            "returns to an earlier call": 15,
+            "searches only": 7,
+            "keeps calculating": 4,
+            "malformed tool call": 1
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4236,
+          "accuracy_if_those_were_answered": 0.4247,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "ADI/2011/page_50.pdf-2",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2009/page_46.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-4",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "C/2008/page_211.pdf-3",
+            "C/2010/page_223.pdf-3",
+            "CAT/2017/page_85.pdf-3",
+            "CB/2010/page_200.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DISH/2013/page_138.pdf-1",
+            "DRE/2009/page_72.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETFC/2013/page_26.pdf-1",
+            "ETR/2002/page_86.pdf-2",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2011/page_376.pdf-3",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GS/2014/page_136.pdf-1",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HOLX/2008/page_84.pdf-1",
+            "HOLX/2008/page_84.pdf-2",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-1",
+            "IPG/2008/page_93.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2013/page_209.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-5",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MAS/2018/page_60.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MRO/2006/page_33.pdf-1",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2017/page_111.pdf-2",
+            "MS/2014/page_267.pdf-1",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2017/page_38.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-3",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-1",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 190,
+          "patterns": {
+            "repeats the same call": 110,
+            "returns to an earlier call": 53,
+            "searches only": 20,
+            "keeps calculating": 6,
+            "malformed tool call": 1
+          },
+          "had_correct_result": 3,
+          "accuracy": 0.427,
+          "accuracy_if_those_were_answered": 0.4304,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2007/page_52.pdf-4",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-1",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "ADI/2011/page_50.pdf-3",
+            "AES/2001/page_44.pdf-4",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-2",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_35.pdf-1",
+            "AMT/2005/page_85.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2009/page_48.pdf-2",
+            "AON/2009/page_48.pdf-3",
+            "AON/2010/page_28.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APD/2018/page_59.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-1",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-2",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "C/2008/page_211.pdf-3",
+            "C/2010/page_223.pdf-3",
+            "CAT/2017/page_85.pdf-3",
+            "CDNS/2006/page_30.pdf-1",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CME/2017/page_97.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DISH/2013/page_138.pdf-1",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2002/page_24.pdf-1",
+            "ETR/2002/page_86.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_249.pdf-1",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2008/page_377.pdf-4",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2011/page_341.pdf-2",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "ETR/2016/page_418.pdf-3",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HIG/2008/page_318.pdf-1",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HII/2017/page_124.pdf-4",
+            "HII/2017/page_47.pdf-1",
+            "HOLX/2007/page_129.pdf-1",
+            "HOLX/2008/page_84.pdf-1",
+            "HOLX/2008/page_84.pdf-2",
+            "HUM/2017/page_133.pdf-4",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2016/page_40.pdf-2",
+            "HWM/2017/page_41.pdf-2",
+            "INTC/2013/page_29.pdf-2",
+            "IP/2005/page_35.pdf-2",
+            "IP/2005/page_35.pdf-3",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2007/page_75.pdf-1",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2008/page_85.pdf-4",
+            "JPM/2014/page_65.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2010/page_84.pdf-3",
+            "LKQ/2010/page_84.pdf-4",
+            "LMT/2005/page_40.pdf-3",
+            "LMT/2005/page_40.pdf-4",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MAS/2018/page_60.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2014/page_58.pdf-1",
+            "MRO/2015/page_18.pdf-4",
+            "MRO/2017/page_111.pdf-2",
+            "MRO/2017/page_111.pdf-3",
+            "MS/2014/page_267.pdf-1",
+            "MSI/2009/page_65.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "OKE/2012/page_52.pdf-1",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-3",
+            "PNC/2011/page_87.pdf-4",
+            "PNC/2013/page_207.pdf-1",
+            "PNC/2013/page_207.pdf-2",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "SNPS/2006/page_69.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "STZ/2006/page_68.pdf-4",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "VLO/2018/page_25.pdf-3",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3",
+            "ZBH/2017/page_53.pdf-1"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 131,
+          "patterns": {
+            "repeats the same call": 92,
+            "returns to an earlier call": 23,
+            "searches only": 10,
+            "keeps calculating": 4,
+            "malformed tool call": 2
+          },
+          "had_correct_result": 2,
+          "accuracy": 0.4122,
+          "accuracy_if_those_were_answered": 0.4145,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_35.pdf-1",
+            "AMT/2012/page_125.pdf-1",
+            "AON/2009/page_46.pdf-2",
+            "AON/2009/page_48.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "AON/2014/page_47.pdf-1",
+            "APD/2014/page_39.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APD/2016/page_39.pdf-2",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-1",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-1",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "CAT/2017/page_85.pdf-2",
+            "CAT/2017/page_85.pdf-3",
+            "CDNS/2018/page_31.pdf-4",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2002/page_86.pdf-2",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HOLX/2007/page_129.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-1",
+            "IP/2007/page_75.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2008/page_85.pdf-4",
+            "JPM/2008/page_85.pdf-5",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2010/page_84.pdf-3",
+            "LMT/2006/page_90.pdf-1",
+            "MAS/2012/page_70.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MRO/2006/page_33.pdf-1",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "PKG/2009/page_65.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PNC/2011/page_87.pdf-3",
+            "PNC/2013/page_207.pdf-1",
+            "RE/2015/page_33.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2007/page_65.pdf-1",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2013/page_54.pdf-1",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 77
+    },
+    "B2": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 135,
+          "patterns": {
+            "repeats the same call": 60,
+            "searches only": 44,
+            "returns to an earlier call": 24,
+            "keeps calculating": 6,
+            "malformed tool call": 1
+          },
+          "had_correct_result": 2,
+          "accuracy": 0.4145,
+          "accuracy_if_those_were_answered": 0.4168,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-1",
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2001/page_44.pdf-4",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2017/page_175.pdf-1",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMAT/2014/page_35.pdf-1",
+            "AMT/2005/page_85.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AON/2009/page_48.pdf-3",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-2",
+            "BLL/2007/page_47.pdf-2",
+            "CAT/2017/page_85.pdf-3",
+            "CDNS/2006/page_30.pdf-1",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CNP/2010/page_31.pdf-2",
+            "DISH/2013/page_138.pdf-2",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETFC/2013/page_26.pdf-1",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2004/page_213.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2019/page_37.pdf-2",
+            "GPN/2009/page_70.pdf-3",
+            "GPN/2009/page_70.pdf-4",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2017/page_106.pdf-2",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HII/2017/page_124.pdf-4",
+            "HOLX/2008/page_84.pdf-1",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "IP/2005/page_35.pdf-1",
+            "IP/2005/page_35.pdf-2",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_31.pdf-2",
+            "IP/2007/page_75.pdf-3",
+            "IP/2009/page_37.pdf-1",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2009/page_85.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_147.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2008/page_85.pdf-4",
+            "JPM/2014/page_65.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2016/page_26.pdf-3",
+            "LMT/2005/page_40.pdf-3",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-3",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MS/2014/page_267.pdf-1",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2017/page_38.pdf-2",
+            "PM/2017/page_38.pdf-3",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "RCL/2014/page_17.pdf-1",
+            "RE/2017/page_159.pdf-1",
+            "RSG/2009/page_100.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "STZ/2006/page_68.pdf-4",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "V/2008/page_17.pdf-2",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 103,
+          "patterns": {
+            "repeats the same call": 58,
+            "searches only": 27,
+            "returns to an earlier call": 15,
+            "keeps calculating": 2,
+            "malformed tool call": 1
+          },
+          "had_correct_result": 2,
+          "accuracy": 0.4371,
+          "accuracy_if_those_were_answered": 0.4394,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2007/page_52.pdf-4",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_35.pdf-1",
+            "AMT/2012/page_125.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-1",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "CAG/2008/page_75.pdf-2",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HII/2017/page_124.pdf-4",
+            "HOLX/2008/page_84.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-2",
+            "IP/2007/page_31.pdf-2",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_93.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MO/2012/page_44.pdf-3",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MS/2014/page_267.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "OKE/2012/page_52.pdf-1",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 143,
+          "patterns": {
+            "repeats the same call": 80,
+            "searches only": 36,
+            "returns to an earlier call": 23,
+            "keeps calculating": 4
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.436,
+          "accuracy_if_those_were_answered": 0.4371,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-1",
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2004/page_26.pdf-4",
+            "ABMD/2006/page_75.pdf-3",
+            "ABMD/2006/page_75.pdf-4",
+            "ABMD/2009/page_56.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-2",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AON/2014/page_47.pdf-1",
+            "APD/2013/page_36.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2016/page_119.pdf-2",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "C/2008/page_211.pdf-2",
+            "C/2008/page_211.pdf-3",
+            "C/2010/page_223.pdf-3",
+            "CAT/2017/page_85.pdf-2",
+            "CAT/2017/page_85.pdf-3",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CNP/2010/page_31.pdf-2",
+            "DRE/2007/page_59.pdf-1",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2002/page_86.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HIG/2008/page_318.pdf-1",
+            "HIG/2011/page_188.pdf-2",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HII/2017/page_124.pdf-4",
+            "HII/2017/page_47.pdf-1",
+            "HOLX/2008/page_84.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_31.pdf-2",
+            "IP/2007/page_75.pdf-1",
+            "IP/2007/page_75.pdf-3",
+            "IP/2009/page_37.pdf-1",
+            "IPG/2008/page_93.pdf-1",
+            "JPM/2005/page_37.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2009/page_133.pdf-1",
+            "JPM/2013/page_209.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "K/2013/page_62.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2016/page_26.pdf-3",
+            "LMT/2013/page_74.pdf-2",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MRO/2006/page_33.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "MRO/2017/page_111.pdf-2",
+            "MS/2014/page_267.pdf-1",
+            "MSI/2009/page_65.pdf-1",
+            "PM/2014/page_67.pdf-1",
+            "PM/2015/page_85.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2013/page_207.pdf-1",
+            "RCL/2014/page_17.pdf-1",
+            "RCL/2014/page_17.pdf-2",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_44.pdf-2",
+            "UNP/2013/page_44.pdf-3",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 70
+    },
+    "B1_full": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 1,
+          "patterns": {
+            "malformed tool call": 1
+          },
+          "had_correct_result": 0,
+          "accuracy": 0.393,
+          "accuracy_if_those_were_answered": 0.393,
+          "unanswered_ids": [
+            "PM/2018/page_24.pdf-2"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 0,
+          "patterns": {},
+          "had_correct_result": 0,
+          "accuracy": 0.3896,
+          "accuracy_if_those_were_answered": 0.3896,
+          "unanswered_ids": []
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 0,
+          "patterns": {},
+          "had_correct_result": 0,
+          "accuracy": 0.4009,
+          "accuracy_if_those_were_answered": 0.4009,
+          "unanswered_ids": []
+        }
+      },
+      "unanswered_in_every_seed": 0
+    },
+    "B1_size_matched": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 4,
+          "patterns": {
+            "malformed tool call": 4
+          },
+          "had_correct_result": 0,
+          "accuracy": 0.3216,
+          "accuracy_if_those_were_answered": 0.3216,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "CDNS/2006/page_30.pdf-2",
+            "IP/2007/page_75.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 3,
+          "patterns": {
+            "malformed tool call": 3
+          },
+          "had_correct_result": 0,
+          "accuracy": 0.3296,
+          "accuracy_if_those_were_answered": 0.3296,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "CDNS/2006/page_30.pdf-2",
+            "IP/2007/page_75.pdf-3"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 9,
+          "patterns": {
+            "repeats the same call": 6,
+            "malformed tool call": 3
+          },
+          "had_correct_result": 0,
+          "accuracy": 0.3273,
+          "accuracy_if_those_were_answered": 0.3273,
+          "unanswered_ids": [
+            "GS/2014/page_136.pdf-2",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2007/page_75.pdf-2",
+            "IPG/2008/page_62.pdf-3",
+            "JPM/2014/page_65.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "VTR/2007/page_47.pdf-1"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 0
+    },
+    "L0": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 140,
+          "patterns": {
+            "repeats the same call": 78,
+            "returns to an earlier call": 36,
+            "searches only": 21,
+            "keeps calculating": 5
+          },
+          "had_correct_result": 3,
+          "accuracy": 0.4224,
+          "accuracy_if_those_were_answered": 0.4258,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_88.pdf-1",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "AES/2002/page_46.pdf-1",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2016/page_39.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2017/page_122.pdf-1",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "CDNS/2018/page_31.pdf-1",
+            "CDNS/2018/page_31.pdf-4",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CME/2017/page_97.pdf-4",
+            "DISCA/2012/page_39.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DRE/2009/page_72.pdf-1",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GPN/2009/page_70.pdf-1",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-4",
+            "HOLX/2008/page_84.pdf-1",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-1",
+            "IP/2007/page_75.pdf-3",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "K/2013/page_62.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2010/page_84.pdf-3",
+            "LKQ/2016/page_26.pdf-3",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-3",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-3",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2015/page_85.pdf-3",
+            "PM/2017/page_38.pdf-3",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-3",
+            "PNC/2013/page_207.pdf-2",
+            "RE/2015/page_33.pdf-3",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UA/2015/page_71.pdf-1",
+            "UNP/2007/page_65.pdf-1",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 196,
+          "patterns": {
+            "repeats the same call": 116,
+            "returns to an earlier call": 41,
+            "searches only": 35,
+            "malformed tool call": 3,
+            "keeps calculating": 1
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4168,
+          "accuracy_if_those_were_answered": 0.4179,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2006/page_75.pdf-2",
+            "ABMD/2006/page_75.pdf-3",
+            "ABMD/2007/page_52.pdf-1",
+            "ABMD/2007/page_52.pdf-4",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-1",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2003/page_52.pdf-1",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2005/page_105.pdf-2",
+            "AMT/2005/page_85.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "ANSS/2013/page_55.pdf-2",
+            "AON/2009/page_46.pdf-1",
+            "AON/2009/page_46.pdf-2",
+            "AON/2009/page_48.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "AON/2014/page_47.pdf-4",
+            "APD/2016/page_39.pdf-1",
+            "APD/2016/page_39.pdf-2",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-1",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-3",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2013/page_124.pdf-3",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-2",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2016/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-2",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "CAT/2017/page_85.pdf-1",
+            "CAT/2017/page_85.pdf-3",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CME/2017/page_97.pdf-4",
+            "DRE/2002/page_40.pdf-1",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2002/page_24.pdf-1",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "ETR/2015/page_131.pdf-4",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HII/2017/page_124.pdf-4",
+            "HII/2017/page_47.pdf-1",
+            "HII/2017/page_47.pdf-2",
+            "HOLX/2007/page_128.pdf-1",
+            "HOLX/2007/page_129.pdf-1",
+            "HOLX/2008/page_142.pdf-2",
+            "HOLX/2008/page_84.pdf-1",
+            "HOLX/2008/page_84.pdf-2",
+            "HUM/2017/page_133.pdf-2",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "INTC/2013/page_29.pdf-2",
+            "INTC/2013/page_29.pdf-3",
+            "IP/2005/page_35.pdf-2",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_31.pdf-2",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-4",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "K/2013/page_62.pdf-1",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-3",
+            "LKQ/2016/page_26.pdf-3",
+            "LMT/2005/page_40.pdf-3",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-2",
+            "MO/2012/page_44.pdf-3",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2006/page_33.pdf-2",
+            "MRO/2007/page_149.pdf-2",
+            "MRO/2008/page_69.pdf-3",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2014/page_58.pdf-1",
+            "MRO/2015/page_18.pdf-1",
+            "MRO/2017/page_111.pdf-2",
+            "MS/2014/page_267.pdf-1",
+            "MS/2014/page_292.pdf-1",
+            "MS/2017/page_74.pdf-1",
+            "MSI/2009/page_65.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-2",
+            "PPG/2011/page_70.pdf-1",
+            "RE/2015/page_33.pdf-3",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "SLB/2012/page_44.pdf-1",
+            "SNA/2012/page_33.pdf-3",
+            "STT/2008/page_83.pdf-1",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UA/2015/page_71.pdf-1",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2009/page_65.pdf-2",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-2",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "UNP/2014/page_35.pdf-2",
+            "VLO/2018/page_25.pdf-3",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 130,
+          "patterns": {
+            "repeats the same call": 91,
+            "returns to an earlier call": 21,
+            "searches only": 11,
+            "keeps calculating": 3,
+            "malformed tool call": 3,
+            "searches again after calculating": 1
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4236,
+          "accuracy_if_those_were_answered": 0.4247,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ADBE/2018/page_86.pdf-2",
+            "AES/2003/page_52.pdf-1",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "APD/2014/page_39.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-2",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2010/page_28.pdf-1",
+            "C/2010/page_223.pdf-3",
+            "CAT/2017/page_85.pdf-2",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DRE/2009/page_72.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2002/page_86.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-4",
+            "HOLX/2008/page_84.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2010/page_84.pdf-3",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MAS/2018/page_60.pdf-2",
+            "MO/2012/page_44.pdf-3",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "MS/2014/page_267.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2009/page_100.pdf-2",
+            "SNA/2012/page_33.pdf-3",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "STZ/2006/page_68.pdf-4",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_44.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UPS/2006/page_32.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3",
+            "ZBH/2017/page_53.pdf-1"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 86
+    },
+    "L1": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 174,
+          "patterns": {
+            "repeats the same call": 119,
+            "returns to an earlier call": 29,
+            "searches only": 22,
+            "malformed tool call": 3,
+            "keeps calculating": 1
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4236,
+          "accuracy_if_those_were_answered": 0.4247,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-1",
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2004/page_36.pdf-1",
+            "AAPL/2005/page_83.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-1",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "ANSS/2013/page_55.pdf-2",
+            "AON/2009/page_46.pdf-2",
+            "AON/2009/page_48.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2014/page_39.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APD/2016/page_39.pdf-2",
+            "APD/2018/page_59.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BKR/2017/page_103.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-2",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-1",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "CAT/2017/page_85.pdf-2",
+            "CAT/2017/page_85.pdf-3",
+            "CB/2010/page_200.pdf-1",
+            "CDNS/2018/page_31.pdf-1",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-1",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DRE/2009/page_72.pdf-1",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETFC/2013/page_26.pdf-1",
+            "ETR/2002/page_86.pdf-2",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_249.pdf-1",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2011/page_376.pdf-3",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-4",
+            "HII/2017/page_47.pdf-1",
+            "HII/2017/page_47.pdf-2",
+            "HOLX/2007/page_128.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2013/page_209.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-2",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-3",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2006/page_33.pdf-1",
+            "MRO/2006/page_33.pdf-2",
+            "MRO/2007/page_149.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MS/2017/page_74.pdf-1",
+            "MSI/2009/page_65.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "NWS/2016/page_61.pdf-1",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2013/page_207.pdf-1",
+            "PNC/2013/page_207.pdf-2",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STZ/2006/page_68.pdf-4",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UA/2015/page_71.pdf-1",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "UNP/2014/page_35.pdf-2",
+            "UPS/2006/page_32.pdf-3",
+            "V/2008/page_17.pdf-2",
+            "VLO/2018/page_25.pdf-3",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 139,
+          "patterns": {
+            "repeats the same call": 82,
+            "returns to an earlier call": 30,
+            "searches only": 22,
+            "malformed tool call": 2,
+            "keeps calculating": 2,
+            "searches again after calculating": 1
+          },
+          "had_correct_result": 2,
+          "accuracy": 0.4156,
+          "accuracy_if_those_were_answered": 0.4179,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-1",
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2004/page_36.pdf-1",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-1",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-2",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2009/page_48.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2014/page_39.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APTV/2014/page_49.pdf-1",
+            "APTV/2014/page_49.pdf-2",
+            "BDX/2019/page_45.pdf-1",
+            "BKR/2017/page_103.pdf-1",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2017/page_122.pdf-2",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2007/page_47.pdf-3",
+            "BLL/2007/page_47.pdf-4",
+            "BLL/2010/page_28.pdf-3",
+            "C/2008/page_211.pdf-3",
+            "CAT/2017/page_85.pdf-3",
+            "CDNS/2006/page_30.pdf-1",
+            "CDNS/2018/page_31.pdf-1",
+            "CDNS/2018/page_31.pdf-3",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DVN/2014/page_85.pdf-1",
+            "ETR/2002/page_86.pdf-3",
+            "ETR/2002/page_86.pdf-4",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HOLX/2007/page_128.pdf-1",
+            "HOLX/2007/page_129.pdf-1",
+            "HOLX/2008/page_84.pdf-1",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-2",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "MAS/2012/page_70.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MRO/2007/page_149.pdf-2",
+            "MRO/2008/page_69.pdf-3",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "MSI/2009/page_65.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-2",
+            "PNC/2013/page_207.pdf-1",
+            "PNC/2013/page_207.pdf-2",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2009/page_100.pdf-2",
+            "RSG/2017/page_138.pdf-1",
+            "SNA/2012/page_33.pdf-3",
+            "STT/2008/page_83.pdf-1",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "UNP/2014/page_35.pdf-2",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3",
+            "ZBH/2017/page_53.pdf-1"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 126,
+          "patterns": {
+            "repeats the same call": 80,
+            "returns to an earlier call": 29,
+            "searches only": 12,
+            "keeps calculating": 3,
+            "malformed tool call": 2
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.3998,
+          "accuracy_if_those_were_answered": 0.4009,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-1",
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2005/page_83.pdf-2",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "AES/2015/page_117.pdf-1",
+            "AES/2016/page_185.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2011/page_134.pdf-3",
+            "APD/2014/page_39.pdf-1",
+            "APD/2016/page_39.pdf-1",
+            "APD/2016/page_39.pdf-2",
+            "APD/2018/page_59.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2014/page_119.pdf-2",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-3",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-4",
+            "CAT/2017/page_85.pdf-1",
+            "CAT/2017/page_85.pdf-2",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DRE/2009/page_72.pdf-1",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_47.pdf-1",
+            "HUM/2017/page_133.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-3",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-2",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LKQ/2016/page_26.pdf-3",
+            "MAS/2012/page_70.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-3",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2007/page_149.pdf-2",
+            "MRO/2008/page_69.pdf-3",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "MS/2014/page_267.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2013/page_207.pdf-2",
+            "PPG/2013/page_40.pdf-1",
+            "RCL/2014/page_17.pdf-1",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2009/page_100.pdf-2",
+            "RSG/2017/page_138.pdf-1",
+            "SNA/2012/page_33.pdf-3",
+            "STT/2008/page_83.pdf-1",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2017/page_53.pdf-1"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 84
+    },
+    "L2": {
+      "seeds": {
+        "42": {
+          "n": 883,
+          "unanswered": 123,
+          "patterns": {
+            "repeats the same call": 80,
+            "returns to an earlier call": 21,
+            "searches only": 15,
+            "keeps calculating": 4,
+            "malformed tool call": 3
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4134,
+          "accuracy_if_those_were_answered": 0.4145,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-3",
+            "AAP/2011/page_28.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2004/page_36.pdf-1",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2001/page_44.pdf-4",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMT/2012/page_125.pdf-1",
+            "APD/2016/page_39.pdf-2",
+            "APD/2018/page_59.pdf-2",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-4",
+            "BLL/2007/page_35.pdf-2",
+            "CAT/2017/page_85.pdf-2",
+            "CAT/2017/page_85.pdf-3",
+            "CME/2012/page_70.pdf-1",
+            "CNP/2010/page_31.pdf-1",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DISH/2013/page_138.pdf-1",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2011/page_376.pdf-4",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "ETR/2016/page_418.pdf-3",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2012/page_165.pdf-2",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HOLX/2008/page_84.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2017/page_41.pdf-2",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-1",
+            "IP/2007/page_75.pdf-3",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2006/page_33.pdf-1",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MSI/2006/page_61.pdf-3",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2015/page_85.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2013/page_207.pdf-1",
+            "RCL/2014/page_17.pdf-1",
+            "RE/2015/page_33.pdf-1",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "RSG/2017/page_138.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-3",
+            "UA/2015/page_71.pdf-1",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "123": {
+          "n": 883,
+          "unanswered": 163,
+          "patterns": {
+            "repeats the same call": 120,
+            "returns to an earlier call": 22,
+            "searches only": 17,
+            "keeps calculating": 3,
+            "malformed tool call": 1
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.4394,
+          "accuracy_if_those_were_answered": 0.4405,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2014/page_38.pdf-1",
+            "ABMD/2004/page_26.pdf-1",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ABMD/2009/page_88.pdf-4",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2001/page_44.pdf-4",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2016/page_191.pdf-3",
+            "AES/2017/page_175.pdf-1",
+            "AES/2017/page_175.pdf-3",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2008/page_32.pdf-2",
+            "AMT/2010/page_34.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2009/page_46.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2016/page_39.pdf-1",
+            "APD/2018/page_59.pdf-2",
+            "APTV/2014/page_49.pdf-1",
+            "BLK/2012/page_160.pdf-2",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-1",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-2",
+            "BLK/2014/page_119.pdf-3",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-1",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-2",
+            "BLL/2007/page_35.pdf-3",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "C/2010/page_223.pdf-3",
+            "CAT/2017/page_85.pdf-3",
+            "CB/2010/page_200.pdf-1",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-1",
+            "CNP/2010/page_31.pdf-2",
+            "DISCA/2012/page_39.pdf-4",
+            "DRE/2013/page_39.pdf-1",
+            "DVN/2014/page_85.pdf-1",
+            "DVN/2014/page_85.pdf-2",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-2",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "FIS/2007/page_94.pdf-2",
+            "GIS/2012/page_64.pdf-1",
+            "GPN/2009/page_70.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GPN/2017/page_77.pdf-4",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_47.pdf-1",
+            "HII/2017/page_47.pdf-2",
+            "HOLX/2008/page_84.pdf-1",
+            "HUM/2017/page_133.pdf-3",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "INTC/2013/page_29.pdf-1",
+            "IP/2005/page_35.pdf-3",
+            "IP/2005/page_35.pdf-4",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-1",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2009/page_133.pdf-1",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-2",
+            "JPM/2014/page_65.pdf-4",
+            "LKQ/2010/page_84.pdf-3",
+            "LMT/2005/page_40.pdf-2",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-4",
+            "MA/2008/page_126.pdf-2",
+            "MAS/2012/page_70.pdf-2",
+            "MAS/2018/page_60.pdf-1",
+            "MO/2012/page_44.pdf-1",
+            "MO/2012/page_44.pdf-3",
+            "MO/2012/page_44.pdf-4",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2009/page_46.pdf-1",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2013/page_207.pdf-1",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "SNA/2012/page_33.pdf-3",
+            "STT/2008/page_83.pdf-1",
+            "STZ/2006/page_68.pdf-4",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2006/page_37.pdf-2",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-1",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_21.pdf-4",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "UNP/2014/page_25.pdf-1",
+            "UNP/2014/page_25.pdf-2",
+            "UNP/2014/page_35.pdf-1",
+            "V/2008/page_17.pdf-2",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        },
+        "456": {
+          "n": 883,
+          "unanswered": 132,
+          "patterns": {
+            "repeats the same call": 93,
+            "returns to an earlier call": 21,
+            "searches only": 16,
+            "keeps calculating": 2
+          },
+          "had_correct_result": 1,
+          "accuracy": 0.427,
+          "accuracy_if_those_were_answered": 0.4281,
+          "unanswered_ids": [
+            "AAL/2015/page_118.pdf-2",
+            "AAL/2015/page_118.pdf-3",
+            "AAPL/2003/page_24.pdf-2",
+            "AAPL/2004/page_36.pdf-1",
+            "AAPL/2005/page_83.pdf-2",
+            "ABMD/2004/page_26.pdf-3",
+            "ABMD/2006/page_75.pdf-1",
+            "ABMD/2009/page_56.pdf-2",
+            "ABMD/2009/page_56.pdf-3",
+            "ABMD/2009/page_88.pdf-2",
+            "ABMD/2009/page_88.pdf-3",
+            "ADBE/2018/page_86.pdf-2",
+            "ADBE/2018/page_86.pdf-3",
+            "AES/2003/page_52.pdf-2",
+            "AES/2016/page_185.pdf-3",
+            "AES/2016/page_191.pdf-1",
+            "AES/2016/page_191.pdf-2",
+            "AES/2017/page_175.pdf-1",
+            "ALLE/2016/page_43.pdf-1",
+            "ALXN/2007/page_104.pdf-1",
+            "AMAT/2013/page_18.pdf-2",
+            "AMAT/2014/page_18.pdf-1",
+            "AMAT/2014/page_18.pdf-2",
+            "AMT/2005/page_85.pdf-2",
+            "AMT/2012/page_125.pdf-1",
+            "AMT/2012/page_125.pdf-2",
+            "AON/2010/page_28.pdf-1",
+            "AON/2011/page_134.pdf-3",
+            "APD/2014/page_39.pdf-1",
+            "APTV/2014/page_49.pdf-3",
+            "BDX/2019/page_45.pdf-1",
+            "BLK/2012/page_37.pdf-4",
+            "BLK/2013/page_124.pdf-2",
+            "BLK/2014/page_119.pdf-1",
+            "BLK/2014/page_119.pdf-4",
+            "BLK/2017/page_122.pdf-1",
+            "BLL/2007/page_35.pdf-1",
+            "BLL/2007/page_35.pdf-4",
+            "BLL/2007/page_47.pdf-2",
+            "BLL/2010/page_28.pdf-1",
+            "BLL/2010/page_28.pdf-3",
+            "C/2008/page_211.pdf-3",
+            "CAT/2017/page_85.pdf-3",
+            "CB/2010/page_200.pdf-1",
+            "CME/2010/page_42.pdf-1",
+            "CME/2012/page_70.pdf-1",
+            "CME/2012/page_70.pdf-4",
+            "CNP/2010/page_31.pdf-2",
+            "DRE/2009/page_72.pdf-1",
+            "ETFC/2007/page_126.pdf-3",
+            "ETR/2003/page_84.pdf-1",
+            "ETR/2003/page_84.pdf-2",
+            "ETR/2008/page_321.pdf-1",
+            "ETR/2011/page_324.pdf-2",
+            "ETR/2011/page_324.pdf-3",
+            "ETR/2011/page_324.pdf-4",
+            "ETR/2011/page_341.pdf-1",
+            "ETR/2013/page_118.pdf-3",
+            "ETR/2013/page_118.pdf-4",
+            "ETR/2015/page_131.pdf-2",
+            "EW/2016/page_94.pdf-1",
+            "FBHS/2017/page_23.pdf-1",
+            "GPN/2017/page_77.pdf-3",
+            "GS/2014/page_136.pdf-1",
+            "GS/2014/page_136.pdf-2",
+            "GS/2017/page_106.pdf-3",
+            "HII/2017/page_124.pdf-1",
+            "HII/2017/page_124.pdf-2",
+            "HOLX/2008/page_84.pdf-1",
+            "HWM/2016/page_40.pdf-1",
+            "HWM/2017/page_41.pdf-2",
+            "ILMN/2007/page_78.pdf-1",
+            "IP/2006/page_32.pdf-1",
+            "IP/2006/page_32.pdf-2",
+            "IP/2006/page_32.pdf-4",
+            "IP/2007/page_75.pdf-3",
+            "IP/2012/page_93.pdf-3",
+            "IPG/2008/page_21.pdf-2",
+            "IPG/2008/page_21.pdf-4",
+            "IPG/2008/page_93.pdf-1",
+            "IPG/2008/page_93.pdf-3",
+            "JPM/2005/page_37.pdf-2",
+            "JPM/2005/page_37.pdf-3",
+            "JPM/2007/page_157.pdf-1",
+            "JPM/2008/page_85.pdf-3",
+            "JPM/2014/page_65.pdf-1",
+            "JPM/2014/page_65.pdf-4",
+            "KHC/2016/page_23.pdf-2",
+            "KHC/2016/page_23.pdf-4",
+            "LMT/2006/page_90.pdf-1",
+            "LMT/2006/page_90.pdf-3",
+            "LMT/2006/page_90.pdf-4",
+            "MAS/2012/page_70.pdf-2",
+            "MO/2012/page_44.pdf-1",
+            "MRO/2009/page_139.pdf-2",
+            "MRO/2011/page_73.pdf-2",
+            "MRO/2011/page_73.pdf-4",
+            "MRO/2015/page_18.pdf-1",
+            "NKE/2016/page_37.pdf-2",
+            "PKG/2009/page_65.pdf-4",
+            "PM/2014/page_67.pdf-1",
+            "PM/2014/page_67.pdf-3",
+            "PM/2015/page_85.pdf-3",
+            "PM/2018/page_24.pdf-2",
+            "PM/2018/page_24.pdf-3",
+            "PNC/2011/page_78.pdf-2",
+            "PNC/2011/page_87.pdf-1",
+            "PNC/2011/page_87.pdf-3",
+            "PNC/2013/page_112.pdf-1",
+            "PNC/2013/page_207.pdf-1",
+            "RE/2015/page_33.pdf-1",
+            "RE/2017/page_159.pdf-1",
+            "RE/2017/page_159.pdf-3",
+            "RSG/2009/page_100.pdf-1",
+            "STT/2008/page_83.pdf-1",
+            "STT/2009/page_73.pdf-3",
+            "TFX/2015/page_70.pdf-1",
+            "TFX/2015/page_70.pdf-2",
+            "TFX/2015/page_70.pdf-3",
+            "UNP/2007/page_65.pdf-1",
+            "UNP/2007/page_65.pdf-3",
+            "UNP/2008/page_79.pdf-2",
+            "UNP/2008/page_79.pdf-3",
+            "UNP/2011/page_21.pdf-3",
+            "UNP/2011/page_76.pdf-2",
+            "UNP/2013/page_54.pdf-1",
+            "VRTX/2003/page_71.pdf-3",
+            "VTR/2007/page_47.pdf-1",
+            "VTR/2007/page_47.pdf-2",
+            "VTR/2007/page_47.pdf-3",
+            "VTR/2007/page_47.pdf-4",
+            "ZBH/2003/page_58.pdf-3"
+          ]
+        }
+      },
+      "unanswered_in_every_seed": 81
+    }
+  }
+}

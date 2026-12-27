@@ -1,0 +1,33 @@
+{
+  "gpus": [
+    "Tesla T4, 15360 MiB",
+    "Tesla T4, 15360 MiB"
+  ],
+  "groups": [
+    "language"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "sealed_test_access": {
+    "reads": 1,
+    "by_purpose": {
+      "exclusion_fingerprints_only": 1
+    },
+    "callers": [
+      "load_guards"
+    ],
+    "violations": [],
+    "file_hash_stable": true,
+    "final_evaluation_reads": 0
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "datasets": "4.4.1",
+    "accelerate": "1.12.0"
+  }
+}

@@ -1,0 +1,248 @@
+06:12:25 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+06:12:25 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+06:12:25 first session: no earlier follow-up output attached
+06:12:48 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 20.9 GB
+06:12:54 inputs are valid (45 A1 checks, plus B1 and B2)
+06:13:14 8 jobs, 0 already done; 11.0 h left in this session
+06:13:14 START     eval-1.5b-B1_full-seed42-dev883 on GPU 0
+06:13:14 START     eval-1.5b-B1_full-seed123-dev883 on GPU 1
+06:28:14   GPU 0 eval-1.5b-B1_full-seed42-dev883: 06:27:38 B1_full seed 42 dev883: 450/883 questions
+06:28:14   GPU 1 eval-1.5b-B1_full-seed123-dev883: 06:27:44 B1_full seed 123 dev883: 450/883 questions
+06:40:59 FINISHED  eval-1.5b-B1_full-seed123-dev883
+06:40:59 START     eval-1.5b-B1_full-seed456-dev883 on GPU 1
+06:41:14 FINISHED  eval-1.5b-B1_full-seed42-dev883
+06:41:14 START     eval-1.5b-B1_size_matched-seed42-dev883 on GPU 0
+06:43:14   GPU 0 eval-1.5b-B1_size_matched-seed42-dev883: 06:42:58 B1_size_matched seed 42 dev883: 50/883 questions
+06:43:14   GPU 1 eval-1.5b-B1_full-seed456-dev883: 06:42:50 B1_full seed 456 dev883: 50/883 questions
+06:58:14   GPU 0 eval-1.5b-B1_size_matched-seed42-dev883: 06:57:01 B1_size_matched seed 42 dev883: 500/883 questions
+06:58:14   GPU 1 eval-1.5b-B1_full-seed456-dev883: 06:56:51 B1_full seed 456 dev883: 500/883 questions
+07:08:44 FINISHED  eval-1.5b-B1_full-seed456-dev883
+07:08:44 START     eval-1.5b-B1_size_matched-seed123-dev883 on GPU 1
+07:08:59 FINISHED  eval-1.5b-B1_size_matched-seed42-dev883
+07:08:59 START     eval-1.5b-B1_size_matched-seed456-dev883 on GPU 0
+07:13:14   GPU 0 eval-1.5b-B1_size_matched-seed456-dev883: 07:12:25 B1_size_matched seed 456 dev883: 100/883 questions
+07:13:14   GPU 1 eval-1.5b-B1_size_matched-seed123-dev883: 07:12:06 B1_size_matched seed 123 dev883: 100/883 questions
+07:28:14   GPU 0 eval-1.5b-B1_size_matched-seed456-dev883: 07:26:52 B1_size_matched seed 456 dev883: 550/883 questions
+07:28:14   GPU 1 eval-1.5b-B1_size_matched-seed123-dev883: 07:27:55 B1_size_matched seed 123 dev883: 600/883 questions
+07:36:59 FINISHED  eval-1.5b-B1_size_matched-seed123-dev883
+07:36:59 START     eval-1.5b-A0_zeroshot-baseline-dev883 on GPU 1
+07:37:29 FINISHED  eval-1.5b-B1_size_matched-seed456-dev883
+07:37:29 START     eval-1.5b-A0_fewshot-baseline-dev883 on GPU 0
+07:43:14   GPU 0 eval-1.5b-A0_fewshot-baseline-dev883: 07:42:12 A0_fewshot seed None dev883: 100/883 questions
+07:43:14   GPU 1 eval-1.5b-A0_zeroshot-baseline-dev883: 07:42:00 A0_zeroshot seed None dev883: 100/883 questions
+07:58:14   GPU 0 eval-1.5b-A0_fewshot-baseline-dev883: 07:57:43 A0_fewshot seed None dev883: 450/883 questions
+07:58:14   GPU 1 eval-1.5b-A0_zeroshot-baseline-dev883: 07:56:34 A0_zeroshot seed None dev883: 400/883 questions
+08:13:14   GPU 0 eval-1.5b-A0_fewshot-baseline-dev883: 08:11:56 A0_fewshot seed None dev883: 800/883 questions
+08:13:14   GPU 1 eval-1.5b-A0_zeroshot-baseline-dev883: 08:11:42 A0_zeroshot seed None dev883: 750/883 questions
+08:15:44 FINISHED  eval-1.5b-A0_fewshot-baseline-dev883
+08:18:29 FINISHED  eval-1.5b-A0_zeroshot-baseline-dev883
+08:18:29 finished: 8
+08:19:00 output size 0.1 GB (Kaggle keeps about 20 GB)
+08:19:00 ALL REQUESTED JOBS ARE FINISHED
+08:19:00 8 jobs, 8 already done; 8.9 h left in this session
+08:19:00 already done: 8
+08:19:44 output size 0.1 GB (Kaggle keeps about 20 GB)
+08:19:44 ALL REQUESTED JOBS ARE FINISHED
+08:29:32 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+08:29:32 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+08:29:32 first session: no earlier follow-up output attached
+08:29:34 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 20.9 GB
+08:29:35 inputs are valid (45 A1 checks, plus B1 and B2)
+08:29:44 probes ready; every IFEval checker runs
+08:29:50 WARNING: no new language data (RuntimeError: smol-constraints: only 968 of 970 new examples found). Arms that need it are skipped in this session.
+08:29:50 WARNING: L3 cannot run in this session: L3: pool smol-constraints has 280 < 1250 examples
+08:29:50 34 jobs, 0 already done; 11.0 h left in this session
+08:29:50 START     probe-1.5b-A0_zeroshot-baseline on GPU 0
+08:29:50 START     probe-1.5b-A1-seed42 on GPU 1
+08:43:20 FINISHED  probe-1.5b-A0_zeroshot-baseline
+08:43:20 START     probe-1.5b-A1-seed123 on GPU 0
+08:44:50   GPU 0 probe-1.5b-A1-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+08:44:50   GPU 1 probe-1.5b-A1-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+08:54:51 FINISHED  probe-1.5b-A1-seed42
+08:54:51 START     probe-1.5b-A1-seed456 on GPU 1
+08:59:51   GPU 0 probe-1.5b-A1-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+08:59:51   GPU 1 probe-1.5b-A1-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+09:09:06 FINISHED  probe-1.5b-A1-seed123
+09:09:06 START     probe-1.5b-B1_full-seed42 on GPU 0
+09:14:51   GPU 0 probe-1.5b-B1_full-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+09:14:51   GPU 1 probe-1.5b-A1-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+09:19:51 FINISHED  probe-1.5b-A1-seed456
+09:19:51 START     probe-1.5b-B1_full-seed123 on GPU 1
+09:29:51   GPU 0 probe-1.5b-B1_full-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+09:29:51   GPU 1 probe-1.5b-B1_full-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+09:34:36 FINISHED  probe-1.5b-B1_full-seed42
+09:34:36 START     probe-1.5b-B1_full-seed456 on GPU 0
+09:44:51   GPU 0 probe-1.5b-B1_full-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+09:44:51   GPU 1 probe-1.5b-B1_full-seed123: ERROR:absl:Unable to detect language for text "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\
+09:46:06 FINISHED  probe-1.5b-B1_full-seed123
+09:46:06 START     train-1.5b-L0-seed42 on GPU 1
+09:59:51   GPU 0 probe-1.5b-B1_full-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+09:59:51   GPU 1 train-1.5b-L0-seed42: 09:58:22 {"step": 35, "epoch": 0, "train_loss": 0.3188717923757525, "lr": 0.00017281497392897092, "grad_norm": 0.5058845281600952, "elapsed_s": 720.4}
+10:01:06 FINISHED  probe-1.5b-B1_full-seed456
+10:01:06 START     train-1.5b-L0-seed123 on GPU 0
+10:14:52   GPU 0 train-1.5b-L0-seed123: 10:14:47 {"step": 40, "epoch": 0, "train_loss": 0.19694644457673374, "lr": 0.00016401928524935314, "grad_norm": 0.3650530278682709, "elapsed_s": 804.3}
+10:14:52   GPU 1 train-1.5b-L0-seed42: 10:14:47 {"step": 80, "epoch": 1, "train_loss": 0.2186401748415943, "lr": 7.609448957283334e-05, "grad_norm": 0.48597872257232666, "elapsed_s": 1705.2}
+10:18:06 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+10:18:06 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+10:18:06 first session: no earlier follow-up output attached
+10:18:29 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 19.5 GB
+10:18:36 inputs are valid (45 A1 checks, plus B1 and B2)
+10:18:50 probes ready; every IFEval checker runs
+10:19:00 34 jobs, 7 already done; 11.0 h left in this session
+10:19:00 START     train-1.5b-L0-seed42 on GPU 0
+10:19:00 START     train-1.5b-L0-seed123 on GPU 1
+10:20:09 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+10:20:09 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+10:20:09 first session: no earlier follow-up output attached
+10:20:11 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 19.5 GB
+10:20:12 inputs are valid (45 A1 checks, plus B1 and B2)
+10:20:14 probes ready; every IFEval checker runs
+10:20:14 34 jobs, 7 already done; 11.0 h left in this session
+10:20:14 START     train-1.5b-L0-seed42 on GPU 0
+10:20:14 START     train-1.5b-L0-seed123 on GPU 1
+10:35:14   GPU 0 train-1.5b-L0-seed42: 10:34:49 {"step": 120, "epoch": 2, "train_loss": 0.17255857982278824, "lr": 2.1072089351803067e-05, "grad_norm": 0.9718073010444641, "elapsed_s": 2432.5}
+10:35:14   GPU 1 train-1.5b-L0-seed123: 10:34:38 {"step": 70, "epoch": 1, "train_loss": 0.25394086356984663, "lr": 9.844414803681041e-05, "grad_norm": 0.4642309844493866, "elapsed_s": 1327.8}
+10:36:29 FINISHED  train-1.5b-L0-seed42
+10:36:29 START     eval-1.5b-L0-seed42-dev883 on GPU 0
+10:50:15   GPU 0 eval-1.5b-L0-seed42-dev883: 10:48:16 L0 seed 42 dev883: 200/883 questions
+10:50:15   GPU 1 train-1.5b-L0-seed123: 10:48:56 {"step": 115, "epoch": 2, "train_loss": 0.16341951295199705, "lr": 2.3586511369555845e-05, "grad_norm": 0.437523752450943, "elapsed_s": 2186.1}
+10:52:15 FINISHED  train-1.5b-L0-seed123
+10:52:15 START     probe-1.5b-L0-seed42 on GPU 1
+11:05:15   GPU 0 eval-1.5b-L0-seed42-dev883: 11:05:03 L0 seed 42 dev883: 500/883 questions
+11:05:15   GPU 1 probe-1.5b-L0-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+11:18:00 FINISHED  probe-1.5b-L0-seed42
+11:18:00 START     eval-1.5b-L0-seed123-dev883 on GPU 1
+11:20:15   GPU 0 eval-1.5b-L0-seed42-dev883: 11:19:17 L0 seed 42 dev883: 750/883 questions
+11:20:15   GPU 1 eval-1.5b-L0-seed123-dev883: `torch_dtype` is deprecated! Use `dtype` instead!
+11:27:00 FINISHED  eval-1.5b-L0-seed42-dev883
+11:27:00 START     probe-1.5b-L0-seed123 on GPU 0
+11:35:15   GPU 0 probe-1.5b-L0-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+11:35:15   GPU 1 eval-1.5b-L0-seed123-dev883: 11:33:20 L0 seed 123 dev883: 250/883 questions
+11:50:15   GPU 0 probe-1.5b-L0-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+11:50:15   GPU 1 eval-1.5b-L0-seed123-dev883: 11:48:43 L0 seed 123 dev883: 500/883 questions
+11:52:45 FINISHED  probe-1.5b-L0-seed123
+11:52:45 START     train-1.5b-L0-seed456 on GPU 0
+12:05:15   GPU 0 train-1.5b-L0-seed456: 12:04:01 {"step": 35, "epoch": 0, "train_loss": 0.27744438719606684, "lr": 0.00017281497392897092, "grad_norm": 0.41369548439979553, "elapsed_s": 660.7}
+12:05:15   GPU 1 eval-1.5b-L0-seed123-dev883: 12:04:08 L0 seed 123 dev883: 750/883 questions
+12:12:30 FINISHED  eval-1.5b-L0-seed123-dev883
+12:12:30 START     train-1.5b-L1-seed42 on GPU 1
+12:20:16   GPU 0 train-1.5b-L0-seed456: 12:19:52 {"step": 85, "epoch": 2, "train_loss": 0.15129360574841352, "lr": 6.567067388415223e-05, "grad_norm": 0.33055102825164795, "elapsed_s": 1611.8}
+12:20:16   GPU 1 train-1.5b-L1-seed42: 12:19:49 {"step": 25, "epoch": 0, "train_loss": 0.701322282183589, "lr": 0.00019424402640328455, "grad_norm": 0.46212276816368103, "elapsed_s": 401.8, "val_loss
+12:32:46 FINISHED  train-1.5b-L0-seed456
+12:32:46 START     eval-1.5b-L0-seed456-dev883 on GPU 0
+12:35:16   GPU 0 eval-1.5b-L0-seed456-dev883: `torch_dtype` is deprecated! Use `dtype` instead!
+12:35:16   GPU 1 train-1.5b-L1-seed42: 12:34:05 {"step": 75, "epoch": 1, "train_loss": 0.5422337075338145, "lr": 0.0001335678036464726, "grad_norm": 0.6246958374977112, "elapsed_s": 1258.0, "val_loss
+12:50:16   GPU 0 eval-1.5b-L0-seed456-dev883: 12:47:21 L0 seed 456 dev883: 250/883 questions
+12:50:16   GPU 1 train-1.5b-L1-seed42: 12:49:54 {"step": 130, "epoch": 2, "train_loss": 0.28320912624660294, "lr": 4.696542786157845e-05, "grad_norm": 0.6572498083114624, "elapsed_s": 2227.3}
+13:01:46 FINISHED  train-1.5b-L1-seed42
+13:01:46 START     probe-1.5b-L0-seed456 on GPU 1
+13:05:16   GPU 0 eval-1.5b-L0-seed456-dev883: 13:01:55 L0 seed 456 dev883: 500/883 questions
+13:05:16   GPU 1 probe-1.5b-L0-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+13:20:16   GPU 0 eval-1.5b-L0-seed456-dev883: 13:19:46 L0 seed 456 dev883: 800/883 questions
+13:20:16   GPU 1 probe-1.5b-L0-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+13:25:16 FINISHED  eval-1.5b-L0-seed456-dev883
+13:25:16 START     eval-1.5b-L1-seed42-dev883 on GPU 0
+13:26:46 FINISHED  probe-1.5b-L0-seed456
+13:26:46 START     probe-1.5b-L1-seed42 on GPU 1
+13:35:16   GPU 0 eval-1.5b-L1-seed42-dev883: 13:34:11 L1 seed 42 dev883: 150/883 questions
+13:35:16   GPU 1 probe-1.5b-L1-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+13:50:16   GPU 0 eval-1.5b-L1-seed42-dev883: 13:48:05 L1 seed 42 dev883: 400/883 questions
+13:50:16   GPU 1 probe-1.5b-L1-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+13:51:46 FINISHED  probe-1.5b-L1-seed42
+13:51:46 START     train-1.5b-L1-seed123 on GPU 1
+14:05:16   GPU 0 eval-1.5b-L1-seed42-dev883: 14:04:04 L1 seed 42 dev883: 650/883 questions
+14:05:16   GPU 1 train-1.5b-L1-seed123: 14:04:37 {"step": 45, "epoch": 0, "train_loss": 0.554031526422225, "lr": 0.00017657826059718388, "grad_norm": 0.5363267064094543, "elapsed_s": 754.5}
+14:18:02 FINISHED  eval-1.5b-L1-seed42-dev883
+14:18:02 START     train-1.5b-L1-seed456 on GPU 0
+14:20:17   GPU 0 train-1.5b-L1-seed456: 14:19:32 {"step": 5, "epoch": 0, "train_loss": 0.9134513795549937, "lr": 0.0002, "grad_norm": 0.5886143445968628, "elapsed_s": 74.3}
+14:20:17   GPU 1 train-1.5b-L1-seed123: 14:18:50 {"step": 95, "epoch": 1, "train_loss": 0.3092372908009042, "lr": 9.980230901588572e-05, "grad_norm": 0.5511506795883179, "elapsed_s": 1607.5}
+14:35:17   GPU 0 train-1.5b-L1-seed456: 14:33:57 {"step": 55, "epoch": 0, "train_loss": 0.7397646679974242, "lr": 0.0001639969491303826, "grad_norm": 0.48871368169784546, "elapsed_s": 939.2}
+14:35:17   GPU 1 train-1.5b-L1-seed123: 14:34:27 {"step": 150, "epoch": 2, "train_loss": 0.17613648952681404, "lr": 2.768879952454635e-05, "grad_norm": 0.6240505576133728, "elapsed_s": 2523.9, "val_lo
+14:41:02 FINISHED  train-1.5b-L1-seed123
+14:41:02 START     eval-1.5b-L1-seed123-dev883 on GPU 1
+14:50:17   GPU 0 train-1.5b-L1-seed456: 14:49:45 {"step": 110, "epoch": 1, "train_loss": 0.3172346223879393, "lr": 7.516547325180045e-05, "grad_norm": 0.5374155640602112, "elapsed_s": 1887.8}
+14:50:17   GPU 1 eval-1.5b-L1-seed123-dev883: 14:49:41 L1 seed 123 dev883: 150/883 questions
+15:05:17   GPU 0 train-1.5b-L1-seed456: 15:04:09 {"step": 160, "epoch": 2, "train_loss": 0.25289015378917007, "lr": 2.2310953364610802e-05, "grad_norm": 0.6605357527732849, "elapsed_s": 2751.4}
+15:05:17   GPU 1 eval-1.5b-L1-seed123-dev883: 15:02:32 L1 seed 123 dev883: 400/883 questions
+15:07:32 FINISHED  train-1.5b-L1-seed456
+15:07:32 START     probe-1.5b-L1-seed123 on GPU 0
+15:20:17   GPU 0 probe-1.5b-L1-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+15:20:17   GPU 1 eval-1.5b-L1-seed123-dev883: 15:19:53 L1 seed 123 dev883: 700/883 questions
+15:30:17 FINISHED  eval-1.5b-L1-seed123-dev883
+15:30:17 START     eval-1.5b-L1-seed456-dev883 on GPU 1
+15:32:47 FINISHED  probe-1.5b-L1-seed123
+15:32:47 START     probe-1.5b-L1-seed456 on GPU 0
+15:35:17   GPU 0 probe-1.5b-L1-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+15:35:17   GPU 1 eval-1.5b-L1-seed456-dev883: 15:33:19 L1 seed 456 dev883: 50/883 questions
+15:50:17   GPU 0 probe-1.5b-L1-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+15:50:17   GPU 1 eval-1.5b-L1-seed456-dev883: 15:48:50 L1 seed 456 dev883: 350/883 questions
+15:58:02 FINISHED  probe-1.5b-L1-seed456
+15:58:02 START     train-1.5b-L2-seed42 on GPU 0
+16:05:17   GPU 0 train-1.5b-L2-seed42: 16:05:03 {"step": 30, "epoch": 0, "train_loss": 0.7502186517336592, "lr": 0.00019807189717047986, "grad_norm": 0.4480378031730652, "elapsed_s": 403.9}
+16:05:17   GPU 1 eval-1.5b-L1-seed456-dev883: 16:03:43 L1 seed 456 dev883: 600/883 questions
+16:19:32 FINISHED  eval-1.5b-L1-seed456-dev883
+16:19:32 START     train-1.5b-L2-seed123 on GPU 1
+16:20:17   GPU 0 train-1.5b-L2-seed42: 16:19:31 {"step": 95, "epoch": 0, "train_loss": 0.6921830310451437, "lr": 0.00016725303993339122, "grad_norm": 0.49171409010887146, "elapsed_s": 1271.7}
+16:20:17   GPU 1 train-1.5b-L2-seed123:   step_loss += float(loss_sum)
+16:35:17   GPU 0 train-1.5b-L2-seed42: 16:34:56 {"step": 165, "epoch": 1, "train_loss": 0.49592728960898613, "lr": 0.00010673470461975028, "grad_norm": 0.6805064678192139, "elapsed_s": 2196.8}
+16:35:17   GPU 1 train-1.5b-L2-seed123: 16:34:57 {"step": 70, "epoch": 0, "train_loss": 0.7802382312328436, "lr": 0.00018313921224454252, "grad_norm": 0.4732329845428467, "elapsed_s": 907.6}
+16:50:18   GPU 0 train-1.5b-L2-seed42: 16:49:42 {"step": 230, "epoch": 2, "train_loss": 0.250364743387868, "lr": 5.131939767116472e-05, "grad_norm": 0.6195614337921143, "elapsed_s": 3083.2}
+16:50:18   GPU 1 train-1.5b-L2-seed123: 16:50:12 {"step": 140, "epoch": 1, "train_loss": 0.4777338647434854, "lr": 0.00012989689779131677, "grad_norm": 0.5821681618690491, "elapsed_s": 1823.2}
+17:05:18   GPU 0 train-1.5b-L2-seed42: 17:05:10 {"step": 300, "epoch": 2, "train_loss": 0.35351042191747906, "lr": 2.0816311837484866e-05, "grad_norm": 0.6755122542381287, "elapsed_s": 3989.9, "val_l
+17:05:18   GPU 1 train-1.5b-L2-seed123: 17:05:13 {"step": 205, "epoch": 1, "train_loss": 0.420462148415848, "lr": 7.077040233721662e-05, "grad_norm": 0.5516258478164673, "elapsed_s": 2723.5}
+17:08:03 FINISHED  train-1.5b-L2-seed42
+17:08:03 START     eval-1.5b-L2-seed42-dev883 on GPU 0
+17:20:18   GPU 0 eval-1.5b-L2-seed42-dev883: 17:19:34 L2 seed 42 dev883: 200/883 questions
+17:20:18   GPU 1 train-1.5b-L2-seed123: 17:19:07 {"step": 270, "epoch": 2, "train_loss": 0.2490530476264635, "lr": 2.8797478704846815e-05, "grad_norm": 0.6595609784126282, "elapsed_s": 3557.9}
+17:29:03 FINISHED  train-1.5b-L2-seed123
+17:29:03 START     probe-1.5b-L2-seed42 on GPU 1
+17:35:18   GPU 0 eval-1.5b-L2-seed42-dev883: 17:33:41 L2 seed 42 dev883: 450/883 questions
+17:35:18   GPU 1 probe-1.5b-L2-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+17:50:18   GPU 0 eval-1.5b-L2-seed42-dev883: 17:48:59 L2 seed 42 dev883: 700/883 questions
+17:50:18   GPU 1 probe-1.5b-L2-seed42: `torch_dtype` is deprecated! Use `dtype` instead!
+17:54:33 FINISHED  probe-1.5b-L2-seed42
+17:54:33 START     eval-1.5b-L2-seed123-dev883 on GPU 1
+18:00:03 FINISHED  eval-1.5b-L2-seed42-dev883
+18:00:03 START     probe-1.5b-L2-seed123 on GPU 0
+18:05:18   GPU 0 probe-1.5b-L2-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+18:05:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:04:07 L2 seed 123 dev883: 150/883 questions
+18:20:18   GPU 0 probe-1.5b-L2-seed123: `torch_dtype` is deprecated! Use `dtype` instead!
+18:20:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:18:39 L2 seed 123 dev883: 400/883 questions
+18:25:03 FINISHED  probe-1.5b-L2-seed123
+18:25:03 START     train-1.5b-L2-seed456 on GPU 0
+18:35:18   GPU 0 train-1.5b-L2-seed456: 18:35:07 {"step": 45, "epoch": 0, "train_loss": 0.8669098063946371, "lr": 0.00019413872829512874, "grad_norm": 0.5106479525566101, "elapsed_s": 587.4}
+18:35:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:34:57 L2 seed 123 dev883: 650/883 questions
+18:48:33 FINISHED  eval-1.5b-L2-seed123-dev883
+18:50:18   GPU 0 train-1.5b-L2-seed456: 18:49:22 {"step": 110, "epoch": 1, "train_loss": 0.5166018929439141, "lr": 0.0001558056951886362, "grad_norm": 0.44930481910705566, "elapsed_s": 1442.2}
+18:50:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:48:30 strict accuracy 0.4394, answered 0.8154
+19:05:18   GPU 0 train-1.5b-L2-seed456: 19:04:13 {"step": 175, "epoch": 1, "train_loss": 0.5340626324133279, "lr": 9.744361949504694e-05, "grad_norm": 0.5820137858390808, "elapsed_s": 2312.3, "val_los
+19:05:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:48:30 strict accuracy 0.4394, answered 0.8154
+19:20:18   GPU 0 train-1.5b-L2-seed456: 19:19:25 {"step": 245, "epoch": 2, "train_loss": 0.19600225025778933, "lr": 4.145752054737087e-05, "grad_norm": 0.5683230757713318, "elapsed_s": 3245.8}
+19:20:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:48:30 strict accuracy 0.4394, answered 0.8154
+19:35:18   GPU 0 train-1.5b-L2-seed456: 19:35:06 {"step": 312, "epoch": 2, "train_loss": 0.351538703392963, "lr": 2.000483752376482e-05, "grad_norm": 0.7659529447555542, "elapsed_s": 4165.7, "val_loss
+19:35:18   GPU 1 eval-1.5b-L2-seed123-dev883: 18:48:30 strict accuracy 0.4394, answered 0.8154
+19:35:18 FINISHED  train-1.5b-L2-seed456
+19:35:18 START     eval-1.5b-L2-seed456-dev883 on GPU 0
+19:35:18 START     probe-1.5b-L2-seed456 on GPU 1
+19:50:18   GPU 0 eval-1.5b-L2-seed456-dev883: 19:50:17 L2 seed 456 dev883: 250/883 questions
+19:50:18   GPU 1 probe-1.5b-L2-seed456: `torch_dtype` is deprecated! Use `dtype` instead!
+20:00:48 FINISHED  probe-1.5b-L2-seed456
+20:05:18   GPU 0 eval-1.5b-L2-seed456-dev883: 20:04:38 L2 seed 456 dev883: 500/883 questions
+20:05:18   GPU 1 probe-1.5b-L2-seed456: 20:00:37 {"ifeval_prompt_strict": 0.4436, "ifeval_instruction_strict": 0.5408, "n_ifeval": 541, "squad_em": 0.488, "squad_f1": 0.6881, "n_squad": 500}
+20:20:18   GPU 0 eval-1.5b-L2-seed456-dev883: 20:18:52 L2 seed 456 dev883: 750/883 questions
+20:20:18   GPU 1 probe-1.5b-L2-seed456: 20:00:37 {"ifeval_prompt_strict": 0.4436, "ifeval_instruction_strict": 0.5408, "n_ifeval": 541, "squad_em": 0.488, "squad_f1": 0.6881, "n_squad": 500}
+20:26:48 FINISHED  eval-1.5b-L2-seed456-dev883
+20:26:48 already done: 7
+20:26:48 finished: 27
+20:27:42 output size 1.6 GB (Kaggle keeps about 20 GB)
+20:27:42 ALL REQUESTED JOBS ARE FINISHED
+05:02:19 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+05:02:19 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+05:02:19 first session: no earlier follow-up output attached
+05:02:40 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 19.3 GB
+05:02:45 inputs are valid (45 A1 checks, plus B1 and B2)
+05:02:57 probes ready; every IFEval checker runs
+05:03:21 34 jobs, 34 already done; 11.0 h left in this session
+05:03:21 already done: 34
+05:04:15 output size 1.6 GB (Kaggle keeps about 20 GB)
+05:04:15 ALL REQUESTED JOBS ARE FINISHED

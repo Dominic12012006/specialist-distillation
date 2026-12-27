@@ -50,3 +50,7 @@ runs/*/*
 !runs/*/README.md
 audit_results/*.zip
 
+
+# Follow-up download: the raw log shows a personal Kaggle account name (run_log_redacted.txt is committed); "(1)" is a duplicate download
+results/followup/run_log.txt
+results/followup/*([0-9]).*
