@@ -1,0 +1,361 @@
+{
+  "ok": true,
+  "n_checks": 15,
+  "checks": [
+    {
+      "check": "every trained arm has seeds 42, 123, 456; every arm scored 883 questions",
+      "ok": true,
+      "detail": "['A0_fewshot', 'A0_zeroshot', 'A1', 'B1_full', 'B1_size_matched', 'B2', 'L0', 'L1', 'L2']"
+    },
+    {
+      "check": "gate_1.5b: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "gate_1.5b: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "gate_1.5b: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "language_sweep: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "language_sweep: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "language_sweep: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A1 and B2 values are identical to results/B2/b2_results.json (dev883)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "correct counts on dev883 are possible given the recorded dev200 counts (dev200 is a subset)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "unanswered-question diagnosis: ids, patterns and counts agree with the answered rates and accuracies",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "diagnosis_a1_b2.json equals the A1 and B2 entries of the results file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "probes: 541 IFEval prompts and 500 SQuAD questions per run, same token limit, possible counts, EM <= F1",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "probes: three seeds for every trained arm, one run for the base model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "status.json: all 27 L0-L2 jobs and 7 reference probes are finished, none failed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sealed test: no evaluation read, no violation, file unchanged",
+      "ok": true,
+      "detail": "{'exclusion_fingerprints_only': 1}"
+    }
+  ],
+  "not_run": {
+    "gate_3b": [
+      "A1 vs B1_size_matched",
+      "A1 vs B1_full",
+      "A1 vs A0_fewshot"
+    ],
+    "x3_factorial": [
+      "X3_selection_only vs A1",
+      "X3_weighting_only vs A1",
+      "B2 vs X3_weighting_only",
+      "B2 vs X3_selection_only"
+    ],
+    "ablations": [
+      "X1_no_domain vs A1",
+      "X2_no_tools vs A1",
+      "X4_unverified vs A1",
+      "X5_staged vs A1"
+    ],
+    "language_sweep": [
+      "L3 vs L0",
+      "L4 vs L0"
+    ],
+    "composition": [
+      "C1 vs L2",
+      "C2 vs L2",
+      "C3 vs L2"
+    ],
+    "double_steps": [
+      "A6_double_steps vs A1"
+    ],
+    "quantization": [
+      "A1_Q8_0 vs A1",
+      "A1_Q4_K_M vs A1"
+    ]
+  },
+  "post_hoc_seed_spread": [
+    {
+      "comparison": "A1 - B1_size_matched",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0974,
+        0.1019,
+        0.0849
+      ],
+      "seed_t_low": 0.0729,
+      "seed_t_high": 0.1166,
+      "detectable_80pct": 0.0388
+    },
+    {
+      "comparison": "A1 - B1_full",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0374,
+        0.0306,
+        0.0113
+      ],
+      "seed_t_low": -0.0071,
+      "seed_t_high": 0.06,
+      "detectable_80pct": 0.0424
+    },
+    {
+      "comparison": "B2 - B1_size_matched",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.1076,
+        0.0929,
+        0.1087
+      ],
+      "seed_t_low": 0.0811,
+      "seed_t_high": 0.125,
+      "detectable_80pct": 0.04
+    },
+    {
+      "comparison": "B2 - B1_full",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0476,
+        0.0215,
+        0.0351
+      ],
+      "seed_t_low": 0.0024,
+      "seed_t_high": 0.0671,
+      "detectable_80pct": 0.0434
+    },
+    {
+      "comparison": "A1 - B1_size_matched",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0951,
+        0.0929,
+        0.0804
+      ],
+      "seed_t_low": 0.0698,
+      "seed_t_high": 0.1092,
+      "detectable_80pct": 0.0386
+    },
+    {
+      "comparison": "A1 - B1_full",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0294,
+        0.0227,
+        0.0057
+      ],
+      "seed_t_low": -0.0112,
+      "seed_t_high": 0.0497,
+      "detectable_80pct": 0.0421
+    },
+    {
+      "comparison": "B2 - B1_size_matched",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0951,
+        0.0883,
+        0.0974
+      ],
+      "seed_t_low": 0.0819,
+      "seed_t_high": 0.1053,
+      "detectable_80pct": 0.0391
+    },
+    {
+      "comparison": "B2 - B1_full",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0294,
+        0.0181,
+        0.0227
+      ],
+      "seed_t_low": 0.0092,
+      "seed_t_high": 0.0376,
+      "detectable_80pct": 0.0432
+    },
+    {
+      "comparison": "L1 - L0",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0011,
+        0.0011,
+        -0.0238
+      ],
+      "seed_t_low": -0.0422,
+      "seed_t_high": 0.0263,
+      "detectable_80pct": 0.0202
+    },
+    {
+      "comparison": "L2 - L0",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0227,
+        -0.0091,
+        0.0034
+      ],
+      "seed_t_low": -0.034,
+      "seed_t_high": 0.0453,
+      "detectable_80pct": 0.0197
+    },
+    {
+      "comparison": "A1 - L0",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0102,
+        0.0011,
+        -0.0113
+      ],
+      "seed_t_low": -0.0268,
+      "seed_t_high": 0.0268,
+      "detectable_80pct": 0.0202
+    },
+    {
+      "comparison": "L1 - L0",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0068,
+        -0.0011,
+        -0.0227
+      ],
+      "seed_t_low": -0.0379,
+      "seed_t_high": 0.0175,
+      "detectable_80pct": 0.0197
+    },
+    {
+      "comparison": "L2 - L0",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.017,
+        -0.0113,
+        0.0068
+      ],
+      "seed_t_low": -0.0315,
+      "seed_t_high": 0.0398,
+      "detectable_80pct": 0.0192
+    },
+    {
+      "comparison": "A1 - L0",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0068,
+        -0.0057,
+        -0.0091
+      ],
+      "seed_t_low": -0.0234,
+      "seed_t_high": 0.0181,
+      "detectable_80pct": 0.0194
+    }
+  ],
+  "retention_95pct": {
+    "accuracy": {
+      "threshold": 0.4053,
+      "means": {
+        "L0": 0.4209,
+        "L1": 0.413,
+        "L2": 0.4266
+      },
+      "kept": [
+        "L0",
+        "L1",
+        "L2"
+      ]
+    },
+    "verified_trajectory": {
+      "threshold": 0.3945,
+      "means": {
+        "L0": 0.4111,
+        "L1": 0.4009,
+        "L2": 0.4153
+      },
+      "kept": [
+        "L0",
+        "L1",
+        "L2"
+      ]
+    },
+    "ifeval_prompt_strict": {
+      "threshold": 0.3793,
+      "means": {
+        "L0": 0.337,
+        "L1": 0.4473,
+        "L2": 0.4498
+      },
+      "kept": [
+        "L1",
+        "L2"
+      ]
+    },
+    "ifeval_instruction_strict": {
+      "threshold": 0.4796,
+      "means": {
+        "L0": 0.446,
+        "L1": 0.5524,
+        "L2": 0.5476
+      },
+      "kept": [
+        "L1",
+        "L2"
+      ]
+    },
+    "squad_em": {
+      "threshold": 0.6555,
+      "means": {
+        "L0": 0.4227,
+        "L1": 0.5807,
+        "L2": 0.47
+      },
+      "kept": []
+    },
+    "squad_f1": {
+      "threshold": 0.7621,
+      "means": {
+        "L0": 0.6483,
+        "L1": 0.7522,
+        "L2": 0.6741
+      },
+      "kept": []
+    }
+  },
+  "not_verifiable_here": [
+    "bootstrap intervals (no per-question scores)",
+    "IFEval and SQuAD scores (no answers)",
+    "training logs and data of L0-L2"
+  ]
+}
