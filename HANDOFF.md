@@ -642,3 +642,15 @@ Read `README.md`, then `PROJECT_COMPLETION_STATUS.md`. Do not start from Section
 - **Gate M9 has not passed**, so the logit-level arms (A2-A6) stay on hold.
 - **Sealed test:** never opened.
 - **Next:** (1) download the per-question scores and traces from Kaggle; (2) diagnose why about 15% of questions get no final answer; (3) evaluate the teacher (T0); (4) decide whether to change the recipe; (5) freeze and open the sealed test once.
+
+## 22. Update after the first follow-up run (27 December 2026; supersedes the findings and "Next" of Section 21)
+
+Read `README.md`, then `results/followup/FOLLOWUP_ANALYSIS.md`, then `PROJECT_COMPLETION_STATUS.md`.
+
+- **New and complete:** all arms on the 883 dev questions; L0, L1, L2 (0, 250, 1,000 language examples) with IFEval and SQuAD probes; diagnosis of unanswered questions.
+- **Gate M9 still not passed.** A1 beats B1 size-matched (+9.5 points, supported) but not B1 full (+2.6, 95% CI -0.3 to +5.6). Do not write "A1 beats human supervision" without saying which B1, and do not call A1 and B1 full equal.
+- **RQ3 so far:** no detectable effect of the language core on FinQA accuracy. It protects IFEval (250 examples are enough; exploratory statistics) but not SQuAD. No tested size meets the N* definition of Section 11.3.
+- **Unanswered questions:** mostly repeated calls. Only about 1% had the right result, so they do not hide accuracy. The language core is not the cause.
+- **Not run:** L3 (data build stopped at 968 of 970 examples), C1-C3, X1-X5, 3B student, confidence, typos, quantization, T0, sealed test.
+- **Sealed test:** never evaluated. Its questions were read only to exclude overlapping training text; "never opened" in Section 21 should be read that way.
+- **Next:** see `PROJECT_COMPLETION_STATUS.md` Section 7.

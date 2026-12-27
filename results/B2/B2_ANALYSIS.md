@@ -1,5 +1,7 @@
 # B2 analysis: what the results establish
 
+> **Update, 27 December 2026:** B1 has since been scored on all 883 questions. There B2 beats B1 size-matched (+10.3 points, supported) but not B1 full (+3.5, not supported). The unanswered questions have been diagnosed too. See `../followup/FOLLOWUP_ANALYSIS.md`. The text below describes the results as of 26 December.
+
 Numbers come from `b2_results.json` and are checked in `b2_audit.json`. "Supported" uses the rule fixed before the run: at least 100 questions, three seeds per trained arm, every per-seed Holm-corrected sign test below 0.05, and a bootstrap interval that excludes zero.
 
 ## Answer
