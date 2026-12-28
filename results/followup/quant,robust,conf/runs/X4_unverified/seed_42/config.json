@@ -1,0 +1,56 @@
+{
+  "digest": "1e6c89a0d7753d0894b06212e380ae11fa668aa6266efc95a38d739fc100c3ba",
+  "arm": "X4_unverified",
+  "seed": 42,
+  "config": {
+    "arm": "X4_unverified",
+    "seed": 42,
+    "recipe": "A1 with unfiltered teacher trajectories (same number, verifier ignored)",
+    "training": {
+      "method": "LoRA",
+      "precision": "auto",
+      "epochs": 3,
+      "micro_batch": 2,
+      "grad_accum": 8,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "eval_every": 25,
+      "save_every": 25,
+      "keep_last": 2,
+      "time_budget_s": 32400,
+      "lora": {
+        "r": 32,
+        "alpha": 64,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "student": "Qwen/Qwen2.5-1.5B-Instruct",
+      "seed": 42,
+      "max_seq_len": 3072
+    },
+    "data": {
+      "train_file": "X4_unverified_train.jsonl",
+      "val_file": "X4_unverified_val.jsonl",
+      "train_sha256": "a74dfc4272a226d79936faeada3e17ccb4f67984cf551b649ed8521a07fc143b",
+      "val_sha256": "ba0df81700233dba5678f217f159e0150c9e5bda61ab0f54f19cec4f1ad8c755",
+      "n_train_examples": 1788,
+      "n_val_examples": 106
+    },
+    "protocol_digest": "3fc3462fb6d163bbaa641f717891678bbe053e8bffc1387196a049e9814dfa11",
+    "followup": {
+      "loss": "uniform",
+      "initial_adapter": null,
+      "initial_adapter_sha256": null
+    }
+  }
+}

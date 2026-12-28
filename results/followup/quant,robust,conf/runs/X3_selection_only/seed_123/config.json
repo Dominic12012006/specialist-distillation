@@ -1,0 +1,56 @@
+{
+  "digest": "85ec069d87635d536d25e185b9d2ab5c9fc6329f6b7a4e304745b51a095bd45c",
+  "arm": "X3_selection_only",
+  "seed": 123,
+  "config": {
+    "arm": "X3_selection_only",
+    "seed": 123,
+    "recipe": "B2's selected trajectories, A1's uniform loss (B2 without weighting)",
+    "training": {
+      "method": "LoRA",
+      "precision": "auto",
+      "epochs": 3,
+      "micro_batch": 2,
+      "grad_accum": 8,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "eval_every": 25,
+      "save_every": 25,
+      "keep_last": 2,
+      "time_budget_s": 32400,
+      "lora": {
+        "r": 32,
+        "alpha": 64,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "student": "Qwen/Qwen2.5-1.5B-Instruct",
+      "seed": 123,
+      "max_seq_len": 3072
+    },
+    "data": {
+      "train_file": "b2_train.jsonl",
+      "val_file": "b2_val.jsonl",
+      "train_sha256": "55d2177ffbd1d682068ee0c6b47a88c566fd9a29022e1236e30b3bb7e2d12bb5",
+      "val_sha256": "8cbe961e2674c7bc88d2fdd7929488f70431d489189dfa4eadfe4ff37bbc398e",
+      "n_train_examples": 1800,
+      "n_val_examples": 93
+    },
+    "protocol_digest": "3fc3462fb6d163bbaa641f717891678bbe053e8bffc1387196a049e9814dfa11",
+    "followup": {
+      "loss": "uniform",
+      "initial_adapter": null,
+      "initial_adapter_sha256": null
+    }
+  }
+}

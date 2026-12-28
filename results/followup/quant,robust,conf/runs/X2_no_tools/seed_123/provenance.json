@@ -1,0 +1,7 @@
+{
+  "arm": "X2_no_tools",
+  "seed": 123,
+  "student": "Qwen/Qwen2.5-1.5B-Instruct",
+  "config_digest": "eb4e297265675cd647e41ec1f846a8394b032e1cfdddb6def729654d2c155bb4",
+  "adapter_sha256": "4a09713aff9e2ce27b14100a805df56f781101385f8014d88c30b8edbf5f92d8"
+}

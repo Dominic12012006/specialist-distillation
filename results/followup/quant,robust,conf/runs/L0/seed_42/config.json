@@ -1,0 +1,56 @@
+{
+  "digest": "64baed4e7b83c21ba2b59d6e0a46868ecc1814d635aa8585e196b59e9fc6c1cf",
+  "arm": "L0",
+  "seed": 42,
+  "config": {
+    "arm": "L0",
+    "seed": 42,
+    "recipe": "A1 with 0 language-core training examples",
+    "training": {
+      "method": "LoRA",
+      "precision": "auto",
+      "epochs": 3,
+      "micro_batch": 2,
+      "grad_accum": 8,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "eval_every": 25,
+      "save_every": 25,
+      "keep_last": 2,
+      "time_budget_s": 32400,
+      "lora": {
+        "r": 32,
+        "alpha": 64,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "student": "Qwen/Qwen2.5-1.5B-Instruct",
+      "seed": 42,
+      "max_seq_len": 3072
+    },
+    "data": {
+      "train_file": "L0_train.jsonl",
+      "val_file": "L0_val.jsonl",
+      "train_sha256": "2df2c35abae99e3880690252494401e479068152cffe642e42e81954a7451bc0",
+      "val_sha256": "c47d6a9b19e87f6805cebb72cf70b74e9c69102aae198cfcab2acf0f2069c722",
+      "n_train_examples": 665,
+      "n_val_examples": 93
+    },
+    "protocol_digest": "3fc3462fb6d163bbaa641f717891678bbe053e8bffc1387196a049e9814dfa11",
+    "followup": {
+      "loss": "uniform",
+      "initial_adapter": null,
+      "initial_adapter_sha256": null
+    }
+  }
+}

@@ -55,3 +55,4 @@ audit_results/*.zip
 results/followup/run_log.txt
 results/followup/*([0-9]).*
 results/followup/ablations_results/run_log.txt
+results/followup/quant,robust,conf/run_log.txt

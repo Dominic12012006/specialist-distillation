@@ -1,0 +1,10 @@
+{
+  "type": "Q8_0",
+  "llama_cpp": "b13718",
+  "file_bytes": 1646579232,
+  "f16_bytes": 3093669024,
+  "sha256": "825d452af4bd07389c304b75ba8d5a1a283ecbe35518d7930165fb493bd7f4a2",
+  "requests_timed": 3283,
+  "note": "speed on the Kaggle GPU with parallel requests; NOT the laptop latency",
+  "generated_tokens_per_second_per_slot": 15.25
+}

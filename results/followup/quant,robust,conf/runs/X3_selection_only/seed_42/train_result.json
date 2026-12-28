@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "total_steps": 338,
+  "start_step": 0,
+  "final_val_loss": 0.8763684887513795,
+  "precision": "fp16",
+  "n_train": 1799,
+  "n_val": 93,
+  "supervised_tokens": 265271,
+  "total_tokens": 1120961,
+  "elapsed_s": 4549.9,
+  "dropped": [
+    {
+      "id": "a1-domain-PPG/2011/page_28.pdf-3",
+      "layer": "domain_reasoning",
+      "reason": "too_long",
+      "n_tokens": 3496
+    }
+  ],
+  "digest": "c9c7ec5a673d7a9d79d7ba879cd5c175521d3921282093cc9aff608c7b99ca66"
+}

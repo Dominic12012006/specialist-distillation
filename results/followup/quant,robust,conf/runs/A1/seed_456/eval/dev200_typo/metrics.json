@@ -1,0 +1,79 @@
+{
+  "n_questions": 200,
+  "accuracy": {
+    "all_dev_strict": {
+      "correct": 76,
+      "n": 200,
+      "accuracy": 0.38,
+      "wilson95": [
+        0.3156,
+        0.4489
+      ]
+    },
+    "all_dev_lenient": {
+      "correct": 76,
+      "n": 200,
+      "accuracy": 0.38,
+      "wilson95": [
+        0.3156,
+        0.4489
+      ]
+    },
+    "label_clean_strict": {
+      "correct": 73,
+      "n": 177,
+      "accuracy": 0.4124,
+      "wilson95": [
+        0.3425,
+        0.4861
+      ]
+    },
+    "label_clean_lenient": {
+      "correct": 73,
+      "n": 177,
+      "accuracy": 0.4124,
+      "wilson95": [
+        0.3425,
+        0.4861
+      ]
+    }
+  },
+  "tool_use": {
+    "any_tool_call_rate": 1.0,
+    "tool_selection_ok_rate": 0.84,
+    "search_first_rate": 1.0,
+    "call_validity_rate": 1.0,
+    "call_execution_success_rate": 0.9966,
+    "malformed_episode_rate": 0.0,
+    "mean_retrieval_operand_coverage": 0.7862,
+    "calc_result_matches_gold_rate": 0.43,
+    "fully_verified_trajectory_rate": 0.375,
+    "strict_format_marker_rate": 0.83,
+    "answered_rate": 0.83,
+    "mean_calls_per_question": 2.935
+  },
+  "error_taxonomy": {
+    "correct": 76,
+    "calculation_wrong": 42,
+    "retrieval_miss": 37,
+    "max_turns_no_answer": 34,
+    "final_answer_mismatch": 9,
+    "tool_execution_error": 2
+  },
+  "failure_taxonomy": {
+    "verified_correct": 75,
+    "correct_answer_unverified_trajectory": 1,
+    "tool_protocol_failure": 2,
+    "no_final_answer": 34,
+    "formatting_failure": 0,
+    "never_called_calculate": 0,
+    "retrieval_failure": 37,
+    "correct_calculation_wrong_final_answer": 9,
+    "incorrect_operands": 23,
+    "incorrect_formula": 17,
+    "incorrect_calculation": 2
+  },
+  "arm": "A1/seed_456",
+  "eval_digest": "4403dd23b9bb4a17b64439cefcd232e7d9289150156343264d0209f780196958",
+  "n_traces": 200
+}

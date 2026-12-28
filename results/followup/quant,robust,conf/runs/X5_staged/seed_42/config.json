@@ -1,0 +1,56 @@
+{
+  "digest": "61d4fd97127300c42db01e2288870aa4e544841a786452d421c59d84f6a587c8",
+  "arm": "X5_staged",
+  "seed": 42,
+  "config": {
+    "arm": "X5_staged",
+    "seed": 42,
+    "recipe": "staged: language + domain first (= X2), then the tool layer",
+    "training": {
+      "method": "LoRA",
+      "precision": "auto",
+      "epochs": 3,
+      "micro_batch": 2,
+      "grad_accum": 8,
+      "lr": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "eval_every": 25,
+      "save_every": 25,
+      "keep_last": 2,
+      "time_budget_s": 32400,
+      "lora": {
+        "r": 32,
+        "alpha": 64,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "student": "Qwen/Qwen2.5-1.5B-Instruct",
+      "seed": 42,
+      "max_seq_len": 3072
+    },
+    "data": {
+      "train_file": "X5_staged_train.jsonl",
+      "val_file": "X5_staged_val.jsonl",
+      "train_sha256": "6e1b2a08a9b4388fcd4920d37db9766842b92186a65c0dfe9acd2ff328bfed42",
+      "val_sha256": "ffd61533179381997ffa13d5aa451625c6d4305d2b429aa04914ec74d6faf774",
+      "n_train_examples": 290,
+      "n_val_examples": 10
+    },
+    "protocol_digest": "3fc3462fb6d163bbaa641f717891678bbe053e8bffc1387196a049e9814dfa11",
+    "followup": {
+      "loss": "uniform",
+      "initial_adapter": "X2_no_tools",
+      "initial_adapter_sha256": "5e73bc72c99f1b11f84b65a0bb3b117635529c06eefd0d325037db10dd335eca"
+    }
+  }
+}

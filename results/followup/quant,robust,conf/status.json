@@ -1,0 +1,41 @@
+{
+  "finished": [
+    "quant-1.5b-A1-seed42-dev883",
+    "quant-1.5b-A1-seed123-dev883",
+    "quant-1.5b-A1-seed456-dev883",
+    "eval-1.5b-A0_fewshot-baseline-dev200_typo",
+    "eval-1.5b-A1-seed42-dev200_typo",
+    "eval-1.5b-A1-seed123-dev200_typo",
+    "eval-1.5b-A1-seed456-dev200_typo",
+    "eval-1.5b-B2-seed42-dev200_typo",
+    "eval-1.5b-B2-seed123-dev200_typo",
+    "eval-1.5b-B2-seed456-dev200_typo",
+    "eval-1.5b-B1_full-seed42-dev200_typo",
+    "eval-1.5b-B1_full-seed123-dev200_typo",
+    "eval-1.5b-B1_full-seed456-dev200_typo",
+    "eval-1.5b-B1_size_matched-seed42-dev200_typo",
+    "eval-1.5b-B1_size_matched-seed123-dev200_typo",
+    "eval-1.5b-B1_size_matched-seed456-dev200_typo",
+    "calibrate-1.5b-A1-seed42",
+    "calibrate-1.5b-A1-seed123",
+    "calibrate-1.5b-A1-seed456",
+    "calibrate-1.5b-B2-seed42",
+    "calibrate-1.5b-B2-seed123",
+    "calibrate-1.5b-B2-seed456",
+    "calibrate-1.5b-B1_full-seed42",
+    "calibrate-1.5b-B1_full-seed123",
+    "calibrate-1.5b-B1_full-seed456",
+    "calibrate-1.5b-B1_size_matched-seed42",
+    "calibrate-1.5b-B1_size_matched-seed123",
+    "calibrate-1.5b-B1_size_matched-seed456"
+  ],
+  "already done": [
+    "eval-1.5b-A0_fewshot-baseline-dev883",
+    "eval-1.5b-B1_full-seed42-dev883",
+    "eval-1.5b-B1_full-seed123-dev883",
+    "eval-1.5b-B1_full-seed456-dev883",
+    "eval-1.5b-B1_size_matched-seed42-dev883",
+    "eval-1.5b-B1_size_matched-seed123-dev883",
+    "eval-1.5b-B1_size_matched-seed456-dev883"
+  ]
+}
