@@ -1,5 +1,7 @@
 # Follow-up analysis: human-data gate and language core
 
+> **Update, 28 December 2026:** the ablations X1-X5 have run, and the traces and probe replies are now available. See `ablations/ABLATION_ANALYSIS.md`. Two statements below need correcting. (1) The SQuAD drop is mostly longer answers; a loss of reading comprehension is not shown. (2) Stopping the loops alone would gain about 0.2 points, but answering those questions another way could gain up to about 2.5. The text below describes the results as of 27 December.
+
 Run on Kaggle on 26-27 December 2026. Numbers come from `followup_results.json` and are checked in `followup_audit.json` (15 of 15 checks pass). All results are on FinQA **development** questions with the 1.5B student.
 
 "Supported" uses the project rule: three seeds, every per-seed Holm-corrected sign test below 0.05, and a 95% bootstrap interval that excludes zero. The comparisons and correction families for FinQA were fixed in the code before the run. The probe statistics were **not** planned and are marked exploratory.

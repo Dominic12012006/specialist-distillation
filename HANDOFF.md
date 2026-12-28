@@ -93,6 +93,8 @@ The student later added: first do logit-level (vertical, domain) distillation on
 - **H2.** Each layer earns its place: removing the language core, domain knowledge or tool layer measurably hurts.
 - **H3.** A compact language core is enough, and the staged recipe beats fine-tuning on domain data alone.
 
+**Standing on 28 December 2026 (development data, 1.5B; details in Section 23).** RQ1 partly supported · RQ2 supported · RQ3 partly answered · RQ4 open except accuracy · H1 untested · H2 not supported as stated (true for the tool layer only) · H3 staging half not supported, compact-core half mixed. The hypotheses above are kept as originally written.
+
 ---
 
 ## 5. The framework (five stages)
@@ -654,3 +656,18 @@ Read `README.md`, then `results/followup/FOLLOWUP_ANALYSIS.md`, then `PROJECT_CO
 - **Not run:** L3 (data build stopped at 968 of 970 examples), C1-C3, X1-X5, 3B student, confidence, typos, quantization, T0, sealed test.
 - **Sealed test:** never evaluated. Its questions were read only to exclude overlapping training text; "never opened" in Section 21 should be read that way.
 - **Next:** see `PROJECT_COMPLETION_STATUS.md` Section 7.
+
+## 23. Update after the ablations (28 December 2026; supersedes the findings, "Not run" and "Next" of Section 22)
+
+Read `README.md`, then `results/followup/ablations/ABLATION_ANALYSIS.md`, then `docs/PAPER_READINESS.md`.
+
+- **New and complete:** X1, X2, both X3 variants, X4 and X5, three seeds each, on the 883 dev questions. They are changes to A1; the "full framework" F was never defined.
+- **X5 is the reverse of Section 11.2.** A1 is mixed, so X5 tests staged training against it.
+- **Tool layer:** the only supported effect (X2 − A1 = −41.4 points).
+- **Domain layer, verification, staging, selection:** no detectable effect. Do not write "has no effect" or "is unnecessary". X4 is a weak test of verification (208 of 300 trajectories were valid).
+- **Weighted loss:** +1.2 points with and without selection, not supported. Do not make it the method because it has the highest development score.
+- **Loops:** present without the domain layer (X1) and without the language layer (L0). The teacher's tool trajectories are the main suspect, by elimination only. After a repeated identical call, 93-97% of questions are never answered.
+- **Two corrections to Section 22.** The SQuAD drop is mostly longer answers, not shown to be lost comprehension. A fallback for unanswered questions could add up to about 2.5 points, not 0.2; the 0.2 is for stopping alone.
+- **Data:** traces, scores and logs of the follow-up and ablations are in `results/followup/ablations_results/` on the author's machine only (git-ignored). Back them up. A1's and B2's per-question scores are still on Kaggle.
+- **Not run:** T0, 3B student, L3, L4, C1-C3, confidence, typos, quantization, second domain, sealed test (never evaluated).
+- **Next:** `PROJECT_COMPLETION_STATUS.md` Section 7.

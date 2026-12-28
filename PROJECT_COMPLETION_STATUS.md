@@ -1,4 +1,4 @@
-# Project Completion Status: where we are (27 December 2026)
+# Project Completion Status: where we are (28 December 2026)
 
 This is the single up-to-date answer to "what is done, what is not, and what comes next". It supersedes the "NOT RUN" statements in `PROJECT_STATUS.md`, `A1_REMAINING_WORK.md` and `A1_COMPLETION_REPORT.md` (those were written before the full-scale Kaggle run).
 Legend: ✅ done and evidenced · 🟡 partly done / needs a follow-up · ❌ not done · ⛔ blocked by a decision or a failed gate.
@@ -8,12 +8,13 @@ Evidence tags: **[V]** verified in this repository (tests or re-derivation) · *
 
 ## 1. Summary
 
-- **Complete:** A0, A1, B1 and B2 on all 883 dev questions, and the language-core sweep L0-L2 with IFEval and SQuAD probes. 3 seeds for every trained arm.
+- **Complete:** A0, A1, B1 and B2 on all 883 dev questions, the language-core sweep L0-L2 with IFEval and SQuAD probes, and the ablations X1-X5. 3 seeds for every trained arm.
 - **A1 clearly beats the untrained model** (0.388 vs 0.030 zero-shot and 0.110 few-shot; supported).
 - **A1 beats size-matched human supervision but not the full human set** (dev883: +0.095, supported; +0.026, CI -0.003 to +0.056, not supported). Gate M9 needs both, so it has **not passed**.
-- **The language core has no detectable effect on FinQA accuracy** (0 examples: 0.421; A1: 0.421). It does protect IFEval, where 250 examples are enough; no tested size protects SQuAD.
+- **Only the tool layer has a supported effect in the ablations** (X2 without it: 0.007 vs 0.421). Domain layer, verification, staging, selection and weighting: not supported.
+- **The language core has no detectable effect on FinQA accuracy** (0 examples: 0.421; A1: 0.421). It does protect IFEval, where 250 examples are enough; no tested size protects the SQuAD scores, but that drop is mostly longer answers (exploratory).
 - **B2 does not beat A1** beyond noise: 0.429 vs 0.421, +0.008 (95% CI -0.007 to +0.023; not supported). It does not pass the M9 gate either.
-- **Not done:** the teacher's own score (T0), all ablations, L3/L4 and C1-C3, the logit-level arms, the 3B student, calibration, robustness, deployment, the second domain and the paper.
+- **Not done:** the teacher's own score (T0), L3/L4 and C1-C3, the logit-level arms, the 3B student, calibration, robustness, deployment, the second domain and the paper.
 - **The sealed test set has not been evaluated.** The pipeline read its questions only to keep overlapping text out of training (logged).
 
 | Experiment | State |
@@ -22,8 +23,9 @@ Evidence tags: **[V]** verified in this repository (tests or re-derivation) · *
 | B2 | ✅ complete (dev883; dev200 secondary) |
 | Non-answer diagnosis | ✅ complete (dev883, all arms) |
 | L0, L1, L2 with IFEval and SQuAD probes | ✅ complete (dev883) |
+| X1-X5 (both X3 variants), 18 trained runs | ✅ complete (dev883) |
 | L3 | ❌ attempted; its training data could not be built (968 of 970 examples found) |
-| X1–X5, C1–C3, Q1–Q2, 3B student, calibration, typos | **pending**: notebook ready, not started |
+| C1–C3, Q1–Q2, 3B student, calibration, typos | **pending**: notebook ready, not started |
 | T0, sealed test | **pending**: needed to close the current claims |
 | L4, A6, D2 | **proposed**: not started |
 | A2–A5 (logit-level) | **proposed, blocked** by gate M9 |
@@ -64,6 +66,19 @@ Evidence tags: **[V]** verified in this repository (tests or re-derivation) · *
 | A1 (1,136) | 0.421 ± 0.008 | 0.408 ± 0.008 | 0.833 ± 0.042 | 0.455 ± 0.006 | 0.669 ± 0.037 |
 
 Interpretation and limits: `results/followup/FOLLOWUP_ANALYSIS.md`.
+
+### Ablations (dev883) [R, audited from the traces: `results/followup/ablations/ablation_audit.json`]
+
+| Arm | Accuracy, strict | Verified trajectory | Answered | Accuracy − A1 (95% CI) | Evidence |
+|---|---|---|---|---|---|
+| X1 no domain layer | 0.413 ± 0.010 | 0.404 ± 0.010 | 0.842 ± 0.009 | -0.008 (-0.021, +0.007) | not supported |
+| X2 no tool layer | 0.007 ± 0.005 | 0.000 ± 0.000 | 0.997 ± 0.003 | -0.414 (-0.443, -0.384) | **supported** |
+| X3 selection only | 0.418 ± 0.012 | 0.400 ± 0.005 | 0.861 ± 0.017 | -0.003 (-0.019, +0.013) | not supported |
+| X3 weighting only | 0.433 ± 0.009 | 0.421 ± 0.008 | 0.839 ± 0.034 | +0.012 (+0.001, +0.023) | not supported |
+| X4 unverified | 0.405 ± 0.014 | 0.387 ± 0.009 | 0.773 ± 0.076 | -0.016 (-0.033, +0.001) | not supported |
+| X5 staged | 0.407 ± 0.010 | 0.395 ± 0.010 | 0.823 ± 0.033 | -0.014 (-0.030, +0.001) | not supported |
+
+Interpretation: `results/followup/ablations/ABLATION_ANALYSIS.md`.
 
 ### B2 vs A1 (dev883, 3 seeds; mean ± sample std) [R, audited: `results/B2/b2_audit.json`]
 
@@ -114,6 +129,7 @@ Total GPU training time was about **10.7 hours** (3 × (4,639 + 762 + 7,436) s),
 - ✅ Pilot (smoke scale) A0 vs A1: done and audited.
 - ✅ **Full A1 matrix on dev200: done** (5 arms, 9 trained runs).
 - ✅ **Follow-up, first part, done**: B1 and A0 on dev883, L0-L2 (9 trained runs), 16 language-probe runs, non-answer diagnosis; audited, with analysis and figures in `results/followup/`.
+- ✅ **Ablations X1-X5 done** (18 trained runs), audited from the traces, with analysis and figures in `results/followup/ablations/`.
 - ✅ **B2 done** (3 trained runs; A1 and B2 evaluated on dev883), audited, with report and figures in `results/B2/`.
 
 ---
@@ -124,9 +140,9 @@ B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 11
 
 | # | Issue | Severity | Action |
 |---|---|---|---|
-| 1 | **A1 often fails to produce an answer:** answered rate 0.813 (seed 123: 0.75); ≈ 36 of 200 questions end with no final answer, versus ≈ 0 for B1. Among answered questions A1 scores ≈ 0.48 (derived), above B1_full's 0.385 | Medium (was High) | **Diagnosed 27 Dec 2026.** 67% end by repeating the same call. Only 1.3% had the right result, so making the model stop would add about 0.2 points: it does **not** hide A1's real accuracy. L0 loops as much, so the language core is not the cause. X1 and X2 test the other two layers |
+| 1 | **A1 often fails to produce an answer:** answered rate 0.813 (seed 123: 0.75); ≈ 36 of 200 questions end with no final answer, versus ≈ 0 for B1. Among answered questions A1 scores ≈ 0.48 (derived), above B1_full's 0.385 | Medium (was High) | **Diagnosed 27 Dec 2026.** 67% end by repeating the same call. Only 1.3% had the right result, so making the model stop would add about 0.2 points: it does **not** hide A1's real accuracy. L0 loops as much, so the language core is not the cause. **Update 28 Dec:** X1 loops as much, so the domain layer is not needed either; the teacher's tool trajectories remain the main suspect. B1 full gets 15% of these questions right, so a fallback could add at most about 2.5 points |
 | 2 | **Holm correction is described as "across the whole family" (24 tests) but is implemented per metric (12 tests)** in `a1/experiments.py` / `a1/stats.py` and in the report text. No label changes either way | Medium (a documentation / code mismatch) | Fix the wording or the code (needs your approval to change the harness; offline re-score only) |
-| 3 | Per-run artifacts are not local: scores, traces, `train_result`, training logs, `acceptance_checks.json`, `runs_manifest.json`, `run_log.txt`. The results cannot be cross-checked against logs here | Medium | Copy `a1_final/runs/*` and `a1_final/work/{audit,teacher}` from Kaggle into `runs/` and re-audit. The follow-up run has the same gap: download `followup_results.zip` |
+| 3 | Per-run artifacts are not local: scores, traces, `train_result`, training logs, `acceptance_checks.json`, `runs_manifest.json`, `run_log.txt`. The results cannot be cross-checked against logs here | Medium | **Partly closed 28 Dec 2026:** scores, traces, logs and probe replies of the follow-up and ablation runs are now local and audited. Still missing: the same files for A1 and B2 on dev883 (`b2_smartad/runs/{A1,B2}`) and A1's training logs |
 | 4 | Report cosmetics: p-values print as `0.0`; two evidence reasons run together without a separator | Low | Cosmetic generator fix |
 | 5 | Teacher requests were served by 8 different upstream providers via OpenRouter | Low | Mention as a limitation |
 
@@ -137,8 +153,8 @@ B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 11
 ### 6a. Immediate (finish A1 properly)
 | # | Task | Needs you? | Rough size |
 |---|---|---|---|
-| R1 | Bring the per-run Kaggle artifacts of A1, B2 **and the follow-up** (`followup_results.zip`) locally and re-audit them (issue 3; B2 list in `docs/B2_EXECUTION_NOTES.md` §4) | copy the files | ≈ 1 h |
-| R2 | Diagnose A1's non-answering (issue 1) | – | ✅ done. Whether to change the recipe is still **your decision**; X1 and X2 should come first |
+| R1 | Bring the per-run Kaggle artifacts of A1 and B2 locally (follow-up and ablations: ✅ done) and re-audit them (issue 3; B2 list in `docs/B2_EXECUTION_NOTES.md` §4) | copy the files | ≈ 1 h |
+| R2 | Diagnose A1's non-answering (issue 1) | – | ✅ done. X1 and X2 have run. Whether to change the recipe is still **your decision** |
 | R3 | Fix the Holm description / code and report cosmetics (issues 2, 4); re-score offline | approval | ≈ 1 h |
 | R4 | **T0:** evaluate the teacher on the same 200 dev questions (needed for the "teacher's own score" gate and for H1) | API spend | ≈ 200 questions × ~4 requests ≈ 800 requests, small cost (estimate) |
 | R5 | dev883 | – | ✅ done for every arm |
@@ -156,9 +172,9 @@ B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 11
 | Group | Items | Status |
 |---|---|---|
 | Teacher baseline | **T0** | ❌ (see R4) |
-| SmartAD-style baseline | **B2** | ✅ done (no supported gain over A1) |
+| SmartAD-style baseline | **B2** | ✅ done (no supported gain over A1; X3 separates its two parts) |
 | Logit-level arms | A2, A3, A6 (compute-matched control), A4, A5 | ⛔ blocked by the gate until A1 beats both B1 arms (A6 is not logit-level and is optional in the follow-up notebook); also needs a tokenizer-compatibility check with the teacher |
-| Full framework | row **F** (full framework) not yet added to the tracker; ablations X1–X5 | ❌ |
+| Full framework | row **F** (full framework) not yet added to the tracker; ablations X1–X5 | 🟡 X1-X5 done (as changes to A1); F not defined |
 | Language-core experiment (the headline RQ3) | sweep L0–L4, composition C1–C3, language probes (IFEval, SQuAD, paraphrase/typo) | 🟡 L0-L2 with IFEval and SQuAD done; L3, L4, C1-C3, typos and paraphrases not |
 | Deployment | quantization Q1/Q2 (GGUF), latency and memory on the laptop CPU, calibration (ECE, Brier), risk–coverage, robustness to perturbed inputs | ❌ |
 | Transfer domain | D2 (e.g. AI coding) | ❌ |
@@ -170,30 +186,31 @@ B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 11
 |---|---|
 | RQ2 (tool use learnable by a small model) | **Supported on FinQA dev:** verified trajectories 0.001 (zero-shot) and 0.035 (few-shot) → 0.408 on 883 questions |
 | RQ1 (recipe turns a generalist into a specialist) | Partly: beats the untrained model and size-matched human data; not shown to beat the full human set |
-| RQ3 (how much language core is needed) | **Partly answered.** No effect on FinQA accuracy from 0 to 1,000 examples; 250 are enough for IFEval (exploratory); none was enough for SQuAD, so no tested size meets the full definition. The earlier lead that the language core causes looping is **ruled out as the main cause**: L0 loops as much |
+| RQ3 (how much language core is needed) | **Partly answered.** No effect on FinQA accuracy from 0 to 1,000 examples; 250 are enough for IFEval (exploratory); none was enough for SQuAD, so no tested size meets the full definition. The SQuAD drop is mostly longer answers, so this part of the definition may measure format. The earlier lead that the language core causes looping is **ruled out as the main cause**: L0 loops as much |
 | RQ4 (payoff vs generalist, small fine-tuned model, efficiency, calibration, robustness) | Partly: accuracy vs A0 and B1 done; efficiency, calibration, robustness not |
 | H1 (≥ X% of teacher performance) | Cannot be evaluated: T0 missing |
-| H2 (each layer earns its place) | Language layer: **not supported on FinQA** (no detectable loss without it), though it matters for IFEval. Domain and tool layers: untested (X1, X2) |
-| H3 (staged beats fine-tuning alone) | Compact core: mixed (enough for IFEval, not for SQuAD). Staging: not tested (X5) |
+| H2 (each layer earns its place) | Language layer: **not supported on FinQA** (no detectable loss without it), though it matters for IFEval. **Tool layer: supported** (X2, -41.4 points). Domain layer: no detectable loss (X1). **As stated, H2 is not supported** |
+| H3 (staged beats fine-tuning alone) | Compact core: mixed (enough for IFEval, not for SQuAD). Staging: **not supported** (X5 vs A1: -1.4 points, CI -3.0 to +0.1) |
 
 ---
 
 ## 7. Suggested order from here
-1. **R1** download the per-run Kaggle files, including the probe answers.
-2. **X1-X5** in the follow-up notebook. X1 and X2 test hypothesis H2 and the source of the loops; X3 separates B2's two changes; X5 tests H3.
-3. **3B student** (the plan's main student, and where gate M9 was meant to be decided).
-4. **Confidence, typos, quantization** for RQ4, then laptop speed and memory.
-5. **R7**, then L3 and C1-C3 to complete RQ3.
-6. **R4** evaluate T0 (API), needed for H1.
-7. **C1** choose and freeze the final recipe and open the sealed test once, then **C3** the licensing decision.
-8. Logit-level arms only if the gate passes; then the second domain and the paper.
+1. **R1** download the per-question files of A1 and B2.
+2. **R4** evaluate T0 (API), needed for H1 and as the upper bound.
+3. **3B student** (the plan's main student, and where gate M9 was meant to be decided); ideally also a run on teacher tool trajectories alone.
+4. **C1** choose and freeze the final arms and analysis, and open the sealed test once.
+5. Write the focused paper; **C3** the licensing decision before releasing adapters.
+6. Optional: L3 and C1-C3 (after **R7**), confidence, typos, quantization, second domain. Logit-level arms only if the gate passes.
 
 ### What the paper still needs
+
+`docs/PAPER_READINESS.md` separates what a focused paper needs from optional work. The table below is for the full original plan.
+
 | Section | Missing evidence |
 |---|---|
 | Main result | sealed-test numbers; the 3B student |
 | Teacher retention (H1) | T0 |
-| Ablations (H2, H3) | X1-X5 |
+| Ablations (H2, H3) | done on dev; a run on teacher tool trajectories alone would settle the source of the loops |
 | Language core (RQ3) | L3, C1-C3; a token-matched variant; typo and paraphrase robustness |
 | Deployment (RQ4) | calibration, robustness, 8-bit and 4-bit accuracy, laptop speed and memory |
 | Generality | second domain |
@@ -207,6 +224,8 @@ B2 issues are in `docs/B2_EXECUTION_NOTES.md`. Issue 1 also affects B2: about 11
 | A1/B1 results | `results/A1/` |
 | B2 results, analysis, figures | `results/B2/` (start with `B2_ANALYSIS.md`) |
 | Follow-up results, analysis, figures | `results/followup/` (start with `FOLLOWUP_ANALYSIS.md`) |
+| Ablation results, analysis, figures | `results/followup/ablations/` (start with `ABLATION_ANALYSIS.md`) |
+| What the paper needs | `docs/PAPER_READINESS.md` |
 | B2 run history and corrections | `docs/B2_EXECUTION_NOTES.md` |
 | Final notebook (executed) | `notebooks/A1_FINAL_COMPLETE.ipynb` |
 | How the pipeline works / runs | `docs/A1_NOTEBOOK_GUIDE.md`, `docs/A1_EVALUATION_FRAMEWORK.md` |
