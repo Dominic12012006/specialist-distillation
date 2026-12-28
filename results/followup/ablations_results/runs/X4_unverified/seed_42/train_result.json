@@ -1,0 +1,45 @@
+{
+  "status": "completed",
+  "total_steps": 335,
+  "start_step": 0,
+  "final_val_loss": 0.8157670216571226,
+  "precision": "fp16",
+  "n_train": 1783,
+  "n_val": 106,
+  "supervised_tokens": 262815,
+  "total_tokens": 1115462,
+  "elapsed_s": 5509.7,
+  "dropped": [
+    {
+      "id": "x4-tool-UNP/2014/page_21.pdf-3",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3225
+    },
+    {
+      "id": "x4-tool-APTV/2018/page_36.pdf-3",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3219
+    },
+    {
+      "id": "a1-domain-PPG/2011/page_28.pdf-3",
+      "layer": "domain_reasoning",
+      "reason": "too_long",
+      "n_tokens": 3496
+    },
+    {
+      "id": "x4-tool-ECL/2017/page_85.pdf-2",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3120
+    },
+    {
+      "id": "x4-tool-HII/2015/page_120.pdf-1",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3617
+    }
+  ],
+  "digest": "1e6c89a0d7753d0894b06212e380ae11fa668aa6266efc95a38d739fc100c3ba"
+}

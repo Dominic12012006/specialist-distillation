@@ -1,0 +1,7 @@
+{
+  "arm": "X5_staged",
+  "seed": 456,
+  "student": "Qwen/Qwen2.5-1.5B-Instruct",
+  "config_digest": "e2ad75d01ffce85f77db39bfc8f36a8b034091263cffd994c922afb3bd0d30b3",
+  "adapter_sha256": "d77c86a2725988553e6e5496c4f01b78010ce8ad8af32bbad0f0070dfcc9ddc8"
+}

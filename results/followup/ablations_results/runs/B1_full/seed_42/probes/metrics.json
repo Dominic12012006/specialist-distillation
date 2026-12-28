@@ -1,0 +1,9 @@
+{
+  "ifeval_prompt_strict": 0.3734,
+  "ifeval_instruction_strict": 0.482,
+  "n_ifeval": 541,
+  "squad_em": 0.634,
+  "squad_f1": 0.7674,
+  "n_squad": 500,
+  "max_new_tokens": 512
+}

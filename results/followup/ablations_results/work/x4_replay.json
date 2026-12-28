@@ -1,0 +1,8 @@
+{
+  "examples": 300,
+  "verified": 208,
+  "unverified": 92,
+  "skipped_without_final_answer": {
+    "max_turns_exceeded": 49
+  }
+}

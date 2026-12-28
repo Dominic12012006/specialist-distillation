@@ -1,0 +1,7 @@
+{
+  "stage": "train",
+  "digest": "e3dbc4cbdfef640f2f67e785169ee34c12859d9c3cd008322f47b5ed9417f6a7",
+  "finished_utc": "2026-12-27T14:22:23Z",
+  "n_train": 1510,
+  "total_steps": 284
+}

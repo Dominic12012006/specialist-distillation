@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "total_steps": 267,
+  "start_step": 0,
+  "final_val_loss": 0.9380262410611673,
+  "precision": "fp16",
+  "n_train": 1424,
+  "n_val": 68,
+  "supervised_tokens": 242414,
+  "total_tokens": 685348,
+  "elapsed_s": 2627.2,
+  "dropped": [
+    {
+      "id": "a1-tool-UNP/2014/page_21.pdf-3",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3225
+    },
+    {
+      "id": "a1-tool-HII/2015/page_120.pdf-1",
+      "layer": "tool_trajectory",
+      "reason": "too_long",
+      "n_tokens": 3617
+    }
+  ],
+  "digest": "9efaa2314ac1213866a35eb55190ada0fdd76a35028a9b510ce4caeb2b05da22"
+}
