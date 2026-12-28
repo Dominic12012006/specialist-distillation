@@ -1,5 +1,7 @@
 # Follow-up analysis: human-data gate and language core
 
+> **Update after the reliability run, 28 December 2026:** confidence, typos and quantization have been measured (`reliability/RELIABILITY_ANALYSIS.md`). A1's and B2's per-question correctness is now available, and every planned accuracy interval was recomputed exactly. The findings below are unchanged.
+
 > **Update, 28 December 2026:** the ablations X1-X5 have run, and the traces and probe replies are now available. See `ablations/ABLATION_ANALYSIS.md`. Two statements below need correcting. (1) The SQuAD drop is mostly longer answers; a loss of reading comprehension is not shown. (2) Stopping the loops alone would gain about 0.2 points, but answering those questions another way could gain up to about 2.5. The text below describes the results as of 27 December.
 
 Run on Kaggle on 26-27 December 2026. Numbers come from `followup_results.json` and are checked in `followup_audit.json` (15 of 15 checks pass). All results are on FinQA **development** questions with the 1.5B student.

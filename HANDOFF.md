@@ -93,7 +93,7 @@ The student later added: first do logit-level (vertical, domain) distillation on
 - **H2.** Each layer earns its place: removing the language core, domain knowledge or tool layer measurably hurts.
 - **H3.** A compact language core is enough, and the staged recipe beats fine-tuning on domain data alone.
 
-**Standing on 28 December 2026 (development data, 1.5B; details in Section 23).** RQ1 partly supported · RQ2 supported · RQ3 partly answered · RQ4 open except accuracy · H1 untested · H2 not supported as stated (true for the tool layer only) · H3 staging half not supported, compact-core half mixed. The hypotheses above are kept as originally written.
+**Standing on 28 December 2026 (development data, 1.5B; details in Sections 23 and 24).** RQ1 partly supported · RQ2 supported · RQ3 partly answered · RQ4 partly answered (accuracy, confidence, typos; laptop efficiency open) · H1 untested · H2 not supported as stated (true for the tool layer only) · H3 staging half not supported, compact-core half mixed. The hypotheses above are kept as originally written.
 
 ---
 
@@ -671,3 +671,15 @@ Read `README.md`, then `results/followup/ablations/ABLATION_ANALYSIS.md`, then `
 - **Data:** traces, scores and logs of the follow-up and ablations are in `results/followup/ablations_results/` on the author's machine only (git-ignored). Back them up. A1's and B2's per-question scores are still on Kaggle.
 - **Not run:** T0, 3B student, L3, L4, C1-C3, confidence, typos, quantization, second domain, sealed test (never evaluated).
 - **Next:** `PROJECT_COMPLETION_STATUS.md` Section 7.
+
+## 24. Update after the confidence, typo and quantization run (28 December 2026; adds to Section 23, whose findings stand)
+
+Read `results/followup/reliability/RELIABILITY_ANALYSIS.md`.
+
+- **New and complete:** confidence (A1, B2, both B1), typos on 200 questions (the same arms and A0 few-shot), and A1 in 8-bit and 4-bit. Three seeds per trained arm.
+- **Confidence (exploratory):** A1 is 60.0% right on its most confident half, B1 full 40.9%. All arms are badly overconfident, so do not present the number as a probability.
+- **Typos (exploratory):** A1 −0.3 points, B2 −3.3, B1 about −5. B1 copies the question into its search; A1 writes its own query.
+- **Quantization:** −2.7 points (8-bit) and −3.9 (4-bit), not supported. Do not blame quantization alone: there is no 16-bit llama.cpp control.
+- **Audit gap closed:** all 17 planned accuracy comparisons, including those with A1 and B2, were recomputed exactly. Their dev883 traces are still on Kaggle, and so are the GGUF files.
+- **Data:** `results/followup/quant,robust,conf/` contains the earlier `ablations_results/` download, byte for byte, plus the new runs. Traces, scores and logs are git-ignored: back this folder up.
+- **Not run:** T0, 3B student, L3, L4, C1-C3, a tool-trajectories-only arm, the 16-bit control, laptop measurements, second domain, sealed test (never evaluated).

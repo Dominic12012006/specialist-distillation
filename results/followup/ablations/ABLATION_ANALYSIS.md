@@ -1,5 +1,7 @@
 # Ablation analysis: what each part of the recipe contributes
 
+> **Update after the reliability run, 28 December 2026:** confidence, typos and quantization have been measured (`../reliability/RELIABILITY_ANALYSIS.md`). A1's and B2's per-question correctness is now available, and every planned accuracy interval was recomputed exactly. The findings below are unchanged.
+
 Run on Kaggle on 27-28 December 2026. Numbers come from `../ablations_results/` and are checked in `ablation_audit.json` (23 of 23 checks pass). All results are on the 883 FinQA **development** questions with the 1.5B student and seeds 42, 123 and 456.
 
 "Supported" uses the project rule: three seeds, every per-seed Holm-corrected sign test below 0.05, and a 95% bootstrap interval that excludes zero. The comparisons in sections 1 to 3 were fixed in the code before the run. Everything marked **exploratory** was chosen after seeing the results.

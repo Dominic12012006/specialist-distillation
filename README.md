@@ -4,7 +4,7 @@ Research on training compact, domain-specialist language models to reason over f
 
 **Research question:** Can a 1.5B-parameter student learn useful, verifiable financial reasoning from a larger teacher, and how does verified trajectory distillation compare with supervised training on human gold programs?
 
-**Current status (28 December 2026):** A0, A1, B1, B2, the language-core sweep up to 1,000 examples and the ablations X1–X5 are complete on all 883 FinQA development questions, with three seeds per trained arm. The 3B student, calibration, robustness and quantization runs have not started. The sealed test split has not been evaluated, and the teacher itself has not been scored yet. There is enough for a focused paper draft, but not for submission: see [paper readiness](docs/PAPER_READINESS.md).
+**Current status (28 December 2026):** A0, A1, B1, B2, the language-core sweep up to 1,000 examples and the ablations X1–X5 are complete on all 883 FinQA development questions, with three seeds per trained arm. Confidence, typo and quantization measurements for A1 are complete too. The 3B student has not been run. The sealed test split has not been evaluated, and the teacher itself has not been scored yet. There is enough for a focused paper draft, but not for submission: see [paper readiness](docs/PAPER_READINESS.md).
 
 ## Results at a glance
 
@@ -61,6 +61,23 @@ L0, L1 and L2 are A1 with 0, 250 and 1,000 general-language training examples. A
 
 ![Language-core sweep](https://raw.githubusercontent.com/Dominic12012006/specialist-distillation/main/results/followup/figures/language_core.png)
 
+### Is A1 reliable enough to deploy?
+
+| Arm | Accuracy, all questions | Accuracy on its most confident half | Change with typos (200 questions) |
+| :--- | ---: | ---: | ---: |
+| A1 | 42.1 ± 0.8 | 60.0 ± 2.7 | −0.3 |
+| B2 | 42.9 ± 1.3 | 60.3 ± 1.2 | −3.3 |
+| B1 full | 39.5 ± 0.6 | 40.9 ± 1.8 | −4.8 |
+| B1 size-matched | 32.6 ± 0.4 | 33.3 ± 1.6 | −4.7 |
+
+| A1 version | Size | Strict accuracy | Difference from A1 (95% CI) | Evidence |
+| :--- | ---: | ---: | ---: | :--- |
+| 16-bit | 3.09 GB | 42.1 ± 0.8 | – | – |
+| 8-bit (Q8_0) | 1.65 GB | 39.4 ± 0.6 | −2.7 (−4.4 to −1.1) | not supported |
+| 4-bit (Q4_K_M) | 0.99 GB | 38.2 ± 1.9 | −3.9 (−5.7 to −2.1) | not supported |
+
+![Accuracy by coverage](https://raw.githubusercontent.com/Dominic12012006/specialist-distillation/main/results/followup/reliability/figures/risk_coverage.png)
+
 **Key findings**
 
 - **The tool trajectories carry the recipe.** Without them the model stops calling tools and accuracy falls to 0.7%. No accuracy effect was detected for the domain layer, verification, staging or selection; effects of about 1 to 3 points remain possible.
@@ -72,7 +89,11 @@ L0, L1 and L2 are A1 with 0, 250 and 1,000 general-language training examples. A
 - **SmartAD-style selection and weighting gave no detectable gain over A1.** An effect of 1 to 2 points is still possible.
 - **About 15% of questions get no final answer from A1 and B2.** The model mostly repeats the same call. Removing the domain or the language layer does not stop this, so the teacher's tool trajectories are the main suspect, though no run isolates them. These are mostly hard questions: B1 full answers almost all of them and gets 15% right.
 
-**Reports:** ablation [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/ablations/ABLATION_ANALYSIS.md) · [Kaggle report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/ablations_results/FOLLOWUP_REPORT.md). Follow-up [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/FOLLOWUP_ANALYSIS.md) · [Kaggle report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/FOLLOWUP_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/followup_results.json). B2 [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_ANALYSIS.md) · [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_FINAL_REPORT.md) · [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_EXECUTION_NOTES.md). A1/B1 on 200 questions [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/A1_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/final_results.json).
+- **A1's confidence can rank its answers; the human-data arms' confidence barely can.** It is not a probability: A1 reports about 93% confidence on answers that are right 51% of the time. This is exploratory.
+- **Typos barely affect A1.** B1 copies the question, typos included, into its search, while A1 writes its own query. The accuracy differences do not meet the evidence rule.
+- **Quantized A1 probably loses 3 to 4 points.** The inference software changed as well, so quantization is not isolated as the cause.
+
+**Reports:** reliability [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/reliability/RELIABILITY_ANALYSIS.md). Ablation [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/ablations/ABLATION_ANALYSIS.md) · [Kaggle report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/ablations_results/FOLLOWUP_REPORT.md). Follow-up [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/FOLLOWUP_ANALYSIS.md) · [Kaggle report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/FOLLOWUP_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/followup/followup_results.json). B2 [analysis](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_ANALYSIS.md) · [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/B2/B2_FINAL_REPORT.md) · [execution notes](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_EXECUTION_NOTES.md). A1/B1 on 200 questions [report](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/A1_FINAL_REPORT.md) · [JSON](https://github.com/Dominic12012006/specialist-distillation/blob/main/results/A1/final_results.json).
 
 ## Experimental design
 
@@ -89,7 +110,8 @@ L0, L1 and L2 are A1 with 0, 250 and 1,000 general-language training examples. A
 | T0 | The teacher itself on the same dev questions | Pending (needs the API) |
 | X1–X5 | Layer, selection, weighting, verification and staging ablations | Complete |
 | 3B student | A0, A1 and B1 with the planned main student | Pending: notebook ready |
-| Confidence, typos, quantization | Reliability and deployment measurements for A1 | Pending: notebook ready |
+| Confidence, typos | A1, B2 and both B1 arms | Complete |
+| Quantization | A1 in 8-bit and 4-bit | Accuracy complete; 16-bit llama.cpp control and laptop speed pending |
 | A2–A5 | Logit-level distillation arms | On hold until A1 beats both B1 arms |
 | L4, A6 | 20,000 language examples; A1 with twice the steps | Optional |
 
@@ -174,7 +196,7 @@ cd specialist-distillation
 | :--- | :--- | :--- |
 | [A1_FINAL_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/A1_FINAL_COMPLETE.ipynb) | Final A0/A1/B1 experiment matrix | [A1 notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/A1_NOTEBOOK_GUIDE.md) |
 | [B2_SMARTAD_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/B2_SMARTAD_COMPLETE.ipynb) | Candidate selection, weighted training, and A1/B2 reevaluation (includes corrections made after the run) | [B2 design](https://github.com/Dominic12012006/specialist-distillation/blob/main/docs/B2_DESIGN.md) |
-| [FOLLOWUP_NO_API_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/FOLLOWUP_NO_API_COMPLETE.ipynb) | Experiments that need no teacher API (883-question gate, L0–L2 and X1–X5 have run; the rest is pending) | [Notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/README.md) |
+| [FOLLOWUP_NO_API_COMPLETE.ipynb](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/FOLLOWUP_NO_API_COMPLETE.ipynb) | Experiments that need no teacher API (L3, C1–C3 and the 3B student are still pending) | [Notebook guide](https://github.com/Dominic12012006/specialist-distillation/blob/main/notebooks/README.md) |
 
 1. Import the required notebook into Kaggle and enable internet access and a GPU for model training/evaluation.
 2. Configure Kaggle Secrets: `TEACHER_API_KEY` or `TEACHER_API_KEY_OPENROUTER` for sampling, and `HF_TOKEN` where access to gated datasets or models is required.
@@ -192,6 +214,7 @@ python3 scripts/build_b2_notebook.py
 python3 scripts/build_b2_report.py          # re-audits the B2 results and rebuilds the report
 python3 scripts/build_followup_report.py    # re-audits the follow-up results and rebuilds the tables
 python3 scripts/build_ablation_report.py    # re-audits the ablations and rebuilds the tables
+python3 scripts/build_reliability_report.py # re-audits confidence, typos and quantization
 ```
 
 ## Limitations and next steps
@@ -201,17 +224,18 @@ python3 scripts/build_ablation_report.py    # re-audits the ablations and rebuil
 - X4 is a weak test of verification: 208 of its 300 unfiltered trajectories would have passed anyway.
 - Teacher sampling used mixed upstream providers, and B2 reuses A1 candidates sampled at a different temperature.
 - In the language-core sweep, more data also means more training steps. The two effects cannot be separated.
-- Per-question scores of A1 and B2 have not been downloaded, so the bootstrap intervals of comparisons with them were checked for plausibility, not recomputed.
+- All 17 planned accuracy comparisons were recomputed exactly from per-question scores. The verified-trajectory flags and traces of A1 and B2 are still on Kaggle, so those intervals were only checked for plausibility.
+- Quantized models ran in llama.cpp and A1 in Transformers, without a 16-bit llama.cpp control. Laptop speed and memory are not measured.
 - The original A1 report describes Holm correction across the entire comparison family, whereas the implementation applied it per metric. The aggregate audit found that correcting across all tests would not change the reported evidence labels. B2 uses a single whole-family correction.
 
 **Next, in order:**
 
-1. Download the per-question scores and traces of A1 and B2 from Kaggle.
-2. Evaluate the teacher (T0) on the same questions.
-3. Run the 3B student, and ideally a run on teacher tool trajectories alone.
+1. Evaluate the teacher (T0) on the same questions.
+2. Run the 3B student, and ideally a run on teacher tool trajectories alone.
+3. Download the traces of A1 and B2 from Kaggle.
 4. Freeze the arms and the analysis, then open the sealed test once.
 
-Optional: L3 and C1–C3, confidence, typos, quantization, a second domain.
+Optional: the 16-bit llama.cpp control and laptop speed, L3 and C1–C3, a second domain.
 
 The full list is in the [project status](https://github.com/Dominic12012006/specialist-distillation/blob/main/PROJECT_COMPLETION_STATUS.md).
 
