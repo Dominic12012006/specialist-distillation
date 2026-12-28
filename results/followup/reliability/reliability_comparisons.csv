@@ -1,0 +1,14 @@
+family,reference,arm,metric,difference,ci_low,ci_high,p_holm_42,p_holm_123,p_holm_456,evidence
+quantization (planned),A1,A1_Q8_0,correct_strict,-0.0272,-0.0438,-0.0109,0.094494,0.124955,0.124955,not supported
+quantization (planned),A1,A1_Q4_K_M,correct_strict,-0.0389,-0.0566,-0.0208,0.000704,0.124955,0.024786,not supported
+quantization (planned),A1,A1_Q8_0,trajectory_verified,-0.0294,-0.0453,-0.0143,0.124955,0.044288,0.044288,not supported
+quantization (planned),A1,A1_Q4_K_M,trajectory_verified,-0.0427,-0.06,-0.0249,0.000168,0.124955,0.00464,not supported
+quantization (exploratory),A1_Q8_0,A1_Q4_K_M,correct_strict,-0.0117,-0.0264,0.0034,0.329454,0.870228,0.773392,not supported
+quantization (exploratory),A1,A1_Q8_0,answered,-0.0079,-0.0227,0.006,0.773392,0.870228,0.329454,not supported
+quantization (exploratory),A1,A1_Q4_K_M,answered,0.0774,0.0612,0.094,1.4e-05,0.0,0.0,supported (second arm better)
+typos (exploratory),A1 clean,A1 typo,correct_strict,-0.0033,-0.0317,0.0233,1.0,1.0,1.0,not supported
+typos (exploratory),B2 clean,B2 typo,correct_strict,-0.0333,-0.06,-0.0083,0.866268,1.0,0.588504,not supported
+typos (exploratory),B1_full clean,B1_full typo,correct_strict,-0.0483,-0.085,-0.015,0.19089,0.457028,0.588504,not supported
+typos (exploratory),B1_size_matched clean,B1_size_matched typo,correct_strict,-0.0467,-0.0817,-0.0133,0.03995,0.947752,0.588504,not supported
+typos (exploratory),B1_full typo,A1 typo,correct_strict,0.0483,-0.015,0.1117,0.96468,0.947752,1.0,not supported
+typos (exploratory),B1_size_matched typo,A1 typo,correct_strict,0.1033,0.045,0.165,0.006228,0.245462,0.175584,not supported

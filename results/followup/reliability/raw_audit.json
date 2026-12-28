@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "raw: every earlier run file is byte-identical in the new download; only the session summaries differ",
+      "ok": true,
+      "detail": "373 identical files"
+    },
+    {
+      "check": "raw: 6 quantized and 13 typo runs: answers, correctness, calculator hits and results re-derived from the traces; metrics.json follows from the scores",
+      "ok": true,
+      "detail": "6874 calculate() calls"
+    },
+    {
+      "check": "raw: quantized runs saw the same 883 questions and prompt as every other arm; typo runs share one set of 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: the typo questions are the clean ones passed through the pinned typo function",
+      "ok": true,
+      "detail": "167 of 200 questions changed"
+    },
+    {
+      "check": "raw: correctness in the confidence files equals the scores of both B1 arms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: no job log contains a traceback; llama.cpp never truncated a prompt or an answer to fit its context",
+      "ok": true,
+      "detail": "109 logs"
+    }
+  ],
+  "typo_questions_changed": 167,
+  "first_query_copies_question": {
+    "A1_Q8_0:42:dev883": 0.0,
+    "A1_Q8_0:123:dev883": 0.0,
+    "A1_Q8_0:456:dev883": 0.0,
+    "A1_Q4_K_M:42:dev883": 0.0,
+    "A1_Q4_K_M:123:dev883": 0.0,
+    "A1_Q4_K_M:456:dev883": 0.0,
+    "A0_fewshot:baseline:dev200_typo": 0.0,
+    "A1:42:dev200_typo": 0.0,
+    "A1:123:dev200_typo": 0.0,
+    "A1:456:dev200_typo": 0.0,
+    "B2:42:dev200_typo": 0.0,
+    "B2:123:dev200_typo": 0.0,
+    "B2:456:dev200_typo": 0.0,
+    "B1_full:42:dev200_typo": 0.985,
+    "B1_full:123:dev200_typo": 0.985,
+    "B1_full:456:dev200_typo": 0.985,
+    "B1_size_matched:42:dev200_typo": 0.99,
+    "B1_size_matched:123:dev200_typo": 0.985,
+    "B1_size_matched:456:dev200_typo": 0.985,
+    "B1_full:42:dev883": 1.0,
+    "B1_full:123:dev883": 0.9989,
+    "B1_full:456:dev883": 1.0,
+    "B1_size_matched:42:dev883": 0.9966,
+    "B1_size_matched:123:dev883": 0.9966,
+    "B1_size_matched:456:dev883": 0.9955
+  },
+  "quantized_missing_answers": {
+    "A1_Q8_0:42": {
+      "repeats the same call": 82,
+      "returns to an earlier call": 37,
+      "searches only": 8,
+      "keeps calculating": 5,
+      "malformed tool call": 1
+    },
+    "A1_Q8_0:123": {
+      "repeats the same call": 110,
+      "returns to an earlier call": 48,
+      "searches only": 15,
+      "keeps calculating": 5,
+      "searches again after calculating": 2,
+      "malformed tool call": 1
+    },
+    "A1_Q8_0:456": {
+      "repeats the same call": 115,
+      "returns to an earlier call": 20,
+      "searches only": 8,
+      "keeps calculating": 5,
+      "malformed tool call": 1
+    },
+    "A1_Q4_K_M:42": {
+      "repeats the same call": 40,
+      "returns to an earlier call": 25,
+      "malformed tool call": 3,
+      "keeps calculating": 3,
+      "searches only": 3
+    },
+    "A1_Q4_K_M:123": {
+      "repeats the same call": 47,
+      "returns to an earlier call": 29,
+      "searches only": 7,
+      "keeps calculating": 2,
+      "malformed tool call": 1
+    },
+    "A1_Q4_K_M:456": {
+      "repeats the same call": 50,
+      "returns to an earlier call": 17,
+      "searches only": 3,
+      "keeps calculating": 3,
+      "malformed tool call": 2,
+      "searches again after calculating": 2
+    }
+  },
+  "quantized_repeats_a_call": {
+    "A1_Q8_0:42": 0.1393,
+    "A1_Q8_0:123": 0.1869,
+    "A1_Q8_0:456": 0.1665,
+    "A1_Q4_K_M:42": 0.0895,
+    "A1_Q4_K_M:123": 0.0997,
+    "A1_Q4_K_M:456": 0.0883
+  }
+}

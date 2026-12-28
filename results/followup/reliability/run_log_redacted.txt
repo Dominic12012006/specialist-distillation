@@ -1,0 +1,98 @@
+06:08:59 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+06:08:59 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+06:12:18 restored 1370 files from /kaggle/input/notebooks/<account>/followup-experiments-specialist-distil/followup_no_api
+06:12:42 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 16.2 GB
+06:12:48 inputs are valid (45 A1 checks, plus B1 and B2)
+06:12:51 X4 replay (0 API requests): {"examples": 300, "verified": 208, "unverified": 92, "skipped_without_final_answer": {"max_turns_exceeded": 49}}
+06:13:12 36 jobs, 36 already done; 10.9 h left in this session
+06:13:12 already done: 36
+06:15:04 output size 4.7 GB (Kaggle keeps about 20 GB)
+06:15:04 ALL REQUESTED JOBS ARE FINISHED
+07:00:00 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+07:00:00 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+07:00:05 restored 0 files from /kaggle/input/notebooks/<account>/followup-experiments-specialist-distil/followup_no_api
+07:00:29 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 16.2 GB
+07:00:34 inputs are valid (45 A1 checks, plus B1 and B2)
+07:01:01 35 jobs, 7 already done; 11.0 h left in this session
+07:01:01 START     quant-1.5b-A1-seed42-dev883 on GPU 0
+07:01:01 START     quant-1.5b-A1-seed123-dev883 on GPU 1
+07:16:01   GPU 0 quant-1.5b-A1-seed42-dev883: 07:15:29 A1_Q8_0 seed 42 dev883: 350/883 questions
+07:16:01   GPU 1 quant-1.5b-A1-seed123-dev883: 07:15:44 A1_Q8_0 seed 123 dev883: 350/883 questions
+07:31:01   GPU 0 quant-1.5b-A1-seed42-dev883: [ 254/ 338] blk.20.ffn_up.weight                 - [  1536,   8960,      1,      1], type =    f16, converting to    q4_K
+07:31:01   GPU 1 quant-1.5b-A1-seed123-dev883: [  18/ 338] blk.1.attn_output.weight             - [  1536,   1536,      1,      1], type =    f16, converting to    q4_K
+07:46:01   GPU 0 quant-1.5b-A1-seed42-dev883: 07:45:07 A1_Q4_K_M seed 42 dev883: 500/883 questions
+07:46:01   GPU 1 quant-1.5b-A1-seed123-dev883: 07:45:20 A1_Q4_K_M seed 123 dev883: 500/883 questions
+07:55:01 FINISHED  quant-1.5b-A1-seed42-dev883
+07:55:01 START     quant-1.5b-A1-seed456-dev883 on GPU 0
+07:55:16 FINISHED  quant-1.5b-A1-seed123-dev883
+07:55:16 START     eval-1.5b-A0_fewshot-baseline-dev200_typo on GPU 1
+08:01:02   GPU 0 quant-1.5b-A1-seed456-dev883: 08:00:48 A1_Q8_0 seed 456 dev883: 150/883 questions
+08:01:02   GPU 1 eval-1.5b-A0_fewshot-baseline-dev200_typo: 08:00:34 A0_fewshot seed None dev200_typo: 100/200 questions
+08:05:47 FINISHED  eval-1.5b-A0_fewshot-baseline-dev200_typo
+08:05:47 START     eval-1.5b-A1-seed42-dev200_typo on GPU 1
+08:16:02   GPU 0 quant-1.5b-A1-seed456-dev883: 08:15:21 A1_Q8_0 seed 456 dev883: 700/883 questions
+08:16:02   GPU 1 eval-1.5b-A1-seed42-dev200_typo: 08:16:01 A1 seed 42 dev200_typo: 150/200 questions
+08:19:17 FINISHED  eval-1.5b-A1-seed42-dev200_typo
+08:19:17 START     eval-1.5b-A1-seed123-dev200_typo on GPU 1
+08:31:02   GPU 0 quant-1.5b-A1-seed456-dev883: 08:30:20 A1_Q4_K_M seed 456 dev883: 350/883 questions
+08:31:02   GPU 1 eval-1.5b-A1-seed123-dev200_typo: 08:27:29 A1 seed 123 dev200_typo: 100/200 questions
+08:34:47 FINISHED  eval-1.5b-A1-seed123-dev200_typo
+08:34:47 START     eval-1.5b-A1-seed456-dev200_typo on GPU 1
+08:43:32 FINISHED  quant-1.5b-A1-seed456-dev883
+08:43:32 START     eval-1.5b-B2-seed42-dev200_typo on GPU 0
+08:46:02   GPU 0 eval-1.5b-B2-seed42-dev200_typo: `torch_dtype` is deprecated! Use `dtype` instead!
+08:46:02   GPU 1 eval-1.5b-A1-seed456-dev200_typo: 08:45:01 A1 seed 456 dev200_typo: 150/200 questions
+08:48:02 FINISHED  eval-1.5b-A1-seed456-dev200_typo
+08:48:02 START     eval-1.5b-B2-seed123-dev200_typo on GPU 1
+08:57:32 FINISHED  eval-1.5b-B2-seed42-dev200_typo
+08:57:32 START     eval-1.5b-B2-seed456-dev200_typo on GPU 0
+09:01:02   GPU 0 eval-1.5b-B2-seed456-dev200_typo: `torch_dtype` is deprecated! Use `dtype` instead!
+09:01:02   GPU 1 eval-1.5b-B2-seed123-dev200_typo: 08:58:11 B2 seed 123 dev200_typo: 150/200 questions
+09:01:17 FINISHED  eval-1.5b-B2-seed123-dev200_typo
+09:01:17 START     eval-1.5b-B1_full-seed42-dev200_typo on GPU 1
+09:09:32 FINISHED  eval-1.5b-B1_full-seed42-dev200_typo
+09:09:32 START     eval-1.5b-B1_full-seed123-dev200_typo on GPU 1
+09:12:02 FINISHED  eval-1.5b-B2-seed456-dev200_typo
+09:12:02 START     eval-1.5b-B1_full-seed456-dev200_typo on GPU 0
+09:16:02   GPU 0 eval-1.5b-B1_full-seed456-dev200_typo: 09:15:42 B1_full seed 456 dev200_typo: 100/200 questions
+09:16:02   GPU 1 eval-1.5b-B1_full-seed123-dev200_typo: 09:14:49 B1_full seed 123 dev200_typo: 150/200 questions
+09:16:32 FINISHED  eval-1.5b-B1_full-seed123-dev200_typo
+09:16:32 START     eval-1.5b-B1_size_matched-seed42-dev200_typo on GPU 1
+09:19:47 FINISHED  eval-1.5b-B1_full-seed456-dev200_typo
+09:19:47 START     eval-1.5b-B1_size_matched-seed123-dev200_typo on GPU 0
+09:24:02 FINISHED  eval-1.5b-B1_size_matched-seed42-dev200_typo
+09:24:02 START     eval-1.5b-B1_size_matched-seed456-dev200_typo on GPU 1
+09:27:17 FINISHED  eval-1.5b-B1_size_matched-seed123-dev200_typo
+09:27:17 START     calibrate-1.5b-A1-seed42 on GPU 0
+09:31:02   GPU 0 calibrate-1.5b-A1-seed42: 09:30:17 scored 400 answers
+09:31:02   GPU 1 eval-1.5b-B1_size_matched-seed456-dev200_typo: 09:30:08 B1_size_matched seed 456 dev200_typo: 150/200 questions
+09:32:02 FINISHED  eval-1.5b-B1_size_matched-seed456-dev200_typo
+09:32:02 START     calibrate-1.5b-A1-seed123 on GPU 1
+09:33:47 FINISHED  calibrate-1.5b-A1-seed42
+09:33:47 START     calibrate-1.5b-A1-seed456 on GPU 0
+09:38:02 FINISHED  calibrate-1.5b-A1-seed123
+09:38:02 START     calibrate-1.5b-B2-seed42 on GPU 1
+09:40:03 FINISHED  calibrate-1.5b-A1-seed456
+09:40:03 START     calibrate-1.5b-B2-seed123 on GPU 0
+09:44:18 FINISHED  calibrate-1.5b-B2-seed42
+09:44:18 START     calibrate-1.5b-B2-seed456 on GPU 1
+09:46:03   GPU 0 calibrate-1.5b-B2-seed123: 09:45:48 scored 800 answers
+09:46:03   GPU 1 calibrate-1.5b-B2-seed456: 09:45:51 scored 200 answers
+09:46:33 FINISHED  calibrate-1.5b-B2-seed123
+09:46:33 START     calibrate-1.5b-B1_full-seed42 on GPU 0
+09:50:33 FINISHED  calibrate-1.5b-B2-seed456
+09:50:33 START     calibrate-1.5b-B1_full-seed123 on GPU 1
+09:52:48 FINISHED  calibrate-1.5b-B1_full-seed42
+09:52:48 START     calibrate-1.5b-B1_full-seed456 on GPU 0
+09:56:48 FINISHED  calibrate-1.5b-B1_full-seed123
+09:56:48 START     calibrate-1.5b-B1_size_matched-seed42 on GPU 1
+09:59:03 FINISHED  calibrate-1.5b-B1_full-seed456
+09:59:03 START     calibrate-1.5b-B1_size_matched-seed123 on GPU 0
+10:01:03   GPU 0 calibrate-1.5b-B1_size_matched-seed123: 10:00:38 scored 200 answers
+10:01:03   GPU 1 calibrate-1.5b-B1_size_matched-seed42: 10:00:50 scored 600 answers
+10:02:48 FINISHED  calibrate-1.5b-B1_size_matched-seed42
+10:02:48 START     calibrate-1.5b-B1_size_matched-seed456 on GPU 1
+10:05:18 FINISHED  calibrate-1.5b-B1_size_matched-seed123
+10:08:48 FINISHED  calibrate-1.5b-B1_size_matched-seed456
+10:08:48 finished: 28
+10:08:48 already done: 7

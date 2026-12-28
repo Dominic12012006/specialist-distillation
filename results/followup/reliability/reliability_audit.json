@@ -1,0 +1,877 @@
+{
+  "ok": true,
+  "n_checks": 19,
+  "checks": [
+    {
+      "check": "raw: every earlier run file is byte-identical in the new download; only the session summaries differ",
+      "ok": true,
+      "detail": "373 identical files"
+    },
+    {
+      "check": "raw: 6 quantized and 13 typo runs: answers, correctness, calculator hits and results re-derived from the traces; metrics.json follows from the scores",
+      "ok": true,
+      "detail": "6874 calculate() calls"
+    },
+    {
+      "check": "raw: quantized runs saw the same 883 questions and prompt as every other arm; typo runs share one set of 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: the typo questions are the clean ones passed through the pinned typo function",
+      "ok": true,
+      "detail": "167 of 200 questions changed"
+    },
+    {
+      "check": "raw: correctness in the confidence files equals the scores of both B1 arms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: no job log contains a traceback; llama.cpp never truncated a prompt or an answer to fit its context",
+      "ok": true,
+      "detail": "109 logs"
+    },
+    {
+      "check": "Q8 and Q4: seeds 42, 123, 456, each on 883 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "quantization: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "quantization: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "quantization: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all arms, comparisons, probes and the diagnosis of the ablation download are unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "per_question.csv reproduces accuracy, verified and answered rates of the quantized runs, and accuracy and answered rates of A1 and B2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "unanswered questions of A1 and B2 in the confidence files are the ones in the diagnosis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "every planned accuracy comparison recomputed from per-question scores: bootstrap intervals and sign tests identical, including those with A1 and B2",
+      "ok": true,
+      "detail": "17 comparisons"
+    },
+    {
+      "check": "calibration metrics of all 12 runs recomputed from the per-question confidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "clean and typo accuracy of all 13 runs recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "quantized files: six distinct files, same size for the same type",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "status.json: all 35 jobs finished, none failed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sealed test: no evaluation read, no violation, file unchanged",
+      "ok": true,
+      "detail": "{'exclusion_fingerprints_only': 1}"
+    }
+  ],
+  "exploratory": {
+    "typo": [
+      {
+        "metric": "correct_strict",
+        "arm_a": "A1 clean",
+        "arm_b": "A1 typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.3883,
+          0.0029
+        ],
+        "accuracy_b_mean_std": [
+          0.385,
+          0.005
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": -0.0033,
+          "ci_low": -0.0317,
+          "ci_high": 0.0233
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 69,
+            "only_a": 9,
+            "only_b": 9,
+            "neither": 113,
+            "p_sign": 1.0,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 1.0,
+            "p_holm_family": 1.0
+          },
+          {
+            "n": 200,
+            "both": 69,
+            "only_a": 9,
+            "only_b": 8,
+            "neither": 114,
+            "p_sign": 1.0,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 1.0,
+            "p_holm_family": 1.0
+          },
+          {
+            "n": 200,
+            "both": 69,
+            "only_a": 8,
+            "only_b": 7,
+            "neither": 116,
+            "p_sign": 1.0,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 1.0,
+            "p_holm_family": 1.0
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05",
+            "bootstrap CI of the seed-averaged difference includes 0"
+          ]
+        }
+      },
+      {
+        "metric": "correct_strict",
+        "arm_a": "B2 clean",
+        "arm_b": "B2 typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.4017,
+          0.0029
+        ],
+        "accuracy_b_mean_std": [
+          0.3683,
+          0.0189
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": -0.0333,
+          "ci_low": -0.06,
+          "ci_high": -0.0083
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 73,
+            "only_a": 8,
+            "only_b": 5,
+            "neither": 114,
+            "p_sign": 0.581055,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.581055,
+            "p_holm_family": 1.0
+          },
+          {
+            "n": 200,
+            "both": 67,
+            "only_a": 13,
+            "only_b": 5,
+            "neither": 115,
+            "p_sign": 0.096252,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.192504,
+            "p_holm_family": 0.866268
+          },
+          {
+            "n": 200,
+            "both": 67,
+            "only_a": 13,
+            "only_b": 4,
+            "neither": 116,
+            "p_sign": 0.049042,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.147126,
+            "p_holm_family": 0.588504
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05"
+          ]
+        }
+      },
+      {
+        "metric": "correct_strict",
+        "arm_a": "B1_full clean",
+        "arm_b": "B1_full typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.385,
+          0.01
+        ],
+        "accuracy_b_mean_std": [
+          0.3367,
+          0.0115
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": -0.0483,
+          "ci_low": -0.085,
+          "ci_high": -0.015
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 63,
+            "only_a": 12,
+            "only_b": 3,
+            "neither": 122,
+            "p_sign": 0.035156,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.070312,
+            "p_holm_family": 0.457028
+          },
+          {
+            "n": 200,
+            "both": 63,
+            "only_a": 14,
+            "only_b": 3,
+            "neither": 120,
+            "p_sign": 0.012726,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.038178,
+            "p_holm_family": 0.19089
+          },
+          {
+            "n": 200,
+            "both": 66,
+            "only_a": 13,
+            "only_b": 4,
+            "neither": 117,
+            "p_sign": 0.049042,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.070312,
+            "p_holm_family": 0.588504
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05"
+          ]
+        }
+      },
+      {
+        "metric": "correct_strict",
+        "arm_a": "B1_size_matched clean",
+        "arm_b": "B1_size_matched typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.3283,
+          0.0058
+        ],
+        "accuracy_b_mean_std": [
+          0.2817,
+          0.0202
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": -0.0467,
+          "ci_low": -0.0817,
+          "ci_high": -0.0133
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 56,
+            "only_a": 11,
+            "only_b": 4,
+            "neither": 129,
+            "p_sign": 0.118469,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.118469,
+            "p_holm_family": 0.947752
+          },
+          {
+            "n": 200,
+            "both": 50,
+            "only_a": 15,
+            "only_b": 2,
+            "neither": 133,
+            "p_sign": 0.00235,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.00705,
+            "p_holm_family": 0.03995
+          },
+          {
+            "n": 200,
+            "both": 54,
+            "only_a": 11,
+            "only_b": 3,
+            "neither": 132,
+            "p_sign": 0.057373,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.114746,
+            "p_holm_family": 0.588504
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05"
+          ]
+        }
+      },
+      {
+        "metric": "correct_strict",
+        "arm_a": "B1_full typo",
+        "arm_b": "A1 typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.3367,
+          0.0115
+        ],
+        "accuracy_b_mean_std": [
+          0.385,
+          0.005
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": 0.0483,
+          "ci_low": -0.015,
+          "ci_high": 0.1117
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 46,
+            "only_a": 20,
+            "only_b": 32,
+            "neither": 102,
+            "p_sign": 0.126347,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.379041,
+            "p_holm_family": 0.947752
+          },
+          {
+            "n": 200,
+            "both": 46,
+            "only_a": 20,
+            "only_b": 31,
+            "neither": 103,
+            "p_sign": 0.16078,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.379041,
+            "p_holm_family": 0.96468
+          },
+          {
+            "n": 200,
+            "both": 45,
+            "only_a": 25,
+            "only_b": 31,
+            "neither": 99,
+            "p_sign": 0.504404,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.504404,
+            "p_holm_family": 1.0
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05",
+            "bootstrap CI of the seed-averaged difference includes 0"
+          ]
+        }
+      },
+      {
+        "metric": "correct_strict",
+        "arm_a": "B1_size_matched typo",
+        "arm_b": "A1 typo",
+        "n_questions": 200,
+        "accuracy_a_mean_std": [
+          0.2817,
+          0.0202
+        ],
+        "accuracy_b_mean_std": [
+          0.385,
+          0.005
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 200,
+          "mean_diff": 0.1033,
+          "ci_low": 0.045,
+          "ci_high": 0.165
+        },
+        "per_seed": [
+          {
+            "n": 200,
+            "both": 43,
+            "only_a": 17,
+            "only_b": 35,
+            "neither": 105,
+            "p_sign": 0.017533,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.021948,
+            "p_holm_family": 0.245462
+          },
+          {
+            "n": 200,
+            "both": 41,
+            "only_a": 11,
+            "only_b": 36,
+            "neither": 112,
+            "p_sign": 0.000346,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.001038,
+            "p_holm_family": 0.006228
+          },
+          {
+            "n": 200,
+            "both": 41,
+            "only_a": 16,
+            "only_b": 35,
+            "neither": 108,
+            "p_sign": 0.010974,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.021948,
+            "p_holm_family": 0.175584
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05"
+          ]
+        }
+      }
+    ],
+    "typo_change_a1_minus_other": {
+      "B2": {
+        "n": 200,
+        "mean_diff": 0.03,
+        "ci_low": -0.0017,
+        "ci_high": 0.0617
+      },
+      "B1_full": {
+        "n": 200,
+        "mean_diff": 0.045,
+        "ci_low": 0.0017,
+        "ci_high": 0.0883
+      },
+      "B1_size_matched": {
+        "n": 200,
+        "mean_diff": 0.0433,
+        "ci_low": -0.0,
+        "ci_high": 0.0867
+      }
+    },
+    "quantization": [
+      {
+        "metric": "correct_strict",
+        "arm_a": "A1_Q8_0",
+        "arm_b": "A1_Q4_K_M",
+        "n_questions": 883,
+        "accuracy_a_mean_std": [
+          0.3937,
+          0.0062
+        ],
+        "accuracy_b_mean_std": [
+          0.382,
+          0.0193
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 883,
+          "mean_diff": -0.0117,
+          "ci_low": -0.0264,
+          "ci_high": 0.0034
+        },
+        "per_seed": [
+          {
+            "n": 883,
+            "both": 295,
+            "only_a": 58,
+            "only_b": 62,
+            "neither": 468,
+            "p_sign": 0.784328,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.784328,
+            "p_holm_family": 0.870228
+          },
+          {
+            "n": 883,
+            "both": 283,
+            "only_a": 65,
+            "only_b": 44,
+            "neither": 491,
+            "p_sign": 0.054909,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.164727,
+            "p_holm_family": 0.329454
+          },
+          {
+            "n": 883,
+            "both": 285,
+            "only_a": 57,
+            "only_b": 43,
+            "neither": 498,
+            "p_sign": 0.193348,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.386696,
+            "p_holm_family": 0.773392
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05",
+            "bootstrap CI of the seed-averaged difference includes 0"
+          ]
+        }
+      },
+      {
+        "metric": "answered",
+        "arm_a": "A1",
+        "arm_b": "A1_Q8_0",
+        "n_questions": 883,
+        "accuracy_a_mean_std": [
+          0.8331,
+          0.0422
+        ],
+        "accuracy_b_mean_std": [
+          0.8252,
+          0.0277
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 883,
+          "mean_diff": -0.0079,
+          "ci_low": -0.0227,
+          "ci_high": 0.006
+        },
+        "per_seed": [
+          {
+            "n": 883,
+            "both": 645,
+            "only_a": 48,
+            "only_b": 57,
+            "neither": 133,
+            "p_sign": 0.435114,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.459728,
+            "p_holm_family": 0.870228
+          },
+          {
+            "n": 883,
+            "both": 714,
+            "only_a": 48,
+            "only_b": 36,
+            "neither": 85,
+            "p_sign": 0.229864,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 0.459728,
+            "p_holm_family": 0.773392
+          },
+          {
+            "n": 883,
+            "both": 702,
+            "only_a": 50,
+            "only_b": 32,
+            "neither": 99,
+            "p_sign": 0.059808,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.179424,
+            "p_holm_family": 0.329454
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "not supported",
+          "reasons": [
+            "not every seed's Holm-adjusted sign test is significant at 0.05",
+            "bootstrap CI of the seed-averaged difference includes 0"
+          ]
+        }
+      },
+      {
+        "metric": "answered",
+        "arm_a": "A1",
+        "arm_b": "A1_Q4_K_M",
+        "n_questions": 883,
+        "accuracy_a_mean_std": [
+          0.8331,
+          0.0422
+        ],
+        "accuracy_b_mean_std": [
+          0.9105,
+          0.0071
+        ],
+        "seed_averaged_difference_b_minus_a": {
+          "n": 883,
+          "mean_diff": 0.0774,
+          "ci_low": 0.0612,
+          "ci_high": 0.094
+        },
+        "per_seed": [
+          {
+            "n": 883,
+            "both": 676,
+            "only_a": 17,
+            "only_b": 121,
+            "neither": 69,
+            "p_sign": 0.0,
+            "seed_a": "123",
+            "seed_b": "123",
+            "p_holm_within_comparison": 0.0,
+            "p_holm_family": 0.0
+          },
+          {
+            "n": 883,
+            "both": 737,
+            "only_a": 25,
+            "only_b": 72,
+            "neither": 49,
+            "p_sign": 2e-06,
+            "seed_a": "42",
+            "seed_b": "42",
+            "p_holm_within_comparison": 2e-06,
+            "p_holm_family": 1.4e-05
+          },
+          {
+            "n": 883,
+            "both": 727,
+            "only_a": 25,
+            "only_b": 79,
+            "neither": 52,
+            "p_sign": 0.0,
+            "seed_a": "456",
+            "seed_b": "456",
+            "p_holm_within_comparison": 0.0,
+            "p_holm_family": 0.0
+          }
+        ],
+        "n_seeds": {
+          "a": 3,
+          "b": 3
+        },
+        "trained": {
+          "a": true,
+          "b": true
+        },
+        "evidence": {
+          "label": "supported (second arm better)",
+          "reasons": [
+            "all conservative criteria met (>=100 questions, >=3 seeds, all per-seed Holm p<0.05, bootstrap CI excludes 0)"
+          ]
+        }
+      }
+    ],
+    "questions_with_different_correctness": {
+      "A1 seed vs A1 seed": [
+        113,
+        90,
+        119
+      ],
+      "A1_Q8_0 vs A1, same seed": [
+        108,
+        110,
+        96
+      ],
+      "A1_Q4_K_M vs A1, same seed": [
+        135,
+        134,
+        138
+      ]
+    },
+    "selective_answering": {
+      "A1": {
+        "auroc_answered": {
+          "42": 0.6539,
+          "123": 0.6601,
+          "456": 0.6628
+        },
+        "mean_confidence_answered": 0.9286,
+        "accuracy_answered": 0.5063
+      },
+      "B2": {
+        "auroc_answered": {
+          "42": 0.6801,
+          "123": 0.6627,
+          "456": 0.6659
+        },
+        "mean_confidence_answered": 0.9385,
+        "accuracy_answered": 0.5015
+      },
+      "B1_full": {
+        "auroc_answered": {
+          "42": 0.5277,
+          "123": 0.5336,
+          "456": 0.5398
+        },
+        "mean_confidence_answered": 0.9797,
+        "accuracy_answered": 0.3946
+      },
+      "B1_size_matched": {
+        "auroc_answered": {
+          "42": 0.5282,
+          "123": 0.5387,
+          "456": 0.5314
+        },
+        "mean_confidence_answered": 0.9713,
+        "accuracy_answered": 0.3281
+      },
+      "a1_minus_other": {
+        "B2": {
+          "0.2": {
+            "difference": 0.032,
+            "ci_low": -0.0245,
+            "ci_high": 0.0829
+          },
+          "0.5": {
+            "difference": -0.0038,
+            "ci_low": -0.0302,
+            "ci_high": 0.0226
+          }
+        },
+        "B1_full": {
+          "0.2": {
+            "difference": 0.1996,
+            "ci_low": 0.113,
+            "ci_high": 0.2806
+          },
+          "0.5": {
+            "difference": 0.1908,
+            "ci_low": 0.1418,
+            "ci_high": 0.2413
+          }
+        },
+        "B1_size_matched": {
+          "0.2": {
+            "difference": 0.307,
+            "ci_low": 0.2241,
+            "ci_high": 0.3898
+          },
+          "0.5": {
+            "difference": 0.2662,
+            "ci_low": 0.221,
+            "ci_high": 0.3137
+          }
+        }
+      }
+    }
+  },
+  "not_verifiable_here": [
+    "verified-trajectory intervals with A1 or B2 (those flags are not here)",
+    "that the quantized and typo runs used A1's and B2's released adapters (their hashes are on Kaggle)",
+    "the confidence values themselves (they need the models)"
+  ]
+}

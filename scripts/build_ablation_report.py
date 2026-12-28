@@ -66,15 +66,15 @@ def run_label(path):
     return path.parent.name, path.name.replace("seed_", "")
 
 
-def audit_run(folder):
+def audit_run(folder, preset="dev883"):
     """Re-derive everything that needs no FinQA report from one run's traces and compare it with the saved scores."""
     from a1.eval_harness import aggregate, calc_result_matches_gold, state_from_trace
     from a1.protocol import answers_match, extract_final_answer
     from domain.finqa.tools.calculate import calculate
     from followup.analysis import diagnose_run, ending_pattern
     arm, seed = run_label(folder)
-    scores, traces = read_jsonl(folder / "eval/dev883/scores.jsonl"), read_jsonl(folder / "eval/dev883/traces.jsonl")
-    metrics = read_json(folder / "eval/dev883/metrics.json")
+    scores, traces = read_jsonl(folder / "eval" / preset / "scores.jsonl"), read_jsonl(folder / "eval" / preset / "traces.jsonl")
+    metrics = read_json(folder / "eval" / preset / "metrics.json")
     problems, codes, shapes, calculations = [], {}, collections.Counter(), 0
     behaviour = {k: [0, 0] for k in ("repeated", "not_repeated", "operands_found", "operands_missing")}        # [unanswered, all]
     if [s["id"] for s in scores] != [t["id"] for t in traces]:
