@@ -1,0 +1,1120 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "raw: 35 evaluated runs, every trained arm with seeds 42, 123, 456",
+      "ok": true,
+      "detail": "35"
+    },
+    {
+      "check": "raw: every run scored the same 883 questions in the same order with the same prompt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: answers, correctness, calculator hits and call counts re-derived from the traces equal scores.jsonl; metrics.json follows from the scores",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: every successful calculate() call was executed again with the same result",
+      "ok": true,
+      "detail": "23585 calls"
+    },
+    {
+      "check": "raw: followup_results.json holds the per-run metrics unchanged",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: unanswered-question diagnosis recomputed from the traces",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: 27 trained runs share A1's recipe and protocol, completed every optimizer step, and were evaluated with the adapter they produced under A1's evaluation settings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: the three seeds of an arm trained on byte-identical data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: no job log contains a traceback",
+      "ok": true,
+      "detail": "78 logs"
+    },
+    {
+      "check": "raw: SQuAD scores of all 16 probe runs recomputed from the saved replies",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "training": {
+    "L0": {
+      "123": {
+        "train_sha256": "2df2c35abae99e3880690252494401e479068152cffe642e42e81954a7451bc0",
+        "n_train": 662,
+        "steps": 125,
+        "resumed_from_step": 25,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "2df2c35abae99e3880690252494401e479068152cffe642e42e81954a7451bc0",
+        "n_train": 662,
+        "steps": 125,
+        "resumed_from_step": 75,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "2df2c35abae99e3880690252494401e479068152cffe642e42e81954a7451bc0",
+        "n_train": 662,
+        "steps": 125,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "L1": {
+      "123": {
+        "train_sha256": "a9dba35d7904157b9a2c86640856a1402cb9aeba53cb2e09e18b193262d6bfb2",
+        "n_train": 912,
+        "steps": 171,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "a9dba35d7904157b9a2c86640856a1402cb9aeba53cb2e09e18b193262d6bfb2",
+        "n_train": 912,
+        "steps": 171,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "a9dba35d7904157b9a2c86640856a1402cb9aeba53cb2e09e18b193262d6bfb2",
+        "n_train": 912,
+        "steps": 171,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "L2": {
+      "123": {
+        "train_sha256": "1dcb48295ac6265ef7c5d8c516f515a1a7b8a7a5c6ff2414c32799f4d39d03f6",
+        "n_train": 1662,
+        "steps": 312,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "1dcb48295ac6265ef7c5d8c516f515a1a7b8a7a5c6ff2414c32799f4d39d03f6",
+        "n_train": 1662,
+        "steps": 312,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "1dcb48295ac6265ef7c5d8c516f515a1a7b8a7a5c6ff2414c32799f4d39d03f6",
+        "n_train": 1662,
+        "steps": 312,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "X1_no_domain": {
+      "123": {
+        "train_sha256": "f1212a19aa431188c6d32d7babfdf678439e948f2c99e21e9ea46c285296ee13",
+        "n_train": 1424,
+        "steps": 267,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "f1212a19aa431188c6d32d7babfdf678439e948f2c99e21e9ea46c285296ee13",
+        "n_train": 1424,
+        "steps": 267,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "f1212a19aa431188c6d32d7babfdf678439e948f2c99e21e9ea46c285296ee13",
+        "n_train": 1424,
+        "steps": 267,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "X2_no_tools": {
+      "123": {
+        "train_sha256": "15f2cb184be567bce2db738c29c658fb17a0ac603a66749e2d260cde9e094b2c",
+        "n_train": 1510,
+        "steps": 284,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "15f2cb184be567bce2db738c29c658fb17a0ac603a66749e2d260cde9e094b2c",
+        "n_train": 1510,
+        "steps": 284,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "15f2cb184be567bce2db738c29c658fb17a0ac603a66749e2d260cde9e094b2c",
+        "n_train": 1510,
+        "steps": 284,
+        "resumed_from_step": 269,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "X3_selection_only": {
+      "123": {
+        "train_sha256": "55d2177ffbd1d682068ee0c6b47a88c566fd9a29022e1236e30b3bb7e2d12bb5",
+        "n_train": 1799,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "55d2177ffbd1d682068ee0c6b47a88c566fd9a29022e1236e30b3bb7e2d12bb5",
+        "n_train": 1799,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "55d2177ffbd1d682068ee0c6b47a88c566fd9a29022e1236e30b3bb7e2d12bb5",
+        "n_train": 1799,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "X3_weighting_only": {
+      "123": {
+        "train_sha256": "58d1fb6902a70c88f3d861f4f7083147de7c74654cd3d18235c614602b71b829",
+        "n_train": 1798,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": {
+          "weights": {
+            "reason": 1.0,
+            "action": 1.5,
+            "final": 2.0
+          },
+          "weighted_layers": [
+            "tool_trajectory"
+          ]
+        },
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "58d1fb6902a70c88f3d861f4f7083147de7c74654cd3d18235c614602b71b829",
+        "n_train": 1798,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": {
+          "weights": {
+            "reason": 1.0,
+            "action": 1.5,
+            "final": 2.0
+          },
+          "weighted_layers": [
+            "tool_trajectory"
+          ]
+        },
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "58d1fb6902a70c88f3d861f4f7083147de7c74654cd3d18235c614602b71b829",
+        "n_train": 1798,
+        "steps": 338,
+        "resumed_from_step": 0,
+        "loss": {
+          "weights": {
+            "reason": 1.0,
+            "action": 1.5,
+            "final": 2.0
+          },
+          "weighted_layers": [
+            "tool_trajectory"
+          ]
+        },
+        "initial_adapter": null
+      }
+    },
+    "X4_unverified": {
+      "123": {
+        "train_sha256": "a74dfc4272a226d79936faeada3e17ccb4f67984cf551b649ed8521a07fc143b",
+        "n_train": 1783,
+        "steps": 335,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "42": {
+        "train_sha256": "a74dfc4272a226d79936faeada3e17ccb4f67984cf551b649ed8521a07fc143b",
+        "n_train": 1783,
+        "steps": 335,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      },
+      "456": {
+        "train_sha256": "a74dfc4272a226d79936faeada3e17ccb4f67984cf551b649ed8521a07fc143b",
+        "n_train": 1783,
+        "steps": 335,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": null
+      }
+    },
+    "X5_staged": {
+      "123": {
+        "train_sha256": "6e1b2a08a9b4388fcd4920d37db9766842b92186a65c0dfe9acd2ff328bfed42",
+        "n_train": 288,
+        "steps": 54,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": "X2_no_tools"
+      },
+      "42": {
+        "train_sha256": "6e1b2a08a9b4388fcd4920d37db9766842b92186a65c0dfe9acd2ff328bfed42",
+        "n_train": 288,
+        "steps": 54,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": "X2_no_tools"
+      },
+      "456": {
+        "train_sha256": "6e1b2a08a9b4388fcd4920d37db9766842b92186a65c0dfe9acd2ff328bfed42",
+        "n_train": 288,
+        "steps": 54,
+        "resumed_from_step": 0,
+        "loss": "uniform",
+        "initial_adapter": "X2_no_tools"
+      }
+    }
+  },
+  "x4_data": {
+    "examples": 300,
+    "verified": 208,
+    "unverified": 92,
+    "skipped_without_final_answer": {
+      "max_turns_exceeded": 49
+    }
+  },
+  "arm_data_layers": {
+    "X1_no_domain": {
+      "language_core": 1136,
+      "domain_reasoning": 0,
+      "tool_trajectory": 290
+    },
+    "X2_no_tools": {
+      "language_core": 1136,
+      "domain_reasoning": 375,
+      "tool_trajectory": 0
+    },
+    "X5_staged": {
+      "language_core": 0,
+      "domain_reasoning": 0,
+      "tool_trajectory": 290
+    },
+    "X4_unverified": {
+      "language_core": 1136,
+      "domain_reasoning": 375,
+      "tool_trajectory": 277
+    }
+  },
+  "behaviour": {
+    "A0_fewshot": {
+      "baseline": {
+        "repeated": {
+          "unanswered": 2,
+          "questions": 3
+        },
+        "not_repeated": {
+          "unanswered": 1,
+          "questions": 880
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 500
+        },
+        "operands_missing": {
+          "unanswered": 3,
+          "questions": 342
+        }
+      }
+    },
+    "A0_zeroshot": {
+      "baseline": {
+        "repeated": {
+          "unanswered": 3,
+          "questions": 18
+        },
+        "not_repeated": {
+          "unanswered": 0,
+          "questions": 865
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 511
+        },
+        "operands_missing": {
+          "unanswered": 3,
+          "questions": 327
+        }
+      }
+    },
+    "B1_full": {
+      "123": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 0
+        },
+        "not_repeated": {
+          "unanswered": 0,
+          "questions": 883
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 0,
+          "questions": 395
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 0
+        },
+        "not_repeated": {
+          "unanswered": 1,
+          "questions": 883
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 1,
+          "questions": 395
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 0
+        },
+        "not_repeated": {
+          "unanswered": 0,
+          "questions": 883
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 0,
+          "questions": 395
+        }
+      }
+    },
+    "B1_size_matched": {
+      "123": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 0
+        },
+        "not_repeated": {
+          "unanswered": 3,
+          "questions": 883
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 3,
+          "questions": 395
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 0
+        },
+        "not_repeated": {
+          "unanswered": 4,
+          "questions": 883
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 4,
+          "questions": 395
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 6,
+          "questions": 6
+        },
+        "not_repeated": {
+          "unanswered": 3,
+          "questions": 877
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 450
+        },
+        "operands_missing": {
+          "unanswered": 8,
+          "questions": 395
+        }
+      }
+    },
+    "L0": {
+      "123": {
+        "repeated": {
+          "unanswered": 157,
+          "questions": 163
+        },
+        "not_repeated": {
+          "unanswered": 39,
+          "questions": 720
+        },
+        "operands_found": {
+          "unanswered": 86,
+          "questions": 614
+        },
+        "operands_missing": {
+          "unanswered": 96,
+          "questions": 231
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 114,
+          "questions": 118
+        },
+        "not_repeated": {
+          "unanswered": 26,
+          "questions": 765
+        },
+        "operands_found": {
+          "unanswered": 55,
+          "questions": 597
+        },
+        "operands_missing": {
+          "unanswered": 76,
+          "questions": 248
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 112,
+          "questions": 127
+        },
+        "not_repeated": {
+          "unanswered": 18,
+          "questions": 756
+        },
+        "operands_found": {
+          "unanswered": 37,
+          "questions": 592
+        },
+        "operands_missing": {
+          "unanswered": 88,
+          "questions": 253
+        }
+      }
+    },
+    "L1": {
+      "123": {
+        "repeated": {
+          "unanswered": 112,
+          "questions": 119
+        },
+        "not_repeated": {
+          "unanswered": 27,
+          "questions": 764
+        },
+        "operands_found": {
+          "unanswered": 56,
+          "questions": 589
+        },
+        "operands_missing": {
+          "unanswered": 72,
+          "questions": 256
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 148,
+          "questions": 153
+        },
+        "not_repeated": {
+          "unanswered": 26,
+          "questions": 730
+        },
+        "operands_found": {
+          "unanswered": 62,
+          "questions": 608
+        },
+        "operands_missing": {
+          "unanswered": 99,
+          "questions": 237
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 109,
+          "questions": 117
+        },
+        "not_repeated": {
+          "unanswered": 17,
+          "questions": 766
+        },
+        "operands_found": {
+          "unanswered": 41,
+          "questions": 564
+        },
+        "operands_missing": {
+          "unanswered": 75,
+          "questions": 281
+        }
+      }
+    },
+    "L2": {
+      "123": {
+        "repeated": {
+          "unanswered": 142,
+          "questions": 150
+        },
+        "not_repeated": {
+          "unanswered": 21,
+          "questions": 733
+        },
+        "operands_found": {
+          "unanswered": 60,
+          "questions": 623
+        },
+        "operands_missing": {
+          "unanswered": 93,
+          "questions": 222
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 101,
+          "questions": 104
+        },
+        "not_repeated": {
+          "unanswered": 22,
+          "questions": 779
+        },
+        "operands_found": {
+          "unanswered": 33,
+          "questions": 581
+        },
+        "operands_missing": {
+          "unanswered": 83,
+          "questions": 264
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 114,
+          "questions": 115
+        },
+        "not_repeated": {
+          "unanswered": 18,
+          "questions": 768
+        },
+        "operands_found": {
+          "unanswered": 43,
+          "questions": 602
+        },
+        "operands_missing": {
+          "unanswered": 80,
+          "questions": 243
+        }
+      }
+    },
+    "X1_no_domain": {
+      "123": {
+        "repeated": {
+          "unanswered": 120,
+          "questions": 126
+        },
+        "not_repeated": {
+          "unanswered": 25,
+          "questions": 757
+        },
+        "operands_found": {
+          "unanswered": 55,
+          "questions": 603
+        },
+        "operands_missing": {
+          "unanswered": 76,
+          "questions": 242
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 111,
+          "questions": 115
+        },
+        "not_repeated": {
+          "unanswered": 32,
+          "questions": 768
+        },
+        "operands_found": {
+          "unanswered": 54,
+          "questions": 610
+        },
+        "operands_missing": {
+          "unanswered": 77,
+          "questions": 235
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 103,
+          "questions": 113
+        },
+        "not_repeated": {
+          "unanswered": 27,
+          "questions": 770
+        },
+        "operands_found": {
+          "unanswered": 43,
+          "questions": 599
+        },
+        "operands_missing": {
+          "unanswered": 75,
+          "questions": 246
+        }
+      }
+    },
+    "X2_no_tools": {
+      "123": {
+        "repeated": {
+          "unanswered": 0,
+          "questions": 4
+        },
+        "not_repeated": {
+          "unanswered": 0,
+          "questions": 879
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 41
+        },
+        "operands_missing": {
+          "unanswered": 0,
+          "questions": 46
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 3,
+          "questions": 13
+        },
+        "not_repeated": {
+          "unanswered": 0,
+          "questions": 870
+        },
+        "operands_found": {
+          "unanswered": 3,
+          "questions": 34
+        },
+        "operands_missing": {
+          "unanswered": 0,
+          "questions": 31
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 3,
+          "questions": 41
+        },
+        "not_repeated": {
+          "unanswered": 2,
+          "questions": 842
+        },
+        "operands_found": {
+          "unanswered": 0,
+          "questions": 110
+        },
+        "operands_missing": {
+          "unanswered": 2,
+          "questions": 91
+        }
+      }
+    },
+    "X3_selection_only": {
+      "123": {
+        "repeated": {
+          "unanswered": 78,
+          "questions": 79
+        },
+        "not_repeated": {
+          "unanswered": 29,
+          "questions": 804
+        },
+        "operands_found": {
+          "unanswered": 27,
+          "questions": 575
+        },
+        "operands_missing": {
+          "unanswered": 76,
+          "questions": 270
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 79,
+          "questions": 82
+        },
+        "not_repeated": {
+          "unanswered": 44,
+          "questions": 801
+        },
+        "operands_found": {
+          "unanswered": 37,
+          "questions": 595
+        },
+        "operands_missing": {
+          "unanswered": 82,
+          "questions": 250
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 96,
+          "questions": 101
+        },
+        "not_repeated": {
+          "unanswered": 41,
+          "questions": 782
+        },
+        "operands_found": {
+          "unanswered": 47,
+          "questions": 598
+        },
+        "operands_missing": {
+          "unanswered": 84,
+          "questions": 247
+        }
+      }
+    },
+    "X3_weighting_only": {
+      "123": {
+        "repeated": {
+          "unanswered": 147,
+          "questions": 154
+        },
+        "not_repeated": {
+          "unanswered": 28,
+          "questions": 729
+        },
+        "operands_found": {
+          "unanswered": 75,
+          "questions": 624
+        },
+        "operands_missing": {
+          "unanswered": 92,
+          "questions": 221
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 98,
+          "questions": 106
+        },
+        "not_repeated": {
+          "unanswered": 18,
+          "questions": 777
+        },
+        "operands_found": {
+          "unanswered": 28,
+          "questions": 601
+        },
+        "operands_missing": {
+          "unanswered": 79,
+          "questions": 244
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 117,
+          "questions": 127
+        },
+        "not_repeated": {
+          "unanswered": 18,
+          "questions": 756
+        },
+        "operands_found": {
+          "unanswered": 38,
+          "questions": 598
+        },
+        "operands_missing": {
+          "unanswered": 83,
+          "questions": 247
+        }
+      }
+    },
+    "X4_unverified": {
+      "123": {
+        "repeated": {
+          "unanswered": 146,
+          "questions": 149
+        },
+        "not_repeated": {
+          "unanswered": 56,
+          "questions": 734
+        },
+        "operands_found": {
+          "unanswered": 73,
+          "questions": 615
+        },
+        "operands_missing": {
+          "unanswered": 118,
+          "questions": 230
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 213,
+          "questions": 220
+        },
+        "not_repeated": {
+          "unanswered": 53,
+          "questions": 663
+        },
+        "operands_found": {
+          "unanswered": 135,
+          "questions": 632
+        },
+        "operands_missing": {
+          "unanswered": 121,
+          "questions": 213
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 76,
+          "questions": 83
+        },
+        "not_repeated": {
+          "unanswered": 56,
+          "questions": 800
+        },
+        "operands_found": {
+          "unanswered": 44,
+          "questions": 607
+        },
+        "operands_missing": {
+          "unanswered": 81,
+          "questions": 238
+        }
+      }
+    },
+    "X5_staged": {
+      "123": {
+        "repeated": {
+          "unanswered": 133,
+          "questions": 135
+        },
+        "not_repeated": {
+          "unanswered": 32,
+          "questions": 748
+        },
+        "operands_found": {
+          "unanswered": 54,
+          "questions": 590
+        },
+        "operands_missing": {
+          "unanswered": 101,
+          "questions": 255
+        }
+      },
+      "42": {
+        "repeated": {
+          "unanswered": 157,
+          "questions": 166
+        },
+        "not_repeated": {
+          "unanswered": 23,
+          "questions": 717
+        },
+        "operands_found": {
+          "unanswered": 71,
+          "questions": 606
+        },
+        "operands_missing": {
+          "unanswered": 96,
+          "questions": 239
+        }
+      },
+      "456": {
+        "repeated": {
+          "unanswered": 96,
+          "questions": 98
+        },
+        "not_repeated": {
+          "unanswered": 27,
+          "questions": 785
+        },
+        "operands_found": {
+          "unanswered": 33,
+          "questions": 585
+        },
+        "operands_missing": {
+          "unanswered": 79,
+          "questions": 260
+        }
+      }
+    }
+  },
+  "squad_replies": [
+    {
+      "arm": "A0_zeroshot",
+      "seed": "baseline",
+      "mean_words": 3.85,
+      "contains_reference": 0.814,
+      "exact_match": 0.69
+    },
+    {
+      "arm": "A1",
+      "seed": "123",
+      "mean_words": 8.55,
+      "contains_reference": 0.834,
+      "exact_match": 0.404
+    },
+    {
+      "arm": "A1",
+      "seed": "42",
+      "mean_words": 6.61,
+      "contains_reference": 0.818,
+      "exact_match": 0.478
+    },
+    {
+      "arm": "A1",
+      "seed": "456",
+      "mean_words": 6.15,
+      "contains_reference": 0.808,
+      "exact_match": 0.51
+    },
+    {
+      "arm": "B1_full",
+      "seed": "123",
+      "mean_words": 6.38,
+      "contains_reference": 0.846,
+      "exact_match": 0.61
+    },
+    {
+      "arm": "B1_full",
+      "seed": "42",
+      "mean_words": 5.31,
+      "contains_reference": 0.82,
+      "exact_match": 0.634
+    },
+    {
+      "arm": "B1_full",
+      "seed": "456",
+      "mean_words": 5.59,
+      "contains_reference": 0.818,
+      "exact_match": 0.628
+    },
+    {
+      "arm": "L0",
+      "seed": "123",
+      "mean_words": 9.36,
+      "contains_reference": 0.844,
+      "exact_match": 0.32
+    },
+    {
+      "arm": "L0",
+      "seed": "42",
+      "mean_words": 7.16,
+      "contains_reference": 0.85,
+      "exact_match": 0.48
+    },
+    {
+      "arm": "L0",
+      "seed": "456",
+      "mean_words": 7.38,
+      "contains_reference": 0.852,
+      "exact_match": 0.468
+    },
+    {
+      "arm": "L1",
+      "seed": "123",
+      "mean_words": 6.09,
+      "contains_reference": 0.848,
+      "exact_match": 0.568
+    },
+    {
+      "arm": "L1",
+      "seed": "42",
+      "mean_words": 5.42,
+      "contains_reference": 0.834,
+      "exact_match": 0.576
+    },
+    {
+      "arm": "L1",
+      "seed": "456",
+      "mean_words": 5.3,
+      "contains_reference": 0.84,
+      "exact_match": 0.598
+    },
+    {
+      "arm": "L2",
+      "seed": "123",
+      "mean_words": 6.78,
+      "contains_reference": 0.82,
+      "exact_match": 0.48
+    },
+    {
+      "arm": "L2",
+      "seed": "42",
+      "mean_words": 7.25,
+      "contains_reference": 0.82,
+      "exact_match": 0.442
+    },
+    {
+      "arm": "L2",
+      "seed": "456",
+      "mean_words": 6.77,
+      "contains_reference": 0.826,
+      "exact_match": 0.488
+    }
+  ]
+}

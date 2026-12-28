@@ -1,0 +1,504 @@
+{
+  "ok": true,
+  "n_checks": 23,
+  "checks": [
+    {
+      "check": "raw: 35 evaluated runs, every trained arm with seeds 42, 123, 456",
+      "ok": true,
+      "detail": "35"
+    },
+    {
+      "check": "raw: every run scored the same 883 questions in the same order with the same prompt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: answers, correctness, calculator hits and call counts re-derived from the traces equal scores.jsonl; metrics.json follows from the scores",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: every successful calculate() call was executed again with the same result",
+      "ok": true,
+      "detail": "23585 calls"
+    },
+    {
+      "check": "raw: followup_results.json holds the per-run metrics unchanged",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: unanswered-question diagnosis recomputed from the traces",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: 27 trained runs share A1's recipe and protocol, completed every optimizer step, and were evaluated with the adapter they produced under A1's evaluation settings",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "raw: the three seeds of an arm trained on byte-identical data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "raw: no job log contains a traceback",
+      "ok": true,
+      "detail": "78 logs"
+    },
+    {
+      "check": "raw: SQuAD scores of all 16 probe runs recomputed from the saved replies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "X1, X2, X3 (both), X4, X5: seeds 42, 123, 456, each on 883 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "x3_factorial: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "x3_factorial: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "x3_factorial: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "ablations: means, sample stds, integer counts, failure categories sum to 883 and agree with accuracy",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "ablations: every paired 2x2 table sums to 883, reproduces both arms' per-seed rates and the exact sign tests",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "ablations: whole-family Holm p-values and evidence labels recomputed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all six ablations are in the two planned families, nothing skipped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "A0, A1, B1, B2, L0-L2 values, comparisons and probes are identical to the earlier follow-up download",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "per_question_outcomes.csv reproduces accuracy, verified and answered rates of every run",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "bootstrap intervals and sign tests of L1-L0 and L2-L0 reproduced exactly from per-question scores",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "status.json: all 36 jobs finished, none failed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sealed test: no evaluation read, no violation, file unchanged",
+      "ok": true,
+      "detail": "{'exclusion_fingerprints_only': 1}"
+    }
+  ],
+  "post_hoc_seed_spread": [
+    {
+      "comparison": "X3_selection_only - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0193,
+        -0.0091,
+        0.0193
+      ],
+      "seed_t_low": -0.0526,
+      "seed_t_high": 0.0465,
+      "detectable_80pct": 0.0232
+    },
+    {
+      "comparison": "X3_weighting_only - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0159,
+        0.0023,
+        0.017
+      ],
+      "seed_t_low": -0.0086,
+      "seed_t_high": 0.0321,
+      "detectable_80pct": 0.0154
+    },
+    {
+      "comparison": "B2 - X3_weighting_only",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0057,
+        -0.0113,
+        0.0068
+      ],
+      "seed_t_low": -0.0264,
+      "seed_t_high": 0.0196,
+      "detectable_80pct": 0.0222
+    },
+    {
+      "comparison": "B2 - X3_selection_only",
+      "metric": "correct_strict",
+      "per_seed": [
+        0.0294,
+        0.0,
+        0.0045
+      ],
+      "seed_t_low": -0.0281,
+      "seed_t_high": 0.0507,
+      "detectable_80pct": 0.0146
+    },
+    {
+      "comparison": "X3_selection_only - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0227,
+        -0.0057,
+        0.0034
+      ],
+      "seed_t_low": -0.0412,
+      "seed_t_high": 0.0245,
+      "detectable_80pct": 0.0222
+    },
+    {
+      "comparison": "X3_weighting_only - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0113,
+        0.0045,
+        0.0204
+      ],
+      "seed_t_low": -0.0077,
+      "seed_t_high": 0.0318,
+      "detectable_80pct": 0.0146
+    },
+    {
+      "comparison": "B2 - X3_weighting_only",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0113,
+        -0.0091,
+        -0.0034
+      ],
+      "seed_t_low": -0.0181,
+      "seed_t_high": 0.0022,
+      "detectable_80pct": 0.0205
+    },
+    {
+      "comparison": "B2 - X3_selection_only",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        0.0227,
+        0.0011,
+        0.0136
+      ],
+      "seed_t_low": -0.0144,
+      "seed_t_high": 0.0393,
+      "detectable_80pct": 0.0138
+    },
+    {
+      "comparison": "X1_no_domain - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0034,
+        -0.0113,
+        -0.0079
+      ],
+      "seed_t_low": -0.0174,
+      "seed_t_high": 0.0023,
+      "detectable_80pct": 0.0205
+    },
+    {
+      "comparison": "X2_no_tools - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.4224,
+        -0.419,
+        -0.3998
+      ],
+      "seed_t_low": -0.4441,
+      "seed_t_high": -0.3834,
+      "detectable_80pct": 0.0421
+    },
+    {
+      "comparison": "X4_unverified - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0215,
+        -0.0328,
+        0.0068
+      ],
+      "seed_t_low": -0.0666,
+      "seed_t_high": 0.0349,
+      "detectable_80pct": 0.0242
+    },
+    {
+      "comparison": "X5_staged - A1",
+      "metric": "correct_strict",
+      "per_seed": [
+        -0.0317,
+        -0.0091,
+        -0.0023
+      ],
+      "seed_t_low": -0.0526,
+      "seed_t_high": 0.024,
+      "detectable_80pct": 0.0222
+    },
+    {
+      "comparison": "X1_no_domain - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0045,
+        -0.0023,
+        -0.0079
+      ],
+      "seed_t_low": -0.012,
+      "seed_t_high": 0.0022,
+      "detectable_80pct": 0.0194
+    },
+    {
+      "comparison": "X2_no_tools - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.4168,
+        -0.4077,
+        -0.4009
+      ],
+      "seed_t_low": -0.4282,
+      "seed_t_high": -0.3887,
+      "detectable_80pct": 0.0421
+    },
+    {
+      "comparison": "X4_unverified - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0317,
+        -0.0283,
+        -0.0034
+      ],
+      "seed_t_low": -0.0595,
+      "seed_t_high": 0.0173,
+      "detectable_80pct": 0.0232
+    },
+    {
+      "comparison": "X5_staged - A1",
+      "metric": "trajectory_verified",
+      "per_seed": [
+        -0.0328,
+        -0.0045,
+        -0.0034
+      ],
+      "seed_t_low": -0.055,
+      "seed_t_high": 0.0279,
+      "detectable_80pct": 0.0208
+    }
+  ],
+  "exploratory": {
+    "x3_factorial": {
+      "accuracy": {
+        "selection": {
+          "per_seed": [
+            -0.0102,
+            -0.0125,
+            0.013
+          ],
+          "mean": -0.0032,
+          "seed_t_low": -0.0383,
+          "seed_t_high": 0.0319
+        },
+        "weighting": {
+          "per_seed": [
+            0.0011,
+            0.0226,
+            0.0108
+          ],
+          "mean": 0.0115,
+          "seed_t_low": -0.0153,
+          "seed_t_high": 0.0382
+        },
+        "interaction": {
+          "per_seed": [
+            -0.0022,
+            0.0136,
+            -0.0125
+          ],
+          "mean": -0.0004,
+          "seed_t_low": -0.033,
+          "seed_t_high": 0.0323
+        }
+      },
+      "verified_trajectory": {
+        "selection": {
+          "per_seed": [
+            -0.0073,
+            -0.017,
+            0.0
+          ],
+          "mean": -0.0081,
+          "seed_t_low": -0.0293,
+          "seed_t_high": 0.0131
+        },
+        "weighting": {
+          "per_seed": [
+            0.0028,
+            0.017,
+            0.017
+          ],
+          "mean": 0.0123,
+          "seed_t_low": -0.008,
+          "seed_t_high": 0.0326
+        },
+        "interaction": {
+          "per_seed": [
+            -0.0033,
+            0.0114,
+            -0.0068
+          ],
+          "mean": 0.0004,
+          "seed_t_low": -0.0236,
+          "seed_t_high": 0.0244
+        }
+      }
+    },
+    "loops": {
+      "A0_fewshot": {
+        "repeats_a_call": 0.0034,
+        "unanswered_if_repeated": 0.6667,
+        "unanswered_if_not_repeated": 0.0011,
+        "unanswered_if_operands_found": 0.0,
+        "unanswered_if_operands_missing": 0.0088
+      },
+      "A0_zeroshot": {
+        "repeats_a_call": 0.0204,
+        "unanswered_if_repeated": 0.1667,
+        "unanswered_if_not_repeated": 0.0,
+        "unanswered_if_operands_found": 0.0,
+        "unanswered_if_operands_missing": 0.0092
+      },
+      "B1_full": {
+        "repeats_a_call": 0.0,
+        "unanswered_if_repeated": null,
+        "unanswered_if_not_repeated": 0.0004,
+        "unanswered_if_operands_found": 0.0,
+        "unanswered_if_operands_missing": 0.0008
+      },
+      "B1_size_matched": {
+        "repeats_a_call": 0.0023,
+        "unanswered_if_repeated": 1.0,
+        "unanswered_if_not_repeated": 0.0038,
+        "unanswered_if_operands_found": 0.0,
+        "unanswered_if_operands_missing": 0.0127
+      },
+      "L0": {
+        "repeats_a_call": 0.154,
+        "unanswered_if_repeated": 0.9371,
+        "unanswered_if_not_repeated": 0.0373,
+        "unanswered_if_operands_found": 0.0982,
+        "unanswered_if_operands_missing": 0.3566
+      },
+      "L1": {
+        "repeats_a_call": 0.1468,
+        "unanswered_if_repeated": 0.9467,
+        "unanswered_if_not_repeated": 0.031,
+        "unanswered_if_operands_found": 0.0899,
+        "unanswered_if_operands_missing": 0.322
+      },
+      "L2": {
+        "repeats_a_call": 0.1393,
+        "unanswered_if_repeated": 0.9697,
+        "unanswered_if_not_repeated": 0.0268,
+        "unanswered_if_operands_found": 0.0748,
+        "unanswered_if_operands_missing": 0.3542
+      },
+      "X1_no_domain": {
+        "repeats_a_call": 0.1336,
+        "unanswered_if_repeated": 0.943,
+        "unanswered_if_not_repeated": 0.0366,
+        "unanswered_if_operands_found": 0.0838,
+        "unanswered_if_operands_missing": 0.3155
+      },
+      "X2_no_tools": {
+        "repeats_a_call": 0.0219,
+        "unanswered_if_repeated": 0.1013,
+        "unanswered_if_not_repeated": 0.0008,
+        "unanswered_if_operands_found": 0.0294,
+        "unanswered_if_operands_missing": 0.0073
+      },
+      "X3_selection_only": {
+        "repeats_a_call": 0.0989,
+        "unanswered_if_repeated": 0.9671,
+        "unanswered_if_not_repeated": 0.0478,
+        "unanswered_if_operands_found": 0.0626,
+        "unanswered_if_operands_missing": 0.3165
+      },
+      "X3_weighting_only": {
+        "repeats_a_call": 0.1461,
+        "unanswered_if_repeated": 0.9334,
+        "unanswered_if_not_repeated": 0.0285,
+        "unanswered_if_operands_found": 0.0768,
+        "unanswered_if_operands_missing": 0.3587
+      },
+      "X4_unverified": {
+        "repeats_a_call": 0.1706,
+        "unanswered_if_repeated": 0.9546,
+        "unanswered_if_not_repeated": 0.0754,
+        "unanswered_if_operands_found": 0.1349,
+        "unanswered_if_operands_missing": 0.4738
+      },
+      "X5_staged": {
+        "repeats_a_call": 0.1506,
+        "unanswered_if_repeated": 0.9702,
+        "unanswered_if_not_repeated": 0.0364,
+        "unanswered_if_operands_found": 0.0884,
+        "unanswered_if_operands_missing": 0.3672
+      }
+    },
+    "a1_unanswered_questions": {
+      "B1_full": {
+        "on_a1_unanswered": 0.1495,
+        "on_all": 0.3945
+      },
+      "B1_size_matched": {
+        "on_a1_unanswered": 0.1269,
+        "on_all": 0.3262
+      },
+      "L0": {
+        "on_a1_unanswered": 0.0877,
+        "on_all": 0.4209
+      },
+      "X1_no_domain": {
+        "on_a1_unanswered": 0.0648,
+        "on_all": 0.4134
+      },
+      "X4_unverified": {
+        "on_a1_unanswered": 0.091,
+        "on_all": 0.4051
+      },
+      "fallback_gain_if_b1_full_answered_them": 0.0249
+    }
+  },
+  "not_verifiable_here": [
+    "bootstrap intervals of comparisons with A1 or B2 (their per-question scores are not here)",
+    "retrieval coverage and verified-trajectory flags (need the FinQA reports)",
+    "content of the training files"
+  ]
+}

@@ -1,0 +1,8 @@
+06:08:59 A1 output: /kaggle/input/notebooks/<account>/a1-complete/a1_final
+06:08:59 B2 output: /kaggle/input/notebooks/<account>/b2-experiment/b2_smartad
+06:12:18 restored 1370 files from /kaggle/input/notebooks/<account>/followup-experiments-specialist-distil/followup_no_api
+06:12:42 GPUs: ['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']; free disk 16.2 GB
+06:12:48 inputs are valid (45 A1 checks, plus B1 and B2)
+06:12:51 X4 replay (0 API requests): {"examples": 300, "verified": 208, "unverified": 92, "skipped_without_final_answer": {"max_turns_exceeded": 49}}
+06:13:12 36 jobs, 36 already done; 10.9 h left in this session
+06:13:12 already done: 36

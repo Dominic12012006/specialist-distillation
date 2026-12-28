@@ -1,0 +1,17 @@
+family,reference,arm,metric,difference,ci_low,ci_high,p_holm_42,p_holm_123,p_holm_456,evidence
+x3_factorial,A1,X3_selection_only,correct_strict,-0.003,-0.0193,0.0132,1.0,1.0,1.0,not supported
+x3_factorial,A1,X3_weighting_only,correct_strict,0.0117,0.0011,0.0227,1.0,1.0,1.0,not supported
+x3_factorial,X3_weighting_only,B2,correct_strict,-0.0034,-0.0185,0.0125,1.0,1.0,1.0,not supported
+x3_factorial,X3_selection_only,B2,correct_strict,0.0113,0.0011,0.0215,1.0,0.025584,1.0,not supported
+x3_factorial,A1,X3_selection_only,trajectory_verified,-0.0083,-0.0238,0.0072,1.0,1.0,1.0,not supported
+x3_factorial,A1,X3_weighting_only,trajectory_verified,0.0121,0.0019,0.0223,1.0,1.0,0.84612,not supported
+x3_factorial,X3_weighting_only,B2,trajectory_verified,-0.0079,-0.0219,0.0068,1.0,1.0,1.0,not supported
+x3_factorial,X3_selection_only,B2,trajectory_verified,0.0125,0.0026,0.0219,1.0,0.208679,1.0,not supported
+ablations,A1,X1_no_domain,correct_strict,-0.0076,-0.0215,0.0072,1.0,1.0,1.0,not supported
+ablations,A1,X2_no_tools,correct_strict,-0.4137,-0.4428,-0.3839,0.0,0.0,0.0,supported (first arm better)
+ablations,A1,X4_unverified,correct_strict,-0.0159,-0.0328,0.0011,0.309075,1.0,1.0,not supported
+ablations,A1,X5_staged,correct_strict,-0.0143,-0.0302,0.0008,1.0,0.214016,1.0,not supported
+ablations,A1,X1_no_domain,trajectory_verified,-0.0049,-0.0181,0.0091,1.0,1.0,1.0,not supported
+ablations,A1,X2_no_tools,trajectory_verified,-0.4085,-0.4379,-0.379,0.0,0.0,0.0,supported (first arm better)
+ablations,A1,X4_unverified,trajectory_verified,-0.0211,-0.0374,-0.0049,0.478618,0.20145,1.0,not supported
+ablations,A1,X5_staged,trajectory_verified,-0.0136,-0.0283,0.0008,1.0,0.13653,1.0,not supported
